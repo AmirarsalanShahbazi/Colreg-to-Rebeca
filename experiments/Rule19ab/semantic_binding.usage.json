@@ -8,8 +8,8 @@
   "provider_request_count": null,
   "note": "Imported existing response; no provider invocation.",
   "input_sha256": {
-    "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/colreg_extraction.json": "74c063f8a5c7b8742ead79a8018f4c4b472e111ff9b45b25a3c27c59c21449c5",
+    "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/colreg_extraction.json": "a928c16607d2b1b7126370efcce7f1c1e5a587ecd7e48a4076f32517098bb7d2",
     "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
   },
-  "prompt_characters": 19145
+  "prompt_characters": 21287
 }

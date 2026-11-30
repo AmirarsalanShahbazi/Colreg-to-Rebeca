@@ -62,11 +62,16 @@ def managed_main(
                       supplied('--binding', folder / 'semantic_binding.json'),
                       supplied('--rebeca', folder / 'rebeca_extraction.json'),
                       supplied('--model', ROOT / 'inputs/rebeca/original_model.rebeca')]
+            for flag in ('--scenario', '--regulation'):
+                if flag in args:
+                    inputs.append(Path(args[args.index(flag) + 1]))
         elif stage == 'verification':
             inputs = [supplied('--model', folder / 'synthesis/model.rebeca'),
                       supplied('--property', folder / 'synthesis/model.property')]
             config = json.loads((ROOT / 'verification/rmc/configs/rmc_timing_fixed.json').read_text())
             inputs.append(supplied('--jar', ROOT / config['jar']))
+            if '--scenario-plan' in args:
+                inputs.append(Path(args[args.index('--scenario-plan') + 1]))
             if '--rule-id' not in args:
                 args += ['--rule-id', rule]
         else:
@@ -123,6 +128,9 @@ def managed_main(
                 xml = work / 'result/rmc/model_result.xml'
                 if xml.is_file() and xml.stat().st_size <= 1024 * 1024:
                     files['verification/model_result.xml'] = xml
+                for evidence in (work / 'result').glob('guard_*'):
+                    if evidence.is_file():
+                        files['verification/' + evidence.name] = evidence
             # Move logs/build products to ignored scratch; never publish them as research finals.
             retained = attempt.retain('latest')
             if stage == 'verification':

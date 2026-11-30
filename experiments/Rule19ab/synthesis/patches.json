@@ -1,0 +1,23 @@
+[
+  {
+    "section_id": "Ship:scenario-state",
+    "section_sha256": "a32a3bb7121485ebcbc1a2b6af585ccc5f6a4c4bc1e997911fcdb895e6692611",
+    "old": "\t}",
+    "new": "\t    boolean sc_pair_not_in_sight;\n\t    boolean sc_engines_ready;\n\t    boolean sc_fog_readiness_ready;\n\t}",
+    "reason": "Reviewed scenario fog_readiness: state"
+  },
+  {
+    "section_id": "Ship:scenario-constructor",
+    "section_sha256": "a32a3bb7121485ebcbc1a2b6af585ccc5f6a4c4bc1e997911fcdb895e6692611",
+    "old": "\t}",
+    "new": "\t    sc_pair_not_in_sight = false;\n\t    sc_engines_ready = false;\n\t    sc_fog_readiness_ready = false;\n\t    if (ship_index == 1) {\n\t        self.sc_fog_readiness_sample() after(1);\n\t    }\n\t}",
+    "reason": "Reviewed scenario fog_readiness: constructor"
+  },
+  {
+    "section_id": "Ship:scenario-handler",
+    "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+    "old": "}",
+    "new": "    msgsrv sc_fog_readiness_sample() {\n        sc_pair_not_in_sight = ?(false, true);\n        sc_engines_ready = ?(false, true);\n        sc_fog_readiness_ready = true;\n    }\n}",
+    "reason": "Reviewed scenario fog_readiness: handler"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "section_id": "Ship:scenario-state",
+    "section_sha256": "a32a3bb7121485ebcbc1a2b6af585ccc5f6a4c4bc1e997911fcdb895e6692611",
+    "old": "\t}",
+    "new": "\t    boolean sc_underway;\n\t    boolean sc_stern_light_on;\n\t    boolean sc_ordinary_night_ready;\n\t}",
+    "reason": "Reviewed scenario ordinary_night: state"
+  },
+  {
+    "section_id": "Ship:scenario-constructor",
+    "section_sha256": "a32a3bb7121485ebcbc1a2b6af585ccc5f6a4c4bc1e997911fcdb895e6692611",
+    "old": "\t}",
+    "new": "\t    sc_underway = false;\n\t    sc_stern_light_on = false;\n\t    sc_ordinary_night_ready = false;\n\t    if (ship_index == 1) {\n\t        self.sc_ordinary_night_sample() after(1);\n\t    }\n\t}",
+    "reason": "Reviewed scenario ordinary_night: constructor"
+  },
+  {
+    "section_id": "Ship:scenario-handler",
+    "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+    "old": "}",
+    "new": "    msgsrv sc_ordinary_night_sample() {\n        sc_underway = ?(false, true);\n        sc_stern_light_on = ?(false, true);\n        sc_ordinary_night_ready = true;\n    }\n}",
+    "reason": "Reviewed scenario ordinary_night: handler"
+  }
+]

@@ -1,0 +1,204 @@
+{
+  "status": "partial",
+  "rule_id": "Rule-13b",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "The extracted participant is a vessel, and the inventory represents vessels with the Ship class. Both s1 and s2 are instances of that class.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": [
+        "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved."
+      ]
+    },
+    {
+      "kind": "entity",
+      "entity": "other_vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "The extracted participant is the other vessel in the encounter. Both s1 and s2 are instances of Ship, the class that represents vessels.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/1"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": [
+        "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved."
+      ]
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "in_sight_of_one_another",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The definition requires visual observability between the two vessels. Ship holds visibility range and restricted visibility fields, and MapServer holds a proximity flag. The inventory provides no visual observation test for the pair."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "in_sight_of_one_another",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The definition concerns whether one vessel can be visually observed from the other. The other vessel's visibility range and restricted visibility fields provide insufficient evidence for that relationship."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "vessels_in_sight",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "This scope depends on whether the vessel and the other vessel are in sight of one another. The inventory provides individual visibility attributes but leaves visual observability for the pair unresolved."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "vessels_in_sight",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The scope is a property of the encounter between the two vessels. The inventory provides no Ship field that determines whether the other vessel is part of a pair in sight of one another."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "overtaking",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The definition assigns overtaking status using the scope, approach, and relative direction conditions. The inventory provides no Ship state variable that classifies the vessel as overtaking the other vessel."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "overtaking",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The other vessel is the vessel being overtaken in this relation. The inventory provides no Ship state variable identifying that encounter role."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "coming_up_with_another_vessel",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "Coming up with another vessel requires evidence of a relative approach. Ship stores individual position, direction, and velocity, and the supplied evidence gives no criterion for determining this relationship."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "coming_up_with_another_vessel",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "This condition concerns another ship's approach to the other vessel. The inventory provides individual motion fields but no field that establishes the relative approach or an operational criterion for it."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "direction_abaft_beam",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The comparison requires the vessel's approach direction measured in degrees abaft the other vessel's beam. The Ship direction and coordinate declarations provide no beam-relative angle or established measurement convention."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "direction_abaft_beam",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The other vessel's beam is the reference for the angle. The inventory does not establish a field giving the approaching vessel's direction in degrees relative to that beam."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "nighttime_light_visibility",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "The predicate requires the approaching vessel's view of the other vessel's sternlight and sidelights from its relative position at night. The available light flags and ranges provide no observer-relative visibility test."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "nighttime_light_visibility",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "The other vessel carries the relevant lights. Its light flags and ranges give insufficient evidence that an approaching vessel at the specified relative position would see the sternlight and neither sidelight at night."
+    }
+  ]
+}

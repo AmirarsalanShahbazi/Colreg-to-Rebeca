@@ -1,0 +1,82 @@
+{
+  "assertion": "scenario_stmt21_s1",
+  "actor": "s1",
+  "guard": "ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway",
+  "checker_assertion_wired": true,
+  "assertion_outcome": "violated",
+  "reachability": "reachable",
+  "compiled": true,
+  "model_out": {
+    "executed": true,
+    "exit_code": 0,
+    "outcome": "satisfied",
+    "error": null
+  },
+  "xml_checked_property": {
+    "name": "Deadlock-Freedom and No Deadline Missed",
+    "result": "assertion failed",
+    "message": "scenario_stmt21_s1"
+  },
+  "reached_states": 17,
+  "reached_transitions": 19,
+  "checker_reported_seconds": 2,
+  "reachability_method": "Counterexample to the named implication",
+  "counterexample": {
+    "last_transition": {
+      "source": "13_0",
+      "destination": "assertion failed",
+      "executionTime": "100",
+      "shift": "0"
+    },
+    "message_server": {
+      "sender": "s1",
+      "owner": "s1",
+      "title": "SC_ORDINARY_NIGHT_SAMPLE"
+    },
+    "s1_values_implied_by_named_failure": {
+      "vessel_type_powerdriven": true,
+      "sc_ordinary_night_ready": true,
+      "sc_underway": true,
+      "sc_stern_light_on": false
+    },
+    "note": "The terminal XML marker lacks field values. These values follow from the Boolean implication being false."
+  },
+  "statespace_export": {
+    "file": "output/rule23a-controls/non_compliant/statespace.xml",
+    "sha256": "29db16ebf69facb591790de7cb5597d1c4a750b7388a9b77982bac5c4fc2e32e",
+    "bytes": 163062,
+    "exported_s1_states": 16,
+    "exported_applicable_s1_states": 0,
+    "exported_applicable_s1_states_with_sternlight_on": 0,
+    "distinct_sample_successors": [
+      {
+        "transition": {
+          "source": "15_0",
+          "destination": "16_0",
+          "executionTime": "1",
+          "shift": "0"
+        },
+        "s1": {
+          "vessel_type_powerdriven": true,
+          "sc_ordinary_night_ready": true,
+          "sc_underway": false,
+          "sc_stern_light_on": false
+        }
+      }
+    ]
+  },
+  "wiring_evidence": {
+    "checker_call": "_propAssert_scenario_stmt21_s1 ();",
+    "compiled_predicate": [
+      "void AbstractTimedRebecaAnalyzer::_propAssert_scenario_stmt21_s1 () {",
+      "if (!(((!((_ref_ap_s1_sc_ordinary_night_ready&&_ref_ap_s1_vessel_type_powerdriven)&&_ref_ap_s1_sc_underway))||_ref_ap_s1_sc_stern_light_on)))",
+      "throw AssertionFailedException(\"scenario_stmt21_s1\");",
+      "}"
+    ]
+  },
+  "input_sha256": {
+    "baseline_model": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+    "control_model": "41072862bf86c74391c5eb4e018e806a8eb189f64262c140fddd186268e72ca9",
+    "property": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5"
+  }
+}

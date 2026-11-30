@@ -1,0 +1,11 @@
+--- experiments/Rule23a/synthesis/model.rebeca
++++ experiments/Rule23a/controls/compliant/model.rebeca
+@@ -789,7 +789,7 @@
+ 	
+     msgsrv sc_ordinary_night_sample() {
+         sc_underway = ?(false, true);
+-        sc_stern_light_on = ?(false, true);
++        sc_stern_light_on = sc_underway && vessel_type_powerdriven;
+         sc_ordinary_night_ready = true;
+     }
+ }

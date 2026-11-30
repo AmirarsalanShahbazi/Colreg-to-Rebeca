@@ -1,0 +1,60 @@
+{
+  "rule": "Rule22a",
+  "mode": "full_rerun",
+  "start_utc": "2026-11-28T11:33:52.864094+00:00",
+  "end_utc": "2026-11-28T11:39:36.249813+00:00",
+  "total_wall_seconds": 343.386,
+  "deterministic_stage_seconds": {
+    "rebeca_extraction": 0.139,
+    "binding_validation_publication": 0.03,
+    "synthesis_validation_publication": 0.262,
+    "coordinator_verification_attempt": 74.556,
+    "same_checker_retry": 33.959
+  },
+  "agents": [
+    {
+      "stage": "colreg_extraction",
+      "agent": "colreg_extractor",
+      "invocations": 1,
+      "execution": "native",
+      "dispatch_to_observed_response_seconds": 62.16,
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "binding",
+      "agent": "semantic_binding_agent",
+      "invocations": 1,
+      "execution": "native",
+      "dispatch_to_observed_response_seconds": 78.575,
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "synthesis",
+      "agent": "synthesis_agent",
+      "invocations": 1,
+      "execution": "native",
+      "dispatch_to_observed_response_seconds": 87.294,
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    }
+  ],
+  "overall": {
+    "invocations": 3,
+    "model": "unavailable",
+    "input_tokens": "unavailable",
+    "output_tokens": "unavailable",
+    "total_tokens": "unavailable",
+    "cached_input_tokens": "unavailable"
+  }
+}

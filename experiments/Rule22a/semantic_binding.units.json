@@ -1,0 +1,166 @@
+{
+  "rule_id": "Rule-22a",
+  "assessments": [
+    {
+      "statement_id": "stmt03",
+      "entity": "vessel",
+      "regulatory_quantity": "vessel_length",
+      "regulatory_unit": "metres",
+      "regulatory_unit_normalized": "m",
+      "regulatory_value": 50,
+      "model_class": "Ship",
+      "model_field": "ship_length",
+      "model_quantity": "ship_length",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "50"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "regulatory_quantity": "masthead_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 6,
+      "model_class": "Ship",
+      "model_field": "masthead_light_range",
+      "model_quantity": "masthead_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "6"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "regulatory_quantity": "sidelight_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "side_light_range",
+      "model_quantity": "side_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "regulatory_quantity": "sternlight_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "stern_light_range",
+      "model_quantity": "stern_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt07",
+      "entity": "vessel",
+      "regulatory_quantity": "towing_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "towing_light_range",
+      "model_quantity": "towing_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "regulatory_quantity": "all_round_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "allround_light_range",
+      "model_quantity": "allround_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    }
+  ]
+}

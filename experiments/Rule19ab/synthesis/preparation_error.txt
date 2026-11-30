@@ -1,1 +1,0 @@
-Synthesis failed: Cross-participant scope requires explicit semantics

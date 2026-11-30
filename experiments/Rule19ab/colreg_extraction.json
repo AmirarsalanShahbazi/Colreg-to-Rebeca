@@ -20,10 +20,10 @@
       {
         "id": "stmt01",
         "role": "scope",
-        "source_text": "This Rule applies to vessels not in sight of one another when navigating in or near an area of restricted visibility.",
+        "source_text": "vessels not in sight of one another",
         "subjects": ["vessel"],
-        "concept": "restricted_visibility_scope",
-        "predicate": "The rule applies to vessels that are not in sight of one another while navigating in or near an area of restricted visibility.",
+        "concept": "mutual_sight",
+        "predicate": "The vessels are not in sight of one another.",
         "operator": null,
         "value": null,
         "unit": null,
@@ -31,27 +31,39 @@
       },
       {
         "id": "stmt02",
-        "role": "obligation",
-        "source_text": "Every vessel shall proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
+        "role": "scope",
+        "source_text": "navigating in or near an area of restricted visibility",
         "subjects": ["vessel"],
-        "concept": "safe_speed",
-        "predicate": "Every vessel shall proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
+        "concept": "navigation_in_or_near_restricted_visibility",
+        "predicate": "The vessels are navigating in or near an area of restricted visibility.",
         "operator": null,
         "value": null,
         "unit": null,
-        "applies_when": ["stmt01"]
+        "applies_when": []
       },
       {
         "id": "stmt03",
         "role": "obligation",
-        "source_text": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
-        "subjects": ["power_driven_vessel"],
-        "concept": "engine_readiness",
-        "predicate": "A power-driven vessel shall have its engines ready for immediate manoeuvre.",
+        "source_text": "Every vessel shall proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
+        "subjects": ["vessel"],
+        "concept": "safe_speed",
+        "predicate": "Every vessel must proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
         "operator": null,
         "value": null,
         "unit": null,
-        "applies_when": ["stmt01"]
+        "applies_when": ["stmt01", "stmt02"]
+      },
+      {
+        "id": "stmt04",
+        "role": "obligation",
+        "source_text": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+        "subjects": ["power_driven_vessel"],
+        "concept": "engine_readiness",
+        "predicate": "A power-driven vessel must have its engines ready for immediate manoeuvre.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": ["stmt01", "stmt02"]
       }
     ],
     "references": []
@@ -59,19 +71,19 @@
   "open_assumptions": [
     {
       "source_text": "not in sight of one another",
-      "reason": "The text provides no criteria for determining whether vessels are in sight of one another."
+      "reason": "The text supplies no criterion for determining whether the vessels are in sight of one another."
     },
     {
       "source_text": "in or near an area of restricted visibility",
-      "reason": "The text gives no criteria for identifying an area of restricted visibility or determining whether a vessel is near it."
+      "reason": "The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it."
     },
     {
       "source_text": "a safe speed adapted to the prevailing circumstances and conditions of restricted visibility",
-      "reason": "The text does not specify which prevailing circumstances to evaluate or how to determine an appropriate safe speed under them."
+      "reason": "The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions."
     },
     {
       "source_text": "engines ready for immediate manoeuvre",
-      "reason": "The text specifies neither how to assess engine readiness nor a response time for an immediate manoeuvre."
+      "reason": "The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
     }
   ]
 }

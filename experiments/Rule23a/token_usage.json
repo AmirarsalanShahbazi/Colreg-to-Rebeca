@@ -1,0 +1,69 @@
+{
+  "rule": "Rule23a",
+  "attempt": "reviewed_scenario_full_rerun",
+  "mode": "full_rerun",
+  "started_at": "2026-11-23T21:38:43.474523+00:00",
+  "finished_at": "2026-11-23T21:46:59.045389+00:00",
+  "duration_seconds": 495.571,
+  "duration_scope": "Wall time from Coordinator start through its terminal report, including inference and handoffs.",
+  "overall": {
+    "specialist_invocations": 3,
+    "provider_requests": "unavailable",
+    "model": "unavailable",
+    "input_tokens": "unavailable",
+    "output_tokens": "unavailable",
+    "total_tokens": "unavailable",
+    "cached_input_tokens": "unavailable"
+  },
+  "usage_note": "Native delegation exposed no exact model identifier or actual token accounting.",
+  "agents": [
+    {
+      "stage": "colreg_extraction",
+      "agent": "colreg_extractor",
+      "execution": "native",
+      "specialist_invocations": 1,
+      "duration_seconds": 93.621,
+      "timing_source": "Host dispatch to response file write",
+      "started_at": "2026-11-23T21:38:43.596375+00:00",
+      "response_observed_at": "2026-11-23T21:40:17.217756+00:00",
+      "stage_status": "executed",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "binding",
+      "agent": "semantic_binding_agent",
+      "execution": "native",
+      "specialist_invocations": 1,
+      "duration_seconds": 120.161,
+      "timing_source": "Host dispatch to response receipt",
+      "started_at": "2026-11-23T21:40:36.557971+00:00",
+      "response_observed_at": "2026-11-23T21:42:36.719305+00:00",
+      "stage_status": "executed",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "synthesis",
+      "agent": "synthesis_agent",
+      "execution": "native",
+      "specialist_invocations": 1,
+      "duration_seconds": 168.849,
+      "timing_source": "Host dispatch to response receipt",
+      "started_at": "2026-11-23T21:43:38.406116+00:00",
+      "response_observed_at": "2026-11-23T21:46:27.255462+00:00",
+      "stage_status": "executed",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    }
+  ]
+}

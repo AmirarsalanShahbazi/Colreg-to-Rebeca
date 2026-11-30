@@ -1,0 +1,1709 @@
+{
+  "rule_id": "Rule-23a",
+  "status": "partial",
+  "interpretation": "Explicit scenario abstraction, separate from observed behavior of the original model",
+  "semantic_uncertainties": {
+    "stmt01": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt02": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt03": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt04": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt05": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt06": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt07": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt08": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt09": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt10": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt07: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt08: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt09: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt11": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt12": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt13": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt11: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt12: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt14": [
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt15": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt16": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt17": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt18": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The inventory does not specify the units or scale of ship_length.",
+      "Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt19": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt18: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt18: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt18: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt18: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt20": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The switch state does not establish physical exhibition or applicability under the Rule 23 alternatives.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt21": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The inventory does not establish that stern_light represents active exhibition or accounts for the stated alternatives.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt22": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The inventory does not specify the units or scale of ship_length.",
+      "Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt23": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt22: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt22: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt22: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt24": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The inventory does not specify the units or scale of ship_length.",
+      "Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt25": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Regulatory interpretation requires established comparability with source unit 'knots'; model units are unknown and no conversion is applied.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt26": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt24: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt24: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt24: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt25: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt25: Regulatory interpretation requires established comparability with source unit 'knots'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt27": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt24: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt24: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt24: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt24: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt25: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt25: Regulatory interpretation requires established comparability with source unit 'knots'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt25: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt28": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt29": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "The field does not establish physical exhibition, use of the all-round white light alternative, or practicability.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt27: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt27: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt27: Prerequisite stmt15: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt27: Prerequisite stmt15: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt27: Prerequisite stmt24: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt27: Prerequisite stmt24: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt27: Prerequisite stmt24: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt27: Prerequisite stmt24: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt27: Prerequisite stmt25: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt27: Prerequisite stmt25: Regulatory interpretation requires established comparability with source unit 'knots'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt27: Prerequisite stmt25: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt28: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt28: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt30": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt31": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt32": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt22: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt22: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt22: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt30: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt31: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt33": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt22: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt22: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt22: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt22: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt30: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt30: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt31: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt31: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ],
+    "stmt34": [
+      "The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt33: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt33: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt33: Prerequisite stmt22: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt33: Prerequisite stmt22: The inventory does not specify the units or scale of ship_length.",
+      "Prerequisite stmt33: Prerequisite stmt22: Regulatory interpretation requires established comparability with source unit 'meters'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt33: Prerequisite stmt22: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt33: Prerequisite stmt30: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt33: Prerequisite stmt30: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align.",
+      "Prerequisite stmt33: Prerequisite stmt31: The legal criteria for the power-driven classification are unspecified in the extraction.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text does not specify how to assess whether another light can be mistaken for a specified light.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text does not define which conditions count as restricted visibility.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text does not identify who deems display necessary or give criteria for that judgment.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text does not define which vessels fall in this class.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text supplies no criteria for deciding whether centreline fitting is impracticable.",
+      "Prerequisite stmt33: Prerequisite stmt31: Unresolved extraction assumption: The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    ]
+  },
+  "open_assumptions": [
+    {
+      "source_text": "cannot be mistaken for the lights specified in these Rules",
+      "reason": "The text does not specify how to assess whether another light can be mistaken for a specified light."
+    },
+    {
+      "source_text": "do not impair their visibility or distinctive character",
+      "reason": "The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character."
+    },
+    {
+      "source_text": "interfere with the keeping of a proper look-out",
+      "reason": "The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it."
+    },
+    {
+      "source_text": "restricted visibility",
+      "reason": "The text does not define which conditions count as restricted visibility."
+    },
+    {
+      "source_text": "when it is deemed necessary",
+      "reason": "The text does not identify who deems display necessary or give criteria for that judgment."
+    },
+    {
+      "source_text": "power-driven vessel",
+      "reason": "The text does not define which vessels fall in this class."
+    },
+    {
+      "source_text": "if practicable",
+      "reason": "The text supplies no criteria for deciding whether exhibiting sidelights is practicable."
+    },
+    {
+      "source_text": "centreline fitting is not practicable",
+      "reason": "The text supplies no criteria for deciding whether centreline fitting is impracticable."
+    },
+    {
+      "source_text": "as nearly as practicable",
+      "reason": "The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    }
+  ],
+  "references": [
+    "Annex I"
+  ],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The definition has an unsupported assertion role and lacks an accepted concept binding or supported scalar comparison in the original model. Ship does not represent being at anchor, being made fast to shore, or being aground. The scenario samples a Boolean interpreted using the definition."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for all-weather compliance. The exception applicability recorded for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remains unresolved for this obligation. The scenario has no weather filter."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The inventory has no accepted time-of-day binding or supported scalar comparison for sunset to sunrise. Nighttime is a fixed scenario assumption."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "Individual lamp attributes do not give an accepted compliance binding or scalar comparison for the full light rules. The stmt03 time prerequisite and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "No accepted binding or supported scalar comparison identifies active exhibition of other lights relative to the prescribed set. The stmt03 time prerequisite and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "The exception has an unsupported assertion role and lacks an accepted binding or scalar comparison for confusion, impairment of visibility or distinctive character, and interference with a proper look-out. Its stmt03 time prerequisite remains unresolved."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "Individual lamp flags do not identify the prescribed set carried by a vessel in its circumstances. There is no accepted binding or supported scalar comparison for that condition."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "The inventory supplies no daylight interval state, accepted binding, or supported scalar comparison for sunrise to sunset."
+    },
+    {
+      "statement_id": "stmt09",
+      "disposition": "unresolved",
+      "reason": "The validated restricted_visibility Boolean represents modeled restricted visibility. The nighttime sternlight assertion has no visibility guard, and the extraction leaves the classification criteria open."
+    },
+    {
+      "statement_id": "stmt10",
+      "disposition": "unresolved",
+      "reason": "The visibility flag is a trigger, and active exhibition of the prescribed set has no accepted binding or supported scalar comparison. The carriage and daylight prerequisites stmt07 and stmt08 and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt11",
+      "disposition": "unresolved",
+      "reason": "No model field distinguishes circumstances outside the required display cases, leaving this condition without an accepted binding or supported scalar comparison."
+    },
+    {
+      "statement_id": "stmt12",
+      "disposition": "unresolved",
+      "reason": "No model field records the necessity decision, so there is no accepted binding or supported scalar comparison. The extraction leaves the decision maker and criteria open."
+    },
+    {
+      "statement_id": "stmt13",
+      "disposition": "unresolved",
+      "reason": "The discretionary permission has an unsupported assertion role and lacks an accepted binding or supported scalar comparison. Its prerequisites stmt11 and stmt12 remain unresolved, and the selected scenario fixes nighttime."
+    },
+    {
+      "statement_id": "stmt14",
+      "disposition": "unresolved",
+      "reason": "Annex I is an external reference, and its conformity requirements have no accepted binding or supported scalar comparison. The blocker also records unresolved exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32."
+    },
+    {
+      "statement_id": "stmt15",
+      "disposition": "context",
+      "reason": "The sternlight assertion uses s1's existing power-driven classification flag and the sampled scenario Boolean for legal underway status as antecedents after sampling. The original inventory does not represent the exclusions that define underway status."
+    },
+    {
+      "statement_id": "stmt16",
+      "disposition": "unresolved",
+      "reason": "The generic masthead flag cannot support an accepted binding or scalar comparison for active exhibition of a forward masthead light. The stmt15 prerequisite remains unresolved for this check, as does the recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32."
+    },
+    {
+      "statement_id": "stmt17",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for a separate second masthead light abaft of and higher than the forward light. The stmt15 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt18",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 50 meters concerns the second masthead light and is unused in the sternlight assertion."
+    },
+    {
+      "statement_id": "stmt19",
+      "disposition": "unresolved",
+      "reason": "The under-50-meter exemption and permission concern only the second masthead light. The exception has an unsupported assertion role, no accepted exemption binding or supported scalar comparison, and an unresolved stmt15 prerequisite for this check."
+    },
+    {
+      "statement_id": "stmt20",
+      "disposition": "unresolved",
+      "reason": "The side_light_on mapping identifies switch state and supplies no supported scalar comparison for physical exhibition. The stmt15 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved for this obligation."
+    },
+    {
+      "statement_id": "stmt21",
+      "disposition": "generated",
+      "reason": "In the reviewed ordinary nighttime configuration, once s1 is sampled, its existing power-driven classification and sampled legal underway status imply sampled active sternlight exhibition. The scenario allows each underway and display truth value once and holds the sample. The check assumes no substitute is elected and applies without a weather filter."
+    },
+    {
+      "statement_id": "stmt22",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 12 meters concerns the substitute display and displacement clauses, which are outside the check."
+    },
+    {
+      "statement_id": "stmt23",
+      "disposition": "unresolved",
+      "reason": "The all-round white light and sidelights substitution has an unsupported assertion role. The lamp fields do not support an accepted binding or scalar comparison for white color or substitute permission, and the stmt15 prerequisite is unresolved for this check. The scenario excludes election of this substitute."
+    },
+    {
+      "statement_id": "stmt24",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 7 meters concerns an alternative outside the sternlight assertion."
+    },
+    {
+      "statement_id": "stmt25",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding for maximum speed. The velocity fields do not establish that capability, and their comparability with the threshold of 7 knots is unestablished."
+    },
+    {
+      "statement_id": "stmt26",
+      "disposition": "unresolved",
+      "reason": "The all-round white light substitution has an unsupported assertion role. The lamp fields do not support an accepted binding or scalar comparison for white color or substitute permission. The stmt15 and stmt25 prerequisites remain unresolved for this check, and the scenario excludes election of the substitute."
+    },
+    {
+      "statement_id": "stmt27",
+      "disposition": "unresolved",
+      "reason": "The all-round light switch supplies no accepted binding or supported scalar comparison for actual use of the permitted white light substitute. The stmt15 and stmt25 prerequisites remain unresolved for this check."
+    },
+    {
+      "statement_id": "stmt28",
+      "disposition": "unresolved",
+      "reason": "The sidelight fields provide no accepted binding or supported scalar comparison for whether exhibition is practicable, and the extraction supplies no criteria."
+    },
+    {
+      "statement_id": "stmt29",
+      "disposition": "unresolved",
+      "reason": "The switch state supplies no supported scalar comparison for active sidelight exhibition. Its substitute-use and practicability prerequisites stmt27 and stmt28 and recorded exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt30",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for the feasibility of fitting the masthead or all-round white light on the centreline, and the extraction supplies no criteria."
+    },
+    {
+      "statement_id": "stmt31",
+      "disposition": "unresolved",
+      "reason": "The sidelight fields do not identify whether both lights share a single lantern, leaving no accepted binding or supported scalar comparison for this condition."
+    },
+    {
+      "statement_id": "stmt32",
+      "disposition": "unresolved",
+      "reason": "The displacement permission has an unsupported assertion role and lacks an accepted binding or supported scalar comparison for permission and associated lantern placement. The stmt30 and stmt31 prerequisites remain unresolved, and the stmt22 metric length condition is unestablished."
+    },
+    {
+      "statement_id": "stmt33",
+      "disposition": "unresolved",
+      "reason": "The model records no mounting position or use of the permitted displacement, leaving no accepted binding or supported scalar comparison. The stmt30 and stmt31 prerequisites remain unresolved, and the stmt22 metric length condition is unestablished."
+    },
+    {
+      "statement_id": "stmt34",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for the combined lantern and its alignment, and the extraction supplies no tolerance. The stmt33 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    }
+  ],
+  "unresolved": [
+    "The extraction does not specify how to assess whether another light can be mistaken for a specified light.",
+    "The extraction supplies no criterion for assessing impairment of specified lights' visibility or distinctive character.",
+    "The extraction leaves a proper look-out and the criteria for interference with it undefined.",
+    "The extraction does not define which conditions count as restricted visibility.",
+    "The extraction does not identify who deems display necessary or give criteria for that judgment.",
+    "The legal criteria for power-driven vessel classification are unspecified. The scenario uses the existing categorical flag.",
+    "The extraction supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+    "The extraction supplies no criteria for deciding whether centreline fitting is impracticable.",
+    "The extraction supplies no placement tolerance or criteria for how nearly the fore and aft lines must align.",
+    "The inventory does not specify the units or scale of ship_length. Regulatory interpretation of stmt18, stmt22, and stmt24 requires established comparability with meters. Model units are unknown and no conversion is applied.",
+    "The inventory does not establish that a velocity field represents maximum speed. Regulatory interpretation of stmt25 requires established comparability with knots. Model units are unknown and no conversion is applied.",
+    "The side_light_on switch state does not establish physical exhibition or applicability under the Rule 23 alternatives, including use of the all-round white light alternative and practicability.",
+    "The inventory does not establish that stern_light represents active exhibition or accounts for the stated alternatives. The scenario samples active exhibition independently.",
+    "The original model does not observe the anchoring, fastening, and aground conditions that define underway status. The scenario interprets its sampled Boolean using those exclusions without inferring status from velocity or engine state.",
+    "The scenario fixes nighttime and contains no daytime or weather transitions. Time-dependent general compliance, prohibited other lights, the prescribed light set carried or exhibited, and discretionary display remain unresolved.",
+    "The stmt06 allowance concerns other lights, stmt13 concerns discretionary display outside the required circumstances, and stmt19 concerns only the second masthead light. Their wider applicability remains unresolved.",
+    "The ordinary configuration assumes neither stmt23 nor stmt26 is elected. Eligibility for the substitutions and the associated sidelight obligation remain unresolved.",
+    "The stmt32 displacement permission concerns placement of the masthead or all-round white light. That permission, its use, and the combined sidelight lantern placement obligation remain unresolved.",
+    "The scenario checks only active exhibition on s1. Sternlight color, sector, physical visibility, and Annex I conformity remain outside the check. Annex I is an external reference whose provisions are not supplied.",
+    "The four fixed snapshots express possible combinations in the abstraction. An assertion violation would identify one of those combinations and would leave original vessel behavior unresolved."
+  ],
+  "blocked": {
+    "stmt01": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt02": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt03": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt04": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt03"
+    ],
+    "stmt05": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt03"
+    ],
+    "stmt06": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt03"
+    ],
+    "stmt07": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt08": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt10": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt07",
+      "Unresolved prerequisite stmt08"
+    ],
+    "stmt11": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt12": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt13": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt11",
+      "Unresolved prerequisite stmt12"
+    ],
+    "stmt14": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt16": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15"
+    ],
+    "stmt17": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15"
+    ],
+    "stmt19": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15"
+    ],
+    "stmt20": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Unresolved prerequisite stmt15"
+    ],
+    "stmt23": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15"
+    ],
+    "stmt25": [
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt26": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15",
+      "Unresolved prerequisite stmt25"
+    ],
+    "stmt27": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt15",
+      "Unresolved prerequisite stmt25"
+    ],
+    "stmt28": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt29": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Unresolved prerequisite stmt27",
+      "Unresolved prerequisite stmt28"
+    ],
+    "stmt30": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt31": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt32": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt30",
+      "Unresolved prerequisite stmt31"
+    ],
+    "stmt33": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt30",
+      "Unresolved prerequisite stmt31"
+    ],
+    "stmt34": [
+      "No supported scalar comparison",
+      "Unresolved exception applicability: stmt06, stmt13, stmt19, stmt23, stmt26, stmt32",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt33"
+    ]
+  },
+  "assumed_prerequisites": {},
+  "boolean_predicates": {
+    "stmt09": true
+  },
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [
+    {
+      "name": "underway",
+      "concept": "Legal underway status",
+      "meaning": "True exactly when not at anchor, not made fast to shore, and not aground. False aggregates the cases where one or more of those conditions is present.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "assumption": "The reference has no observations of those three statuses. The scenario explicitly permits either truth value without inferring it from model velocity.",
+      "unit": null,
+      "source": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground.",
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_underway"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_ordinary_night_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Contributes to a reviewed assertion antecedent or consequent"
+    },
+    {
+      "name": "stern_light_on",
+      "concept": "Active sternlight exhibition",
+      "meaning": "True means a sternlight is actively exhibited. False means no sternlight is actively exhibited.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "assumption": "The original stern_light field identifies a light but supplies no operational display evidence. Both exhibition outcomes are considered once and held for the rest of this scenario.",
+      "unit": null,
+      "source": "A power-driven vessel underway shall exhibit: a sternlight.",
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_stern_light_on"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_ordinary_night_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Contributes to a reviewed assertion antecedent or consequent"
+    },
+    {
+      "type": "boolean",
+      "initial": false,
+      "choices": [
+        true
+      ],
+      "domain": [
+        false,
+        true
+      ],
+      "concept": "Scenario sample readiness",
+      "meaning": "True after the one-shot transition",
+      "assumption": "Pre-sampling placeholder values are outside the assertion scope.",
+      "unit": null,
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_ordinary_night_ready"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_ordinary_night_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Gates assertions until sampling"
+    }
+  ],
+  "scenario": {
+    "spec": {
+      "id": "ordinary_night",
+      "rule_id": "Rule-23a",
+      "colreg_sha256": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+      "model_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index"
+      },
+      "assumptions": [
+        {
+          "source": "from sunset to sunrise",
+          "reason": "The scenario takes place from sunset to sunrise. Daytime and weather transitions are outside this scenario."
+        },
+        {
+          "source": "in lieu of the lights prescribed in paragraph (a) of this Rule",
+          "reason": "The vessel is assessed using the ordinary Rule 23(a) light configuration. It does not elect either Rule 23(d) substitute. No finding about vessel length, maximum speed, or eligibility for substitution is implied."
+        },
+        {
+          "source": "A power-driven vessel underway shall exhibit: a sternlight.",
+          "reason": "The sample is a snapshot of the vessel condition and exhibited light state. The four combinations are possible in the abstraction. They describe neither a fault in the original model nor a vessel lighting controller."
+        }
+      ],
+      "variables": [
+        {
+          "name": "underway",
+          "concept": "Legal underway status",
+          "meaning": "True exactly when not at anchor, not made fast to shore, and not aground. False aggregates the cases where one or more of those conditions is present.",
+          "type": "boolean",
+          "domain": [
+            false,
+            true
+          ],
+          "initial": false,
+          "choices": [
+            false,
+            true
+          ],
+          "assumption": "The reference has no observations of those three statuses. The scenario explicitly permits either truth value without inferring it from model velocity.",
+          "unit": null,
+          "source": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground."
+        },
+        {
+          "name": "stern_light_on",
+          "concept": "Active sternlight exhibition",
+          "meaning": "True means a sternlight is actively exhibited. False means no sternlight is actively exhibited.",
+          "type": "boolean",
+          "domain": [
+            false,
+            true
+          ],
+          "initial": false,
+          "choices": [
+            false,
+            true
+          ],
+          "assumption": "The original stern_light field identifies a light but supplies no operational display evidence. Both exhibition outcomes are considered once and held for the rest of this scenario.",
+          "unit": null,
+          "source": "A power-driven vessel underway shall exhibit: a sternlight."
+        }
+      ],
+      "checks": [
+        {
+          "source": "a sternlight",
+          "dependencies": [
+            {
+              "source": "underway",
+              "reason": "The scenario Boolean applies the legal definition, independent of model speed."
+            },
+            {
+              "source": "power-driven vessel",
+              "reason": "Use the existing Ship.vessel_type_powerdriven categorical flag."
+            },
+            {
+              "source": "from sunset to sunrise",
+              "reason": "Nighttime is fixed by the scenario."
+            },
+            {
+              "source": "all weathers",
+              "reason": "The scenario does not impose a weather filter."
+            }
+          ],
+          "exceptions": [
+            {
+              "source": "cannot be mistaken for the lights specified",
+              "reason": "The allowance concerns other lights and does not relieve exhibition of the sternlight."
+            },
+            {
+              "source": "may be exhibited in all other circumstances",
+              "reason": "The optional exhibition outside prescribed times does not change the nighttime scenario."
+            },
+            {
+              "source": "shall not be obliged to exhibit such light",
+              "reason": "The under-50-meters exception governs the second masthead light only."
+            },
+            {
+              "source": "in lieu of the lights prescribed in paragraph (a) of this Rule",
+              "reason": "Both alternative configurations are outside the ordinary-configuration scenario by explicit choice."
+            },
+            {
+              "source": "may be displaced from the fore and aft centreline",
+              "reason": "The displacement permission concerns masthead or all-round light placement, without removing the sternlight obligation."
+            }
+          ],
+          "guards": [
+            {
+              "field": "vessel_type_powerdriven",
+              "operator": "==",
+              "value": true
+            },
+            {
+              "field": "underway",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "obligation": {
+            "field": "stern_light_on",
+            "operator": "==",
+            "value": true
+          },
+          "limitation": "Checks active exhibition on s1 only. Sternlight color, sector, visibility and Annex I conformity are outside this abstraction. A violation identifies an allowed abstract combination and does not establish original vessel behavior."
+        }
+      ]
+    },
+    "rejected": [],
+    "checks": {
+      "scenario_stmt21_s1": {
+        "statement": "stmt21",
+        "source": "A power-driven vessel underway shall exhibit: a sternlight",
+        "actor": "s1",
+        "guard": "ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway",
+        "obligation": "ap_s1_sc_stern_light_on",
+        "dependencies": [
+          {
+            "source": "underway",
+            "reason": "The scenario Boolean applies the legal definition, independent of model speed."
+          },
+          {
+            "source": "power-driven vessel",
+            "reason": "Use the existing Ship.vessel_type_powerdriven categorical flag."
+          },
+          {
+            "source": "from sunset to sunrise",
+            "reason": "Nighttime is fixed by the scenario."
+          },
+          {
+            "source": "all weathers",
+            "reason": "The scenario does not impose a weather filter."
+          }
+        ],
+        "exceptions": [
+          {
+            "source": "cannot be mistaken for the lights specified",
+            "reason": "The allowance concerns other lights and does not relieve exhibition of the sternlight."
+          },
+          {
+            "source": "may be exhibited in all other circumstances",
+            "reason": "The optional exhibition outside prescribed times does not change the nighttime scenario."
+          },
+          {
+            "source": "shall not be obliged to exhibit such light",
+            "reason": "The under-50-meters exception governs the second masthead light only."
+          },
+          {
+            "source": "in lieu of the lights prescribed in paragraph (a) of this Rule",
+            "reason": "Both alternative configurations are outside the ordinary-configuration scenario by explicit choice."
+          },
+          {
+            "source": "may be displaced from the fore and aft centreline",
+            "reason": "The displacement permission concerns masthead or all-round light placement, without removing the sternlight obligation."
+          }
+        ],
+        "limitation": "Checks active exhibition on s1 only. Sternlight color, sector, visibility and Annex I conformity are outside this abstraction. A violation identifies an allowed abstract combination and does not establish original vessel behavior."
+      }
+    },
+    "atoms": {
+      "ap_s1_sc_ordinary_night_ready": "s1.sc_ordinary_night_ready == true",
+      "ap_s1_vessel_type_powerdriven": "s1.vessel_type_powerdriven == true",
+      "ap_s1_sc_underway": "s1.sc_underway == true",
+      "ap_s1_sc_stern_light_on": "s1.sc_stern_light_on == true"
+    },
+    "handler": "sc_ordinary_night_sample",
+    "generated_model_sha256": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+    "property_sha256": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5"
+  },
+  "refinement_guard_status": {},
+  "binding_unresolved": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "underway",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "Ship has no underway flag or fields representing anchoring, being made fast to shore, and being aground. Motion and engine state cannot establish the defined status."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "compliance_in_all_weathers",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The inventory has no all-weather compliance attribute. The visibility flag represents one condition."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "sunset_to_sunrise",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The inventory has no time-of-day or sunset and sunrise state."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_rules_compliance",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "The inventory has individual lamp attributes but no field for compliance with the applicable light rules."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_lights",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "No field identifies lights actively exhibited outside those prescribed in the applicable circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_lights_exception",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No fields establish whether other lights could be mistaken for prescribed lights, impair their visibility or distinctive character, or interfere with a proper look-out. The extraction leaves those criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "prescribed_lights_carried",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "reason": "Individual lamp flags do not identify whether the vessel carries the prescribed set for its circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "sunrise_to_sunset",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "The inventory has no time-of-day or daylight interval state."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "prescribed_lights_in_restricted_visibility",
+      "statement_ids": [
+        "stmt10"
+      ],
+      "reason": "The restricted-visibility flag represents a triggering condition. No field represents active exhibition of the prescribed light set."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_light_display_circumstances",
+      "statement_ids": [
+        "stmt11"
+      ],
+      "reason": "No field distinguishes circumstances in which the prescribed display is outside the required cases."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_display_deemed_necessary",
+      "statement_ids": [
+        "stmt12"
+      ],
+      "reason": "No field records a decision that display is necessary, and the extraction leaves the decision-maker and criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "permitted_prescribed_light_display",
+      "statement_ids": [
+        "stmt13"
+      ],
+      "reason": "The lamp attributes do not identify permission to exhibit the prescribed set in the stated discretionary circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "annex_i_compliance",
+      "statement_ids": [
+        "stmt14"
+      ],
+      "reason": "The inventory has no Annex I compliance field, and the supplied extraction gives Annex I only as an external reference."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "power_driven_vessel_underway",
+      "statement_ids": [
+        "stmt15"
+      ],
+      "reason": "Ship records power-driven classification but does not represent legal underway status or its defining exclusions."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "forward_masthead_light",
+      "statement_ids": [
+        "stmt16"
+      ],
+      "reason": "The generic masthead_light flag does not identify a forward lamp or distinguish it from a second masthead light. Active exhibition is also unspecified."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "second_masthead_light",
+      "statement_ids": [
+        "stmt17"
+      ],
+      "reason": "There is no separate second masthead-light declaration or field for its position abaft of and higher than the forward light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "second_masthead_light_exemption",
+      "statement_ids": [
+        "stmt19"
+      ],
+      "reason": "The ship_length attribute supports the separate length concept. No field represents exemption from the second-light obligation or permission to exhibit that light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "all_round_white_light_and_sidelights_alternative",
+      "statement_ids": [
+        "stmt23"
+      ],
+      "reason": "The individual lamp fields do not identify white color or permission to substitute the two-light configuration for the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "maximum_speed",
+      "statement_ids": [
+        "stmt25"
+      ],
+      "reason": "The velocity fields are not identified as a vessel's maximum speed, and the inventory supplies no basis for expressing a maximum in knots."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "all_round_white_light_alternative",
+      "statement_ids": [
+        "stmt26"
+      ],
+      "reason": "The all-round light fields do not identify white color or permission to use that light in place of the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "use_of_all_round_white_light_alternative",
+      "statement_ids": [
+        "stmt27"
+      ],
+      "reason": "The all-round light switch state does not identify white color or establish that the vessel is exhibiting the light as a substitute for the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "sidelight_display_practicability",
+      "statement_ids": [
+        "stmt28"
+      ],
+      "reason": "Sidelight attributes do not establish whether exhibiting sidelights is practicable, and the extraction supplies no criterion for practicability."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "centreline_fitting_impracticability",
+      "statement_ids": [
+        "stmt30"
+      ],
+      "reason": "No field represents the feasibility of fitting either specified light to the fore and aft centreline. The extraction leaves the practicability criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "combined_sidelight_lantern",
+      "statement_ids": [
+        "stmt31"
+      ],
+      "reason": "The sidelight fields do not identify whether both sidelights share one lantern."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "light_centreline_displacement",
+      "statement_ids": [
+        "stmt32"
+      ],
+      "reason": "No field represents permission to displace a light from the fore and aft centreline or the associated lantern placement."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "use_of_light_centreline_displacement",
+      "statement_ids": [
+        "stmt33"
+      ],
+      "reason": "The inventory records no mounting position or use of the permitted displacement for either light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "combined_sidelight_lantern_location",
+      "statement_ids": [
+        "stmt34"
+      ],
+      "reason": "No field identifies the combined lantern or its alignment with the vessel centreline or the other light. The extraction supplies no placement tolerance."
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "model_sha256": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+  "byte_identical": false,
+  "property_generated": true,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

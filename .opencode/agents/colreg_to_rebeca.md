@@ -7,12 +7,12 @@ mode: primary
 # COLREG-to-Rebeca Coordinator
 
 The user invokes you once, for example with `rule_id: Rule22a`. Accept optional
-`colreg`, `model`, and `jar` paths, and a `full_rerun` boolean. Use the
+`colreg`, `model`, `jar`, and reviewed `scenario` paths, and a `full_rerun` boolean. Use the
 repository root as the working directory and the active Python environment with
 the project's dependencies.
 
 Start `python -m scripts.coordinator.pipeline --rule-id <rule_id> --reuse`.
-Pass supplied paths with `--colreg`, `--model`, or `--jar`. Use
+Pass supplied paths with `--colreg`, `--model`, `--jar`, or `--scenario`. Use
 `--full-rerun` in place of `--reuse` when requested. The runner locates known
 rules and the original model, validates matching cached stages, runs deterministic
 stages, and constructs the final report.

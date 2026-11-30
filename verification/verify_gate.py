@@ -195,6 +195,7 @@ def _main(argv: list[str] | None = None) -> None:
     parser.add_argument("--output-file", metavar="PATH", help="Also write JSON result atomically to PATH")
     parser.add_argument("--output-json", action="store_true", help="Print JSON result to stdout")
     parser.add_argument("--rmc-timeout", type=int, default=120)
+    parser.add_argument("--scenario-plan", type=Path, help="Check scenario assertion and reachability evidence")
     parser.add_argument("--vacuity-timeout", type=int, default=60)
     parser.add_argument("--max-mutants", type=int, default=50)
     parser.add_argument("--mutation-timeout", type=int, default=600)
@@ -214,6 +215,13 @@ def _main(argv: list[str] | None = None) -> None:
     jar = str(safe_path(args.jar))
     model = str(safe_path(args.model))
     prop = str(safe_path(args.property))
+    plan = None
+    if args.scenario_plan:
+        if args.mutation or args.vacuity:
+            parser.error("Scenario coverage uses direct antecedent queries and cannot be combined with optional checks")
+        from verification.scenario_coverage import prove_coverage, validate_plan
+        plan = json.loads(args.scenario_plan.read_text())
+        validate_plan(plan, model, prop)
 
     skip_vacuity = not args.vacuity
     skip_mutation = not args.mutation
@@ -232,6 +240,18 @@ def _main(argv: list[str] | None = None) -> None:
         skip_vacuity=skip_vacuity,
         skip_mutation=skip_mutation,
     )
+    if plan is not None:
+        coverage = prove_coverage(plan, result, jar, model, Path(args.output_dir), args.rmc_timeout)
+        _write_atomic(Path(args.output_dir) / "guard_coverage.json", coverage)
+        if (result['verification_status'] == 'satisfied'
+                and any(row['reachability'] != 'reachable' or row['assertion_outcome'] != 'satisfied'
+                        for row in coverage.values())):
+            result['verification_status'] = 'unknown'
+            result['verified'] = result['passes_gate'] = False
+        if result['verification_status'] == 'violated' and not any(
+            row['assertion_outcome'] == 'violated' for row in coverage.values()
+        ):
+            result['verification_status'] = 'unknown'
 
     # Always write the canonical pipeline artifact — no LLM handover needed.
     artifact_path = step_artifact_path(args.rule_id, "verification", Path(args.base_dir))

@@ -1,0 +1,384 @@
+{
+  "rule_id": "Rule-13b",
+  "status": "partial",
+  "interpretation": "symbolic candidates only where caveats are present; no inferred model units or behavior",
+  "semantic_uncertainties": {
+    "stmt01": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ],
+    "stmt02": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ],
+    "stmt04": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ],
+    "stmt05": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Regulatory interpretation requires established comparability with source unit 'degrees'; model units are unknown and no conversion is applied.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt04: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt04: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ],
+    "stmt03": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt04: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt04: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt04: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Regulatory interpretation requires established comparability with source unit 'degrees'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt04: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ],
+    "stmt06": [
+      "The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Regulatory interpretation requires established comparability with source unit 'degrees'; model units are unknown and no conversion is applied.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt04: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt04: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: The assignment of the approaching role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: The assignment of the approached role to a particular Ship instance depends on the encounter and is unresolved.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no operational test for whether visual observation is possible.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives no measurement or threshold for deciding whether a vessel is coming up with another.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction.",
+      "Prerequisite stmt05: Prerequisite stmt04: Prerequisite stmt02: Unresolved extraction assumption: The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    ]
+  },
+  "open_assumptions": [
+    {
+      "source_text": "one can be observed visually from the other",
+      "reason": "The text gives no operational test for whether visual observation is possible."
+    },
+    {
+      "source_text": "coming up with another vessel",
+      "reason": "The text gives no measurement or threshold for deciding whether a vessel is coming up with another."
+    },
+    {
+      "source_text": "abaft her beam",
+      "reason": "The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction."
+    },
+    {
+      "source_text": "at night she would be able to see only the sternlight of that vessel but neither of her sidelights",
+      "reason": "The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    }
+  ],
+  "references": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. The definition depends on visual observability between the vessels, which the available visibility fields and proximity flag do not establish."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. The section scope depends on pairwise visual observability, so it cannot serve as an executable antecedent."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt04. Unresolved prerequisite stmt05. Overtaking is a classification of an ordered vessel pair and requires executable scope, approach, and relative direction conditions."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Individual vessel positions, directions, and velocities do not establish a criterion for one vessel coming up with the other."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt04. The strict comparison of more than 22.5 degrees abaft the approached vessel's beam requires a beam-relative measure for the ordered pair and established model units comparable to degrees."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt05. The definition describes what the approaching vessel would see at night from the specified relative position. The available light flags and ranges do not establish that it would see the approached vessel's sternlight and neither sidelight."
+    }
+  ],
+  "unresolved": [
+    "Both vessel entities map to Ship instances s1 and s2. Assignment of the approaching and approached roles depends on the encounter. Neither role is resolved to an instance, and no executable predicate with explicit role bindings is supplied.",
+    "stmt01, in_sight_of_one_another, remains unbound for both vessel roles. Individual visibility range and restricted visibility fields and the MapServer proximity flag do not establish whether one vessel can be observed visually from the other. The extraction supplies no operational test for visual observability.",
+    "stmt02, vessels_in_sight, remains unbound for both vessel roles. It is an encounter-level scope condition that depends on the unresolved visual observability in stmt01.",
+    "stmt03, overtaking, remains unbound for both the overtaking and overtaken roles. The inventory has no state identifying those roles, and the classification depends on unresolved scope, relative approach, and beam-relative direction in stmt02, stmt04, and stmt05.",
+    "stmt04, coming_up_with_another_vessel, remains unbound for both vessel roles. The inventory supplies individual motion fields, while the extraction supplies no measurement or threshold for determining relative approach. The scope in stmt02 also remains unresolved.",
+    "stmt05, direction_abaft_beam, remains unbound for both roles. The approached vessel's beam is the reference, and the extraction supplies no convention for measuring the approaching vessel's relative direction. The inventory supplies no established beam-relative angle. Model units are unknown, comparability with degrees is unestablished, and no conversion is applied. The scope and relative approach prerequisites in stmt02 and stmt04 remain unresolved.",
+    "stmt06, nighttime_light_visibility, remains unbound for both the observing vessel and the vessel carrying the lights. The extraction supplies no method for evaluating hypothetical nighttime visibility from the stated relative position. Light flags and ranges do not establish the observer-relative visibility of the sternlight and the exclusion of both sidelights. The scope and relative direction prerequisites in stmt02 and stmt05 remain unresolved."
+  ],
+  "blocked": {
+    "stmt01": [
+      "Unsupported statement role",
+      "Multiple participant roles require an explicit relational predicate",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt02": [
+      "Multiple participant roles require an explicit relational predicate",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt03": [
+      "Unsupported statement role",
+      "Multiple participant roles require an explicit relational predicate",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt02",
+      "Unresolved prerequisite stmt04",
+      "Unresolved prerequisite stmt05"
+    ],
+    "stmt04": [
+      "Multiple participant roles require an explicit relational predicate",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt02"
+    ],
+    "stmt05": [
+      "Multiple participant roles require an explicit relational predicate",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt02",
+      "Unresolved prerequisite stmt04"
+    ],
+    "stmt06": [
+      "Unsupported statement role",
+      "Multiple participant roles require an explicit relational predicate",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt02",
+      "Unresolved prerequisite stmt05"
+    ]
+  },
+  "assumed_prerequisites": {},
+  "boolean_predicates": {},
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [],
+  "scenario": null,
+  "refinement_guard_status": {},
+  "binding_unresolved": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "in_sight_of_one_another",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The definition requires visual observability between the two vessels. Ship holds visibility range and restricted visibility fields, and MapServer holds a proximity flag. The inventory provides no visual observation test for the pair."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "in_sight_of_one_another",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The definition concerns whether one vessel can be visually observed from the other. The other vessel's visibility range and restricted visibility fields provide insufficient evidence for that relationship."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "vessels_in_sight",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "This scope depends on whether the vessel and the other vessel are in sight of one another. The inventory provides individual visibility attributes but leaves visual observability for the pair unresolved."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "vessels_in_sight",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The scope is a property of the encounter between the two vessels. The inventory provides no Ship field that determines whether the other vessel is part of a pair in sight of one another."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "overtaking",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The definition assigns overtaking status using the scope, approach, and relative direction conditions. The inventory provides no Ship state variable that classifies the vessel as overtaking the other vessel."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "overtaking",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The other vessel is the vessel being overtaken in this relation. The inventory provides no Ship state variable identifying that encounter role."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "coming_up_with_another_vessel",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "Coming up with another vessel requires evidence of a relative approach. Ship stores individual position, direction, and velocity, and the supplied evidence gives no criterion for determining this relationship."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "coming_up_with_another_vessel",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "This condition concerns another ship's approach to the other vessel. The inventory provides individual motion fields but no field that establishes the relative approach or an operational criterion for it."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "direction_abaft_beam",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The comparison requires the vessel's approach direction measured in degrees abaft the other vessel's beam. The Ship direction and coordinate declarations provide no beam-relative angle or established measurement convention."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "direction_abaft_beam",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The other vessel's beam is the reference for the angle. The inventory does not establish a field giving the approaching vessel's direction in degrees relative to that beam."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "nighttime_light_visibility",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "The predicate requires the approaching vessel's view of the other vessel's sternlight and sidelights from its relative position at night. The available light flags and ranges provide no observer-relative visibility test."
+    },
+    {
+      "kind": "concept",
+      "entity": "other_vessel",
+      "concept": "nighttime_light_visibility",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "The other vessel carries the relevant lights. Its light flags and ranges give insufficient evidence that an approaching vessel at the specified relative position would see the sternlight and neither sidelight at night."
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "model_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "byte_identical": true,
+  "property_generated": false,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

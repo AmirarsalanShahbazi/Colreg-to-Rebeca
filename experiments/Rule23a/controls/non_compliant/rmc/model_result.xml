@@ -1,0 +1,1765 @@
+<model-checking-report>
+<system-info>
+	<total-spent-time>2</total-spent-time>
+	<reached-states>17</reached-states>
+	<reached-transitions>19</reached-transitions>
+	<consumed-mem>204</consumed-mem>
+</system-info>
+<checked-property>
+	<type>Reachability</type>
+	<name>Deadlock-Freedom and No Deadline Missed</name>
+	<result>assertion failed</result>
+	<message>scenario_stmt21_s1</message>
+<options>
+	<option>Export state space</option>
+	<option>Safe mode is enabled</option>
+	<option>FTTS</option>
+</options>
+</checked-property>
+<counter-example-trace>
+<state id="1_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="0" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+			<message arrival="0" deadline="infinity" sender="s1">generatePath(s1, 1, 5, 13, 47, 13, 12, 20)</message>
+			<message arrival="0" deadline="infinity" sender="s2">generatePath(s2, 2, 10, 5, 12, 10, 10, 20)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="1_0" destination="2_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="theMap" title="SCANOBSTACLES"/></transition>
+<state id="2_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+			<message arrival="0" deadline="infinity" sender="s1">generatePath(s1, 1, 5, 13, 47, 13, 12, 20)</message>
+			<message arrival="0" deadline="infinity" sender="s2">generatePath(s2, 2, 10, 5, 12, 10, 10, 20)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="2_0" destination="3_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="theMap" title="SCANOBSTACLES"/></transition>
+<state id="3_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s1">generatePath(s1, 1, 5, 13, 47, 13, 12, 20)</message>
+			<message arrival="0" deadline="infinity" sender="s2">generatePath(s2, 2, 10, 5, 12, 10, 10, 20)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="3_0" destination="4_0" executionTime="0" shift="0"> <messageserver sender="s1" owner="theMap" title="GENERATEPATH"/></transition>
+<state id="4_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s2">generatePath(s2, 2, 10, 5, 12, 10, 10, 20)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="4_0" destination="5_0" executionTime="0" shift="0"> <messageserver sender="s2" owner="theMap" title="GENERATEPATH"/></transition>
+<state id="5_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="5_0" destination="6_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="s1" title="ONLASERSCAN"/></transition>
+<state id="6_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="6_0" destination="7_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="s1" title="ONNEWPATH"/></transition>
+<state id="7_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">1</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="7_0" destination="8_0" executionTime="0" shift="0"> <messageserver sender="s1" owner="s1" title="UPDATEMOVINGSTATUS"/></transition>
+<state id="8_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, -1, -1, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s1">updateShipLocation(1, 5, 13, 0, 0, 12, 20)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="8_0" destination="9_0" executionTime="0" shift="0"> <messageserver sender="s1" owner="theMap" title="UPDATESHIPLOCATION"/></transition>
+<state id="9_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">0</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="105" sender="theMap">onLaserScan([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, 5, 13, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="9_0" destination="10_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="s2" title="ONLASERSCAN"/></transition>
+<state id="10_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="theMap">onNewPath([2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ])</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, 5, 13, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="10_0" destination="11_0" executionTime="0" shift="0"> <messageserver sender="theMap" owner="s2" title="ONNEWPATH"/></transition>
+<state id="11_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">2</variable>
+			<variable name="Ship.velocity" type="int">1</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s2">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, 5, 13, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="11_0" destination="12_0" executionTime="0" shift="0"> <messageserver sender="s2" owner="s2" title="UPDATEMOVINGSTATUS"/></transition>
+<state id="12_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">1</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="126" deadline="infinity" sender="s2">updateMovingStatus(true)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, 5, 13, 0, 0, -1, -1, 0, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="0" deadline="infinity" sender="s2">updateShipLocation(2, 10, 5, 1, 0, 10, 20)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>0</now>
+	</rebec>
+</state>
+<transition source="12_0" destination="13_0" executionTime="0" shift="0"> <messageserver sender="s2" owner="theMap" title="UPDATESHIPLOCATION"/></transition>
+<state id="13_0" atomicpropositions="ap_s1_vessel_type_powerdriven," >
+	<rebec name="s1">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">1</variable>
+			<variable name="Ship.targetX" type="int">47</variable>
+			<variable name="Ship.targetY" type="int">13</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10131047, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[1, 10131006, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">16</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">5</variable>
+			<variable name="Ship.ship_y" type="int">13</variable>
+			<variable name="Ship.ship_dir" type="int">0</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">12</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="1" deadline="infinity" sender="s1">sc_ordinary_night_sample()</message>
+			<message arrival="251" deadline="infinity" sender="s1">updateMovingStatus(true)</message>
+		</queue>
+		<now>1</now>
+	</rebec>
+	<rebec name="s2">
+		<statevariables>
+			<variable name="Ship.ship_index" type="byte">2</variable>
+			<variable name="Ship.targetX" type="int">12</variable>
+			<variable name="Ship.targetY" type="int">10</variable>
+			<variable name="Ship.distance2target" type="int">9999</variable>
+			<variable name="Ship.target_tolerance" type="int">2</variable>
+			<variable name="Ship.obstacles" type="int[101]">[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.front_obstacle" type="int">9999</variable>
+			<variable name="Ship.targets" type="int[11]">[1, 10101012, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moves" type="int[101]">[2, 10061011, 10071012, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ]</variable>
+			<variable name="Ship.moveidx" type="int">0</variable>
+			<variable name="Ship.isWaiting" type="boolean">false</variable>
+			<variable name="Ship.waits" type="int">0</variable>
+			<variable name="Ship.max_waiting_rounds" type="int">21</variable>
+			<variable name="Ship.failures" type="int">0</variable>
+			<variable name="Ship.scan_before_move" type="boolean">false</variable>
+			<variable name="Ship.default_time_cross" type="int">1819</variable>
+			<variable name="Ship.default_time_cross_diag" type="int">2572</variable>
+			<variable name="Ship.default_velocity" type="int">1</variable>
+			<variable name="Ship.ship_x" type="int">10</variable>
+			<variable name="Ship.ship_y" type="int">5</variable>
+			<variable name="Ship.ship_dir" type="int">1</variable>
+			<variable name="Ship.velocity" type="int">0</variable>
+			<variable name="Ship.ship_length" type="int">10</variable>
+			<variable name="Ship.ship_width" type="int">20</variable>
+			<variable name="Ship.ship_draught" type="int">3</variable>
+			<variable name="Ship.ship_velocity" type="int">11</variable>
+			<variable name="Ship.original_velocity" type="int">11</variable>
+			<variable name="Ship.vis_range" type="int">1200</variable>
+			<variable name="Ship.restricted_visibility" type="boolean">false</variable>
+			<variable name="Ship.contains_hazardous" type="boolean">false</variable>
+			<variable name="Ship.vessel_type_powerdriven" type="boolean">true</variable>
+			<variable name="Ship.engine_on" type="boolean">true</variable>
+			<variable name="Ship.masthead_light" type="boolean">true</variable>
+			<variable name="Ship.masthead_light_range" type="int">6</variable>
+			<variable name="Ship.side_light" type="boolean">true</variable>
+			<variable name="Ship.side_light_on" type="boolean">true</variable>
+			<variable name="Ship.side_light_range" type="int">3</variable>
+			<variable name="Ship.stern_light" type="boolean">true</variable>
+			<variable name="Ship.stern_light_range" type="int">3</variable>
+			<variable name="Ship.towing_light" type="boolean">true</variable>
+			<variable name="Ship.towing_light_range" type="int">3</variable>
+			<variable name="Ship.signal_light" type="boolean">true</variable>
+			<variable name="Ship.signal_light_range" type="int">3</variable>
+			<variable name="Ship.allround_light" type="boolean">true</variable>
+			<variable name="Ship.allround_light_on" type="boolean">true</variable>
+			<variable name="Ship.allround_light_range" type="int">2</variable>
+			<variable name="Ship.sc_underway" type="boolean">false</variable>
+			<variable name="Ship.sc_stern_light_on" type="boolean">false</variable>
+			<variable name="Ship.sc_ordinary_night_ready" type="boolean">false</variable>
+		</statevariables>
+		<queue>
+			<message arrival="126" deadline="infinity" sender="s2">updateMovingStatus(true)</message>
+		</queue>
+		<now>1</now>
+	</rebec>
+	<rebec name="theMap">
+		<statevariables>
+			<variable name="MapServer.ship_loc_dir_vel" type="int[9]">[2, 5, 13, 0, 0, 10, 5, 1, 0, ]</variable>
+			<variable name="MapServer.speed_safe_range" type="int">7</variable>
+			<variable name="MapServer.ship1_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.ship2_inside_traffic_zone" type="boolean">false</variable>
+			<variable name="MapServer.undercurrent" type="int">3</variable>
+			<variable name="MapServer.ships_close_to_each_other" type="boolean">true</variable>
+		</statevariables>
+		<queue>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s2, 2, 100, 180, 6)</message>
+			<message arrival="100" deadline="infinity" sender="theMap">scanObstacles(s1, 1, 100, 180, 6)</message>
+		</queue>
+		<now>1</now>
+	</rebec>
+</state>
+<transition source="13_0" destination="assertion failed" executionTime="100" shift="0"> <messageserver sender="s1" owner="s1" title="SC_ORDINARY_NIGHT_SAMPLE"/></transition>
+<state id="assertion failed" atomicpropositions="assertion failed">
+</state>
+</counter-example-trace>
+</model-checking-report>

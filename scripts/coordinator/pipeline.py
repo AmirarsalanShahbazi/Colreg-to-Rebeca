@@ -91,6 +91,10 @@ class Coordinator:
         rule, self.agent_id, self.colreg, self.model = rule_inputs(args.rule_id, args.colreg, args.model)
         self.exp = Experiment(rule, args.experiments_dir)
         self.jar = (args.jar or ROOT / read(RMC_CONFIG)['jar']).resolve()
+        scenario = getattr(args, 'scenario', None)
+        self.scenario = scenario.resolve() if scenario else None
+        if self.scenario and not self.scenario.is_file():
+            raise ValueError(f'Missing scenario specification: {self.scenario}')
         self.mode = 'full_rerun' if args.full_rerun else 'reuse'
         self.work = self.exp.work_root / 'coordinator'
         self.state_path = self.work / 'state.json'
@@ -102,19 +106,39 @@ class Coordinator:
         colreg = folder / 'colreg_extraction.json'
         rebeca = folder / 'rebeca_extraction.json'
         bound = folder / 'semantic_binding.json'
+        options = (self.scenario, self.colreg) if self.scenario else ()
+        proof = (folder / 'synthesis/scenario.json',) if self.scenario else ()
         return {
             'colreg_extraction': (self.colreg,),
             'rebeca_extraction': (self.model,),
             'binding': (colreg, rebeca),
-            'synthesis': (colreg, bound, rebeca, self.model),
-            'verification': (folder / 'synthesis/model.rebeca', folder / 'synthesis/model.property', self.jar),
+            'synthesis': (colreg, bound, rebeca, self.model, *options),
+            'verification': (folder / 'synthesis/model.rebeca', folder / 'synthesis/model.property', self.jar, *proof),
         }[stage]
 
     def contracts(self, stage):
+        if stage == 'verification' and self.scenario:
+            return (ROOT / 'verification/scenario_coverage.py', ROOT / 'verification/verify_gate.py')
+        unit_rules = ROOT / 'scripts/binding/units.py'
+        if stage == 'rebeca_extraction':
+            return (ROOT / 'scripts/extraction/rebeca_extractor.py', ROOT / 'schemas/rebeca_extraction.schema.json',
+                    unit_rules)
         if stage in LLM:
             agent, contract = LLM[stage]
-            return (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
+            paths = (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
+            if stage == 'binding':
+                paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules)
+            if stage == 'synthesis':
+                paths += (unit_rules,)
+                paths += tuple(ROOT / 'scripts/synthesis' / name for name in
+                               ('synthesis.py', 'refinement.py', 'atomic_property.py'))
+                if self.scenario:
+                    paths += (ROOT / 'scripts/synthesis/scenario.py', ROOT / 'schemas/scenario-refinement.schema.json')
+            return paths
         return ()
+
+    def synthesis_options(self):
+        return ['--scenario', str(self.scenario), '--regulation', str(self.colreg)] if self.scenario else []
 
     def stages_current(self):
         records = self.exp.inspect()['stages']
@@ -149,8 +173,10 @@ class Coordinator:
         success = current['last_success']
         if not REQUIRED[stage] <= success['artifacts'].keys():
             return False
+        if stage == 'synthesis' and ('synthesis/scenario.json' in success['artifacts']) != bool(self.scenario):
+            return False
         return all(sha is not None and success['inputs'].get(key) == sha
-                   for key, sha in snapshot(self.stage_inputs(stage)).items())
+                   for key, sha in snapshot((*self.stage_inputs(stage), *self.contracts(stage))).items())
 
     def managed(self, stage, runner, args, *, expected=None):
         common = ['--rule', self.exp.rule, '--experiments-dir', str(self.exp.folder.parent)]
@@ -183,7 +209,7 @@ class Coordinator:
             data = {'colreg_extraction': colreg, 'rebeca_extraction': binding.compact_inventory(rebeca)}
         else:
             prepared = self.managed('synthesis', synthesis._main,
-                                    ['--model', str(self.model), '--prepare-only'], expected=tracked)
+                                    ['--model', str(self.model), '--prepare-only', *self.synthesis_options()], expected=tracked)
             data = read(prepared['request'])
         request = {
             'request_id': uuid4().hex, 'stage': stage, 'agent': agent,
@@ -211,7 +237,7 @@ class Coordinator:
             self.managed(stage, binding._main, ['--response', str(response)], expected=expected)
         else:
             self.managed(stage, synthesis._main,
-                         ['--model', str(self.model), '--response', str(response)], expected=expected)
+                         ['--model', str(self.model), '--response', str(response), *self.synthesis_options()], expected=expected)
 
     def record(self, stage, status):
         record = self.exp.inspect()['stages'][stage]
@@ -237,11 +263,17 @@ class Coordinator:
         elif stage == 'synthesis':
             output = folder / ('result' if scratch else 'synthesis')
             response = read(output / 'response.json')
+            report = read(output / 'report.json')
             if not scratch:
                 colreg, bound = map(read, self.stage_inputs(stage)[:2])
-                request, model = synthesis.prepare(colreg, bound, self.model.read_bytes())
-                synthesis.validate_response(response, request, model)
-            report = read(output / 'report.json')
+                source = self.model.read_bytes()
+                options = {'scenario_spec': read(self.scenario), 'regulation': self.colreg.read_bytes()} if self.scenario else {}
+                request, model = synthesis.prepare(colreg, bound, source, **options)
+                generated = synthesis.validate_response(response, request, model)
+                result, patches, introduced = synthesis.materialize_model(source, request, response, generated)
+                if (result != (output / 'model.rebeca').read_bytes() or patches != read(output / 'patches.json')
+                        or introduced != report.get('introduced_variables', [])):
+                    raise ValueError('Published synthesis output disagrees with the deterministic patch plan')
             if digest(output / 'model.rebeca') != report['model_sha256']:
                 raise ValueError('Synthesis model does not match its report')
             prop = output / 'model.property'
@@ -291,7 +323,11 @@ class Coordinator:
             ],
             'binding_status': bound.get('status'),
             'synthesis_status': synthesis_report.get('status'),
+            'scenario': synthesis_report.get('scenario'),
             'binding_unresolved': bound.get('unresolved_concepts', []),
+            'introduced_variables': synthesis_report.get('introduced_variables', []),
+            'rejected_refinements': synthesis_report.get('rejected_refinements', []),
+            'refinement_guard_status': synthesis_report.get('refinement_guard_status', {}),
             'unresolved': synthesis_report.get('unresolved', []),
             'semantic_uncertainties': synthesis_report.get('semantic_uncertainties', {}),
             'open_assumptions': synthesis_report.get('open_assumptions', colreg.get('open_assumptions', [])),
@@ -353,7 +389,9 @@ class Coordinator:
                     self.managed(stage, rebeca_extractor._main, ['--input', str(self.model)])
                     status = 'executed'
                 else:
-                    self.managed(stage, verify_gate._main, ['--jar', str(self.jar)])
+                    scenario_options = (['--scenario-plan', str(self.exp.folder / 'synthesis/scenario.json')]
+                                        if self.scenario else [])
+                    self.managed(stage, verify_gate._main, ['--jar', str(self.jar), *scenario_options])
                     status = 'executed'
 
                 self.record(stage, status)
@@ -376,8 +414,11 @@ class Coordinator:
         return self.report('completed')
 
     def selection(self):
-        return {'rule': self.exp.rule, 'rule_id': self.agent_id, 'mode': self.mode,
-                'colreg': path_key(self.colreg), 'model': path_key(self.model), 'jar': path_key(self.jar)}
+        selection = {'rule': self.exp.rule, 'rule_id': self.agent_id, 'mode': self.mode,
+                     'colreg': path_key(self.colreg), 'model': path_key(self.model), 'jar': path_key(self.jar)}
+        if self.scenario:
+            selection['scenario'] = path_key(self.scenario)
+        return selection
 
     def verification_result(self, *, failed=False):
         folder = self.exp.folder / 'verification'
@@ -395,6 +436,9 @@ class Coordinator:
         summary = verification_summary(payload, xml)
         summary['result'] = path_key(result)
         summary['xml'] = path_key(xml) if xml.is_file() else None
+        coverage = (scratch if failed else folder) / 'guard_coverage.json'
+        if coverage.is_file():
+            summary['guard_coverage'] = read(coverage)
         assessment = folder / 'assessment.md'
         if not failed and assessment.is_file():
             summary['assessment'] = path_key(assessment)
@@ -414,6 +458,7 @@ def main(argv=None):
     parser.add_argument('--colreg', type=Path)
     parser.add_argument('--model', type=Path)
     parser.add_argument('--jar', type=Path)
+    parser.add_argument('--scenario', type=Path, help='Opt in to a reviewed scenario refinement')
     parser.add_argument('--experiments-dir', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reuse', action='store_true', help='Reuse current matching outputs (default)')

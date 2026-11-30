@@ -1,0 +1,55 @@
+{
+  "protocol": "EVALUATION.md",
+  "csc": {
+    "verdict": "partially formalizable",
+    "source_obligations": 6,
+    "symbolically_encoded": 5,
+    "physically_established": 0,
+    "limits": [
+      "Legal prescription assumed",
+      "Annex I intensity unresolved",
+      "Physical visibility and color-specific applicability unresolved",
+      "Six model units unknown"
+    ]
+  },
+  "tqc": {
+    "syntax": 1,
+    "attributes": 2,
+    "actors": 2,
+    "hallucination_freedom": 1,
+    "expression_completeness": 1,
+    "atomic_granularity": 2,
+    "total": 9,
+    "previous_total": 6,
+    "symbolically_represented_attributes": 6,
+    "relevant_attributes": 8,
+    "regulated_roles": 1,
+    "covered_instances": [
+      "s1",
+      "s2"
+    ]
+  },
+  "verification": {
+    "toolchain": "2.14-colreg-timing.1",
+    "compiled": true,
+    "assertions_wired": 10,
+    "coordinator_status": "failed",
+    "coordinator_error": "model.out timed out after 30s",
+    "verdict": "satisfied",
+    "reached-states": 5470,
+    "reached-transitions": 6512,
+    "counterexample_transitions": 0,
+    "source_result": "experiments/Rule22a/verification/evaluation_retry/model_result.xml",
+    "retry": "experiments/Rule22a/verification/evaluation_retry/result.json",
+    "guard_note": "Previously recorded unreachable guard still applies: the model is byte-identical and all expanded assertions match.",
+    "prior_guard_evidence": "output/rule22a-atomic-unit-evaluation/prior.KGLLjD/experiment/verification/guard_audit.json",
+    "new_vacuity_checks_run": false
+  },
+  "synthesis": {
+    "definitions": 12,
+    "assertions": 10,
+    "model_byte_identical": true,
+    "scenario_used": false,
+    "conversion_count": 0
+  }
+}

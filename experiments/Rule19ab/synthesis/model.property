@@ -1,0 +1,17 @@
+// Reviewed scenario abstraction; see report.json for scope and evidence.
+// For the s1–s2 pair, lack of mutual visual sight is an externally sampled scenario fact held for the run. It is independent of modeled fog and machinery readiness.
+// This case covers s1 while moving inside the model’s activated fog zone. The existing restricted_visibility flag and positive cell-motion velocity delimit that modeled subset. The case leaves stationary navigation and the area near the zone outside scope.
+// An external assessment supplies whether s1 has the capability required by the quoted duty. The scenario samples either answer once and holds it. The abstraction adds no engine controller, timing threshold, or claim about operational readiness in the reference model.
+property {
+  define {
+    ap_s1_sc_fog_readiness_ready = (s1.sc_fog_readiness_ready == true);
+    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);
+    ap_s1_restricted_visibility = (s1.restricted_visibility == true);
+    ap_s1_velocity = (s1.velocity > 0);
+    ap_s1_sc_pair_not_in_sight = (s1.sc_pair_not_in_sight == true);
+    ap_s1_sc_engines_ready = (s1.sc_engines_ready == true);
+  }
+  Assertion {
+    scenario_stmt04_s1: !(ap_s1_sc_fog_readiness_ready && ap_s1_vessel_type_powerdriven && ap_s1_restricted_visibility && ap_s1_velocity && ap_s1_sc_pair_not_in_sight) || ap_s1_sc_engines_ready;
+  }
+}

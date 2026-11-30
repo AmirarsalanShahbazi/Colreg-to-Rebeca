@@ -1,6 +1,7 @@
 """Synthetic unit fixtures are not recovered Rule 22(a) binding artifacts."""
 import copy
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -38,14 +39,204 @@ def response(request):
             'unresolved': ['Synthetic unresolved summary'] if request['blocked'] or request['semantic_uncertainties'] else []}
 
 
+def expanded_assertions(property_text):
+    """Inline the new definitions to compare against the previous invariants."""
+    definitions = dict(re.findall(r'^    (\w+) = (\(.+\));$', property_text, re.M))
+    return [re.sub(r'\bap_\w+\b', lambda m: definitions[m[0]], line.strip())
+            for line in property_text.splitlines() if re.match(r'^    \w+: ', line)]
+
+
 def test_supported_scoped_property_and_actors():
     request, model = prepare(*fixture(), SOURCE)
     result = response(request)
     validate_response(result, request, model)
-    assert result['property_content'] == ('property {\n  Assertion {\n'
-        '    stmt02_vessel_s1: !((s1.length >= 50)) || (s1.range >= 6);\n'
-        '    stmt02_vessel_s2: !((s2.length >= 50)) || (s2.range >= 6);\n  }\n}\n')
+    assert expanded_assertions(result['property_content']) == [
+        'stmt02_vessel_s1: !((s1.length >= 50)) || (s1.range >= 6);',
+        'stmt02_vessel_s2: !((s2.length >= 50)) || (s2.range >= 6);',
+    ]
     assert 'self.tick' not in json.dumps(request)
+
+
+@pytest.mark.parametrize('relational_sid', ['stmt01', 'stmt02'])
+def test_multiple_participant_roles_are_not_projected_onto_actor_local_fields(relational_sid):
+    colreg, binding = fixture()
+    colreg['extraction']['entities'].append({
+        'id': 'counterpart', 'name': 'other vessel', 'type': 'participant', 'source_text': 'other vessel',
+    })
+    scope, obligation = colreg['extraction']['statements']
+    relation = scope if relational_sid == 'stmt01' else obligation
+    relation['subjects'] = ['vessel', 'counterpart']
+    relation['predicate'] = 'Compare a measurement for an ordered pair of vessels.'
+    relation_binding = next(b for b in binding['bindings'] if b['concept'] == relation['concept'])
+    for original in (binding['bindings'][0], relation_binding):
+        record = copy.deepcopy(original)
+        record.update(entity='counterpart', statement_ids=[relational_sid])
+        binding['bindings'].append(record)
+
+    colreg['extraction']['statements'].append({
+        **obligation, 'id': 'stmt03', 'subjects': ['vessel'], 'applies_when': [],
+    })
+    binding['bindings'][0]['statement_ids'].append('stmt03')
+    binding['bindings'][2]['statement_ids'].append('stmt03')
+    request, model = prepare(colreg, binding, SOURCE)
+    assert 'Multiple participant roles require an explicit relational predicate' in request['blocked'][relational_sid]
+    if relational_sid == 'stmt01':
+        assert request['blocked']['stmt02'] == ['Unresolved prerequisite stmt01']
+    assert request['eligible_statements'] == ['stmt03']
+    result = response(request)
+    assert validate_response(result, request, model) == {'stmt03'}
+    assert 'counterpart' not in result['property_content']
+
+
+@pytest.fixture
+def boolean_display():
+    colreg, binding = fixture()
+    length, display = colreg['extraction']['statements']
+    display.update(concept='display_on', operator=None, value=None,
+                   predicate='The display shall be on.', applies_when=['stmt01', 'stmt03'])
+    colreg['extraction']['statements'].append({
+        **length, 'id': 'stmt03', 'concept': 'display_required', 'operator': None,
+        'value': None, 'predicate': 'Display is required.',
+    })
+    binding['bindings'][0]['statement_ids'].append('stmt03')
+    record = binding['bindings'][2]
+    for sid, concept, statement_index, field_index in (
+        ('stmt02', 'display_on', 1, 1), ('stmt03', 'display_required', 2, 2)
+    ):
+        if sid == 'stmt03':
+            record = copy.deepcopy(record)
+            binding['bindings'].append(record)
+        record.update(concept=concept, statement_ids=[sid],
+                      boolean_predicates=[{'statement_id': sid, 'value': True}],
+                      evidence=[{'input': 'colreg', 'pointer': f'/extraction/statements/{statement_index}'},
+                                {'input': 'rebeca', 'pointer': f'/reactive_classes/0/state_variables/{field_index}'}])
+        record['target']['variable'] = concept
+    source = SOURCE.replace(b'int range;', b'boolean display_on; boolean display_required;').replace(
+        b'range = 2;', b'display_on = false; display_required = true;')
+    return colreg, binding, source
+
+
+def test_boolean_grounding_preserves_both_applicability_guards(boolean_display):
+    colreg, binding, source = boolean_display
+    request, model = prepare(colreg, binding, source)
+    assert colreg['extraction']['statements'][1]['operator'] is None
+    assert request['boolean_predicates'] == {'stmt02': True, 'stmt03': True}
+    assert request['eligible_statements'] == ['stmt02']
+    result = response(request)
+    assert validate_response(result, request, model) == {'stmt02'}
+    for actor in ('s1', 's2'):
+        assert (f'stmt02_vessel_{actor}: !(({actor}.length >= 50) && ({actor}.display_required == true))'
+                f' || ({actor}.display_on == true);') in expanded_assertions(result['property_content'])
+    assert {a['statement_id'] for a in request['unit_assessments']} == {'stmt01'}
+
+
+def test_qualitative_statement_without_grounding_stays_unresolved(boolean_display):
+    colreg, binding, source = boolean_display
+    binding['bindings'][2].pop('boolean_predicates')
+    request, _ = prepare(colreg, binding, source)
+    assert 'No supported scalar comparison' in request['blocked']['stmt02']
+    assert request['canonical_supported_property'] == ''
+
+
+@pytest.mark.parametrize('explicit', [False, True])
+def test_unresolved_exception_blocks_boolean_obligation(boolean_display, explicit):
+    colreg, binding, source = boolean_display
+    obligation = colreg['extraction']['statements'][1]
+    colreg['extraction']['statements'].append({**obligation, 'id': 'stmt04', 'role': 'exception'})
+    binding['bindings'][0]['statement_ids'].append('stmt04')
+    binding['bindings'][2]['statement_ids'].append('stmt04')
+    if explicit:
+        obligation.update(operator='==', value=True)
+        binding['bindings'][2].pop('boolean_predicates')
+    request, _ = prepare(colreg, binding, source)
+    assert request['blocked']['stmt02'] == ['Unresolved exception applicability: stmt04']
+    assert request['canonical_supported_property'] == ''
+
+
+@pytest.fixture
+def specialized_scope():
+    colreg, binding = fixture()
+    colreg['extraction']['entities'].append({
+        'id': 'pilot_vessel', 'name': 'pilot vessel', 'type': 'participant',
+        'source_text': 'pilot vessel',
+    })
+    scope, obligation = colreg['extraction']['statements']
+    obligation['subjects'] = ['pilot_vessel']
+    scope['applies_when'] = ['stmt03']
+    colreg['extraction']['statements'].append({
+        **scope, 'id': 'stmt03', 'operator': '<=', 'value': 70, 'applies_when': [],
+    })
+    vessel, length, range_binding = binding['bindings']
+    vessel['statement_ids'] = length['statement_ids'] = ['stmt01', 'stmt03']
+    special = copy.deepcopy(vessel)
+    special.update(entity='pilot_vessel', statement_ids=['stmt02'])
+    special['evidence'] = [
+        {'input': 'colreg', 'pointer': '/extraction/entities/1'},
+        {'input': 'rebeca', 'pointer': '/reactive_classes/0'},
+        {'input': 'rebeca', 'pointer': '/reactive_classes/0/state_variables/2'},
+    ]
+    binding['bindings'].append(special)
+    range_binding['entity'] = 'pilot_vessel'
+    source = SOURCE.replace(b'int range;', b'int range; boolean vessel_type_pilot;').replace(
+        b'range = 2;', b'range = 2; vessel_type_pilot = true;')
+    return colreg, binding, source
+
+
+def test_specialized_participant_inherits_all_general_scope_guards(specialized_scope):
+    request, model = prepare(*specialized_scope)
+    result = response(request)
+    assert request['blocked'] == {}
+    assert validate_response(result, request, model) == {'stmt02'}
+    assertions = expanded_assertions(result['property_content'])
+    assert assertions == [
+        f'stmt02_pilot_vessel_{actor}: !(({actor}.length <= 70) && ({actor}.length >= 50)) || ({actor}.range >= 6);'
+        for actor in ('s1', 's2')
+    ]
+    result['property_content'] = result['property_content'].replace('ap_s1_length && ', '')
+    with pytest.raises(ValueError, match='Property differs'):
+        validate_response(result, request, model)
+
+
+@pytest.mark.parametrize('case', ['different_class', 'unrelated', 'uncited', 'not_a_member', 'mutable_category'])
+def test_incompatible_participant_scopes_still_fail(specialized_scope, case):
+    colreg, binding, source = specialized_scope
+    special = binding['bindings'][-1]
+    if case == 'different_class':
+        source = source.replace(b'main {', b'''reactiveclass Other(5) {
+statevars { int range; }
+Other() { range = 2; }
+}
+main { Other other():();''')
+        for record in (special, binding['bindings'][2]):
+            record['target'].update({'class': 'Other', 'instances': ['other']})
+    elif case == 'unrelated':
+        colreg['extraction']['entities'][1].update(name='observer', source_text='observer')
+    elif case == 'uncited':
+        special['evidence'].pop()
+    elif case == 'not_a_member':
+        source = source.replace(b'vessel_type_pilot = true;', b'vessel_type_pilot = false;')
+    else:
+        source = source.replace(b'self.tick() after(1);', b'vessel_type_pilot = false; self.tick() after(1);')
+    with pytest.raises(ValueError, match='Cross-participant scope requires explicit semantics'):
+        prepare(colreg, binding, source)
+
+
+def test_qualitative_specialized_obligation_and_scope_remain_unresolved(specialized_scope):
+    colreg, binding, source = specialized_scope
+    for statement in colreg['extraction']['statements']:
+        statement.update(operator=None, value=None)
+    binding['status'] = 'partial'
+    for concept in binding['bindings'][1:3]:
+        binding['unresolved_concepts'].append({
+            key: concept[key] for key in ('kind', 'entity', 'concept', 'statement_ids', 'reason')
+        })
+    del binding['bindings'][1:3]
+    request, model = prepare(colreg, binding, source)
+    assert request['eligible_statements'] == []
+    assert 'Unresolved prerequisite stmt01' in request['blocked']['stmt02']
+    assert 'No supported scalar comparison' in request['blocked']['stmt02']
+    assert request['canonical_supported_property'] == ''
+    assert not validate_response(response(request), request, model)
 
 
 @pytest.fixture
@@ -66,7 +257,7 @@ def test_prescribed_light_assumption_preserves_ten_scoped_checks(rule22a_inputs)
             'Legal applicability remains unresolved.')
     text = result['property_content']
     assert '// ' + note in text
-    assertions = [line.strip() for line in text.splitlines() if line.startswith('    ')]
+    assertions = expanded_assertions(text)
     ranges = (('masthead_light_range', 6), ('side_light_range', 3), ('stern_light_range', 3),
               ('towing_light_range', 3), ('allround_light_range', 3))
     assert assertions == [
@@ -122,7 +313,8 @@ def test_uncertainty_is_reported_without_vetoing_symbolic_candidates(uncertainty
     assert request['eligible_statements'] == ['stmt02']
     assert 'stmt02' in request['semantic_uncertainties']
     assert 'CONDITIONAL SYMBOLIC CHECKS' in request['canonical_supported_property']
-    assert '!((s1.length >= 50)) || (s1.range >= 6)' in request['canonical_supported_property']
+    assert ('stmt02_vessel_s1: !((s1.length >= 50)) || (s1.range >= 6);'
+            in expanded_assertions(request['canonical_supported_property']))
     validate_response(response(request), request, model)
 
 

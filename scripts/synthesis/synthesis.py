@@ -12,6 +12,7 @@ import argparse
 import difflib
 import json
 import os
+import operator
 import re
 import shutil
 import subprocess
@@ -20,6 +21,11 @@ import tempfile
 from pathlib import Path
 
 import jsonschema
+from scripts.binding.semantic_binding import validate_boolean_predicates
+from scripts.binding.units import assess, binding_assessments, literal, numeric_statement
+from scripts.synthesis.atomic_property import AtomicPredicates
+from scripts.synthesis import scenario
+from scripts.synthesis.refinement import plan_refinements, refinement_patches
 
 try:
     from .apply_model_patches import apply_patches, digest
@@ -38,6 +44,7 @@ PRESCRIBED_LIGHT_ASSUMPTION = (
     'These symbolic range checks assume the checked lights are prescribed for the vessel. '
     'Legal applicability remains unresolved.'
 )
+RELATIONAL_PREDICATE_BLOCKER = 'Multiple participant roles require an explicit relational predicate'
 
 
 def load(path):
@@ -52,13 +59,15 @@ def unique(items, key):
 
 
 def validate_binding(binding, colreg, model):
-    """Validate the documented v1 contract without changing upstream schemas."""
+    """Validate source bindings separately from any proposed derived state."""
     def require(condition, message):
         if not condition:
             raise ValueError(message)
     require(set(binding) == {'status', 'rule_id', 'bindings', 'unresolved_concepts'}, 'Invalid binding root')
     require(binding['status'] in ('ok', 'partial'), 'Invalid binding status')
     require(binding['rule_id'] == colreg['rule_id'], 'Rule ID mismatch')
+    if any('refinement' in record for record in binding['unresolved_concepts']):
+        jsonschema.validate(binding, load(ROOT / 'schemas/semantic-binding.schema.json'))
     statements = unique(colreg['extraction']['statements'], 'id')
     entities = unique(colreg['extraction']['entities'], 'id')
     classes = unique(model['reactive_classes'], 'name')
@@ -70,7 +79,13 @@ def validate_binding(binding, colreg, model):
         require(isinstance(records, list), 'Binding records must be arrays')
         for record in records:
             base = {'kind', 'entity', 'concept', 'statement_ids', 'reason'}
-            require(set(record) == base | ({'target', 'match_type', 'evidence', 'limitations'} if resolved else set()), 'Invalid binding record')
+            if resolved:
+                base |= {'target', 'match_type', 'evidence', 'limitations'}
+                if 'boolean_predicates' in record:
+                    base.add('boolean_predicates')
+            elif 'refinement' in record:
+                base.add('refinement')
+            require(set(record) == base, 'Invalid binding record')
             key = record['kind'], record['entity'], record['concept']
             require(key in expected and key not in seen, 'Unknown or duplicate binding')
             seen.add(key)
@@ -80,6 +95,8 @@ def validate_binding(binding, colreg, model):
             expected_ids = {s['id'] for s in statements.values() if record['entity'] in s['subjects'] and (record['kind'] == 'entity' or s['concept'] == record['concept'])}
             require(set(ids) == expected_ids, 'Binding statement coverage mismatch')
             if not resolved:
+                require(record.get('refinement') is None or record['kind'] == 'concept',
+                        'Only unresolved concepts can propose refinement')
                 continue
             target = record['target']
             require(set(target) == {'class', 'instances', 'variable'}, 'Invalid binding target')
@@ -109,6 +126,7 @@ def validate_binding(binding, colreg, model):
                         value = value[int(part)] if isinstance(value, list) else value[part]
                 except (KeyError, ValueError, IndexError, TypeError) as exc:
                     raise ValueError('Unresolvable evidence pointer') from exc
+            validate_boolean_predicates(record, colreg, model)
     require(seen == expected, 'Incomplete binding coverage')
     require(binding['status'] != 'ok' or not binding['unresolved_concepts'], 'Inconsistent binding status')
     for statement in statements.values():
@@ -117,10 +135,60 @@ def validate_binding(binding, colreg, model):
     return statements
 
 
+def is_bound_specialization(subject, general, entities, entity_bindings, classes):
+    """Recognize a narrower source category with a cited, fixed model type flag."""
+    specialized_binding = entity_bindings.get(subject)
+    general_binding = entity_bindings.get(general)
+    if specialized_binding is None or general_binding is None:
+        return False
+    specialized, scope = specialized_binding['target'], general_binding['target']
+    if specialized['class'] != scope['class'] or not set(specialized['instances']) <= set(scope['instances']):
+        return False
+
+    category = re.findall(r'[a-z0-9]+', entities[subject]['name'].casefold())
+    base = re.findall(r'[a-z0-9]+', entities[general]['name'].casefold())
+    if not base or len(category) <= len(base) or category[-len(base):] != base:
+        return False
+    marker = ''.join(base) + 'type' + ''.join(category[:-len(base)])
+    index, cls = classes[specialized['class']]
+    for field_index, field in enumerate(cls['state_variables']):
+        name = field['name']
+        if name.replace('_', '').casefold() != marker or field['type'] != 'boolean' or field['array_dimensions']:
+            continue
+        pointer = f'/reactive_classes/{index}/state_variables/{field_index}'
+        if not any(e['input'] == 'rebeca' and (e['pointer'] == pointer or e['pointer'].startswith(pointer + '/'))
+                   for e in specialized_binding['evidence']):
+            continue
+        values = field.get('constructor_initialization', {}).get('per_instance', {})
+        if not all(values.get(actor, {}).get('resolved') is True and values[actor].get('value') is True
+                   for actor in specialized['instances']):
+            continue
+        if any(write['variable'] == name for server in cls['message_servers'] for write in server['state_writes']):
+            continue
+        if any(name in method['state_writes'] for method in cls['helper_methods']):
+            continue
+        return True
+    return False
+
+
 def plan_requirements(colreg, binding, model):
     statements = validate_binding(binding, colreg, model)
     accepted = {(b['entity'], b['concept']): b for b in binding['bindings'] if b['kind'] == 'concept'}
+    accepted.update({(r['entity'], r['concept']): r for r in model.get('_refinement_candidates', [])})
+    unit_assessments = binding_assessments(binding['bindings'], colreg, model)
+    for (subject, concept), record in accepted.items():
+        if 'initial_values' in record:
+            unit_assessments.extend(assess(statements[sid], subject, record['target'], record)
+                                    for sid in record['statement_ids'] if numeric_statement(statements[sid]))
+    units = {(a['statement_id'], a['entity']): a for a in unit_assessments}
+    boolean_predicates = {p['statement_id']: p['value'] for b in accepted.values()
+                          for p in b.get('boolean_predicates', [])}
+    for sid, value in boolean_predicates.items():
+        statements[sid] = {**statements[sid], 'operator': '==', 'value': value}
+    exceptions = sorted(sid for sid, s in statements.items() if s['role'] == 'exception')
     entity_bindings = {b['entity']: b for b in binding['bindings'] if b['kind'] == 'entity'}
+    entities = unique(colreg['extraction']['entities'], 'id')
+    classes = {cls['name']: (index, cls) for index, cls in enumerate(model['reactive_classes'])}
     blocked = {}
     for sid, s in statements.items():
         reasons = []
@@ -128,8 +196,17 @@ def plan_requirements(colreg, binding, model):
             reasons.append('Unsupported statement role')
         if not s['subjects']:
             reasons.append('No participant scope')
-        if s['operator'] not in ('>=', '>', '<=', '<', '==', '!=') or not isinstance(s['value'], (int, float, bool)):
+        elif len(s['subjects']) > 1:
+            reasons.append(RELATIONAL_PREDICATE_BLOCKER)
+        has_comparison = s['operator'] in ('>=', '>', '<=', '<', '==', '!=') and isinstance(s['value'], (int, float, bool))
+        if not has_comparison:
             reasons.append('No supported scalar comparison')
+        # Extraction records exceptions separately, without a complete link
+        # from each exception to the obligation it changes.
+        if exceptions and s['role'] in ('obligation', 'prohibition') and (
+            s['value'] is None or isinstance(s['value'], bool)
+        ):
+            reasons.append('Unresolved exception applicability: ' + ', '.join(exceptions))
         for subject in s['subjects']:
             b = accepted.get((subject, s['concept']))
             eb = entity_bindings.get(subject)
@@ -138,14 +215,22 @@ def plan_requirements(colreg, binding, model):
             else:
                 if b['target']['class'] != eb['target']['class'] or b['target']['instances'] != eb['target']['instances']:
                     reasons.append('Concept and entity scopes differ')
-                fields = {v['name']: v for c in model['reactive_classes'] if c['name'] == b['target']['class'] for v in c['state_variables']}
-                is_bool = fields[b['target']['variable']]['type'] == 'boolean'
-                if is_bool != isinstance(s['value'], bool) or (is_bool and s['operator'] not in ('==', '!=')):
+                datatype = b.get('type')
+                if datatype is None:
+                    _, cls = classes[b['target']['class']]
+                    datatype = unique(cls['state_variables'], 'name')[b['target']['variable']]['type']
+                is_bool = datatype == 'boolean'
+                if has_comparison and (is_bool != isinstance(s['value'], bool)
+                                       or (is_bool and s['operator'] not in ('==', '!='))):
                     reasons.append('Scalar comparison type mismatch')
+                unit = units.get((sid, subject))
+                if unit and unit['comparison'] is None:
+                    reasons.extend(unit['uncertainty'])
         if reasons:
             blocked[sid] = list(dict.fromkeys(reasons))
 
     assumed_prerequisites = {}
+    scope_subjects = {}
     visited = set()
 
     def mapped_to(statement, fields):
@@ -177,8 +262,16 @@ def plan_requirements(colreg, binding, model):
         for parent in statements[sid]['applies_when']:
             if statements[parent]['role'] not in ('scope', 'condition'):
                 raise ValueError('Dependency must be scope or condition')
-            if statements[parent]['subjects'] != statements[sid]['subjects']:
-                raise ValueError('Cross-participant scope requires explicit semantics')
+            subjects = statements[sid]['subjects']
+            parent_subjects = statements[parent]['subjects']
+            # A blocked relation is never projected onto one participant. Its
+            # dependents receive the ordinary unresolved-prerequisite result.
+            if parent_subjects != subjects and max(len(subjects), len(parent_subjects)) <= 1:
+                if len(subjects) != 1 or len(parent_subjects) != 1 or not is_bound_specialization(
+                    subjects[0], parent_subjects[0], entities, entity_bindings, classes
+                ):
+                    raise ValueError('Cross-participant scope requires explicit semantics')
+                scope_subjects[sid, parent] = parent_subjects[0]
             visit(parent, stack | {sid})
         unresolved = [parent for parent in statements[sid]['applies_when'] if parent in blocked]
         # Preserve the statutory qualifier as an explicit external assumption.
@@ -190,15 +283,51 @@ def plan_requirements(colreg, binding, model):
         visited.add(sid)
     for sid in statements:
         visit(sid, set())
-    return statements, accepted, blocked, assumed_prerequisites
+
+    comparisons = {'==': operator.eq, '!=': operator.ne, '>=': operator.ge,
+                   '>': operator.gt, '<=': operator.le, '<': operator.lt}
+
+    def impossible_refined_guard(sid, subject, actor):
+        for parent in statements[sid]['applies_when']:
+            if parent == assumed_prerequisites.get(sid):
+                continue
+            parent_subject = scope_subjects.get((sid, parent), subject)
+            condition = statements[parent]
+            initial_values = accepted[parent_subject, condition['concept']].get('initial_values')
+            converted = units.get((parent, parent_subject))
+            threshold = json.loads(converted['comparison']['literal']) if converted else condition['value']
+            if initial_values is not None and not comparisons[condition['operator']](initial_values[actor], threshold):
+                return True
+            if impossible_refined_guard(parent, parent_subject, actor):
+                return True
+        return False
+
+    def uses_refinement(sid):
+        statement = statements[sid]
+        return (any('initial_values' in accepted.get((subject, statement['concept']), {})
+                    for subject in statement['subjects'])
+                or any(uses_refinement(parent) for parent in statement['applies_when']))
+
+    refinement_guard_status = {}
+    if model.get('_refinement_candidates'):
+        for sid, s in statements.items():
+            if sid in blocked or s['role'] not in ('obligation', 'prohibition') or not uses_refinement(sid):
+                continue
+            if exceptions:
+                blocked[sid] = ['Unresolved exception applicability: ' + ', '.join(exceptions)]
+                continue
+            guard_states = {actor: ('fixed_derived_guard_false' if impossible_refined_guard(sid, subject, actor)
+                                    else 'reachability_unverified' if s['applies_when'] else 'unguarded')
+                            for subject in s['subjects']
+                            for actor in accepted[subject, s['concept']]['target']['instances']}
+            refinement_guard_status[sid] = guard_states
+            if all(status == 'fixed_derived_guard_false' for status in guard_states.values()):
+                blocked[sid] = ['A fixed derived guard is false on every applicable actor']
+    return statements, accepted, blocked, assumed_prerequisites, scope_subjects, boolean_predicates, refinement_guard_status, units
 
 
-def semantic_caveats(colreg, binding, assumed_prerequisites):
-    """Record uncertainty without interpreting free-text limitations as vetoes.
-
-    Accepted scalar mappings permit symbolic checks, not established regulatory
-    semantics. No model unit or conversion is asserted here.
-    """
+def semantic_caveats(colreg, binding, assumed_prerequisites, units):
+    """Record semantic and unit uncertainties alongside each affected statement."""
     records = binding['bindings']
     statements = {s['id']: s for s in colreg['extraction']['statements']}
     notes = {}
@@ -209,8 +338,10 @@ def semantic_caveats(colreg, binding, assumed_prerequisites):
         own = [limitation for b in records if sid in b['statement_ids'] for limitation in b['limitations']]
         if sid in assumed_prerequisites:
             own.append(PRESCRIBED_LIGHT_ASSUMPTION)
-        if statement['unit'] is not None:
-            own.append(f"Regulatory interpretation requires established comparability with source unit {statement['unit']!r}; model units are unknown and no conversion is applied.")
+        for subject in statement['subjects']:
+            unit = units.get((sid, subject))
+            if unit and (unit['regulatory_unit'] is not None or unit['model_unit'] is not None):
+                own.extend(unit['uncertainty'])
         for assumption in colreg['open_assumptions']:
             # The upstream contract has no statement IDs for assumptions. Keep
             # unscoped assumptions visible for every candidate; never discard them.
@@ -224,16 +355,37 @@ def semantic_caveats(colreg, binding, assumed_prerequisites):
     return {sid: values for sid, values in notes.items() if values}
 
 
-def render_property(statements, bindings, generated, caveats=None, assumed_prerequisites=None):
+def comparison_parts(statement, units, sid, subject):
+    if (sid, subject) in units:
+        comparison = units[sid, subject]['comparison']
+        return comparison['operator'], comparison['literal']
+    return statement['operator'], literal(statement['value'])
+
+
+def render_property(statements, bindings, generated, caveats=None, assumed_prerequisites=None, *, scope_subjects=None,
+                    units=None, use_defines=True):
     """Canonical state invariants; a scope condition is never asserted alone."""
     assumed_prerequisites = assumed_prerequisites or {}
+    scope_subjects = scope_subjects or {}
+    units = units or {}
+    atoms = AtomicPredicates()
+    derived = False
+    symbolic_units = False
+
     def comparison(sid, subject, actor):
         s = statements[sid]
-        b = bindings[subject, s['concept']]['target']
+        binding = bindings[subject, s['concept']]
+        b = binding['target']
         if actor not in b['instances']:
             raise ValueError('Incompatible prerequisite actor scope')
-        literal = json.dumps(s['value'], allow_nan=False)
-        expr = f"({actor}.{b['variable']} {s['operator']} {literal})"
+        nonlocal derived, symbolic_units
+        derived |= 'initial_values' in binding
+        unit = units.get((sid, subject))
+        symbolic_units |= bool(unit and unit['compatibility'] == 'unknown' and
+                               (unit['regulatory_unit'] is not None or unit['model_unit'] is not None))
+        op, threshold = comparison_parts(s, units, sid, subject)
+        expr = (atoms.name(actor, b['variable'], op, threshold) if use_defines
+                else f"({actor}.{b['variable']} {op} {threshold})")
         if s['role'] == 'prohibition':
             expr = f'!{expr}'
         return expr
@@ -242,7 +394,8 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
         for parent in statements[sid]['applies_when']:
             if parent == assumed_prerequisites.get(sid):
                 continue
-            parts += guards(parent, subject, actor) + [comparison(parent, subject, actor)]
+            parent_subject = scope_subjects.get((sid, parent), subject)
+            parts += guards(parent, parent_subject, actor) + [comparison(parent, parent_subject, actor)]
         return list(dict.fromkeys(parts))
     assertions = []
     for sid in sorted(generated):
@@ -257,16 +410,27 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
     if not assertions:
         return ''
     warning = ('// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.\n'
-               '// Source thresholds are untranslated; model units and physical semantics are unestablished.\n'
                '// Qualifiers and assumptions require review in report.json; no compliance claim.\n') if any(sid in (caveats or {}) for sid in generated) else ''
+    if symbolic_units:
+        warning += '// Where units are unresolved, unconverted thresholds are symbolic only.\n'
     if generated & assumed_prerequisites.keys():
         warning += f'// {PRESCRIBED_LIGHT_ASSUMPTION}\n'
-    return warning + 'property {\n  Assertion {\n' + '\n'.join(assertions) + '\n  }\n}\n'
+    defines = ''
+    if derived:
+        warning += '// Derived state over fixed model inputs. Regulatory interpretation and guard reachability require evidence.\n'
+    if use_defines:
+        defines = atoms.render()
+    return warning + 'property {\n' + defines + '  Assertion {\n' + '\n'.join(assertions) + '\n  }\n}\n'
 
 
-def prepare(colreg, binding, source):
+def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None):
     model = parse_model(source.decode('utf-8'), '<input>')
-    statements, accepted, blocked, assumed_prerequisites = plan_requirements(colreg, binding, model)
+    if any(r.get('refinement') is not None for r in binding['unresolved_concepts']):
+        validate_binding(binding, colreg, model)
+    candidates, rejected = plan_refinements(colreg, binding, model, source)
+    model['_refinement_candidates'] = candidates
+    (statements, accepted, blocked, assumed_prerequisites, scope_subjects,
+     boolean_predicates, refinement_guard_status, units) = plan_requirements(colreg, binding, model)
     text = source.decode('utf-8')
     lines = text.splitlines(keepends=True)
     selected = set()
@@ -290,21 +454,48 @@ def prepare(colreg, binding, source):
     for i in model['instances']:
         if i['class'] in classes:
             selected.add(i['line'])
-    caveats = semantic_caveats(colreg, binding, assumed_prerequisites)
+    caveats = semantic_caveats(colreg, binding, assumed_prerequisites, units)
     eligible = {sid for sid, s in statements.items() if sid not in blocked and s['role'] in ('obligation', 'prohibition')}
     request = {'colreg': colreg, 'binding': binding, 'source_sha256': digest(source),
                'source_lines': [{'line': n, 'text': lines[n - 1].rstrip('\r\n')} for n in sorted(selected)],
                'sections': sections, 'blocked': blocked, 'assumed_prerequisites': assumed_prerequisites,
+               'boolean_predicates': boolean_predicates,
+               'refinement_candidates': candidates, 'rejected_refinements': rejected,
+               'refinement_guard_status': refinement_guard_status,
                'semantic_uncertainties': caveats,
+               'unit_assessments': list(units.values()),
                'interpretation': 'symbolic candidates only where caveats are present; no inferred model units or behavior',
                'eligible_statements': sorted(eligible),
-               'canonical_supported_property': render_property(statements, accepted, eligible, caveats, assumed_prerequisites)}
+               'canonical_supported_property': render_property(
+                   statements, accepted, eligible, caveats, assumed_prerequisites, scope_subjects=scope_subjects, units=units)}
+    if scenario_spec is not None:
+        plan = scenario.load_plan(scenario_spec, regulation, colreg, binding, model, source)
+        model['_scenario_plan'] = plan
+        reviewed = set(plan['checks'])
+        context = {sid for check in plan['checks'].values() for sid in check['context']}
+        for sid in reviewed | context:
+            blocked.pop(sid, None)
+        for sid in eligible - reviewed:
+            blocked[sid] = ['Outside the reviewed scenario']
+        request.update(scenario=plan, scenario_context=sorted(context), eligible_statements=sorted(reviewed),
+                       canonical_supported_property=scenario.render(plan, reviewed), sections=[],
+                       interpretation='Explicit scenario abstraction, separate from observed behavior of the original model')
     return request, model
 
 
 def validate_response(response, request, model):
     jsonschema.validate(response, load(ROOT / 'schemas/synthesis.schema.json'))
-    statements, bindings, blocked, assumed_prerequisites = plan_requirements(request['colreg'], request['binding'], model)
+    if request.get('refinement_candidates', []) != model.get('_refinement_candidates', []):
+        raise ValueError('Refinement plan differs from the original model')
+    statements, bindings, blocked, assumed_prerequisites, scope_subjects, _, _, units = plan_requirements(
+        request['colreg'], request['binding'], model)
+    plan = model.get('_scenario_plan')
+    if request.get('scenario') != plan:
+        raise ValueError('Scenario plan differs from trusted preparation')
+    if plan:
+        covered = set(plan['checks']) | {sid for check in plan['checks'].values() for sid in check['context']}
+        blocked = {sid: why for sid, why in blocked.items() if sid not in covered}
+        assumed_prerequisites = {}
     records = unique(response['requirements'], 'statement_id')
     if set(records) != set(statements):
         raise ValueError('Incomplete requirement dispositions')
@@ -333,8 +524,14 @@ def validate_response(response, request, model):
         raise ValueError('Missing unresolved summary')
     if generated & assumed_prerequisites.keys() and PRESCRIBED_LIGHT_ASSUMPTION not in response['unresolved']:
         raise ValueError('Missing prescribed-light applicability assumption')
-    if response['property_content'] != render_property(statements, bindings, generated, request['semantic_uncertainties'], assumed_prerequisites):
+    expected = scenario.render(plan, generated) if plan else render_property(
+        statements, bindings, generated, request['semantic_uncertainties'], assumed_prerequisites,
+        scope_subjects=scope_subjects, units=units,
+    )
+    if response['property_content'] != expected:
         raise ValueError('Property differs from validated comparisons, scopes, or actor coverage')
+    if plan and response['patches']:
+        raise ValueError('Scenario mode accepts only deterministic scenario patches')
     sections = {s['id']: s for s in request['sections']}
     for patch in response['patches']:
         section = sections.get(patch['section_id'])
@@ -346,6 +543,8 @@ def validate_response(response, request, model):
             raise ValueError('Only pure observation helper insertion is permitted')
         cl = next(c for c in model['reactive_classes'] if c['name'] == section['class'])
         names = {v['name'] for v in cl['state_variables']} | {m['name'] for m in cl['helper_methods'] + cl['message_servers']}
+        names.update(r['target']['variable'] for r in request.get('refinement_candidates', [])
+                     if r['target']['class'] == cl['name'])
         if match[1] in names or match[1] == cl['name']:
             raise ValueError('Observer name collision')
         expression = match[2].strip()
@@ -358,11 +557,13 @@ def validate_response(response, request, model):
                 if target['class'] != cl['name']:
                     continue
                 statement = statements[sid]
-                predicate = f"{target['variable']} {statement['operator']} {json.dumps(statement['value'], allow_nan=False)}"
+                op, threshold = comparison_parts(statement, units, sid, subject)
+                predicate = f"{target['variable']} {op} {threshold}"
                 if statement['role'] == 'prohibition':
                     predicate = f'!({predicate})'
                 permitted.add(predicate)
-                canonical = render_property(statements, bindings, {sid}, assumed_prerequisites=assumed_prerequisites)
+                canonical = render_property(statements, bindings, {sid}, assumed_prerequisites=assumed_prerequisites,
+                                            scope_subjects=scope_subjects, units=units, use_defines=False)
                 for line in canonical.splitlines():
                     if ': ' in line:
                         local = line.split(': ', 1)[1].rstrip(';')
@@ -372,6 +573,43 @@ def validate_response(response, request, model):
         if expression not in permitted:
             raise ValueError('Observer must use a supported canonical predicate')
     return generated
+
+
+def materialize_model(source, request, response, generated):
+    if request.get('scenario'):
+        if not generated:
+            return source, [], []
+        plan = request['scenario']
+        sections, patches = scenario.patches(source, plan, generated)
+        result = apply_patches(source, request['source_sha256'], sections, patches)
+        inventory = parse_model(result.decode('utf-8'), '<generated>')
+        introduced = scenario.validate_materialized(plan, generated, inventory)
+        return result, patches, introduced
+    statements = unique(request['colreg']['extraction']['statements'], 'id')
+    needed = set(generated)
+    pending = list(generated)
+    while pending:
+        sid = pending.pop()
+        for parent in statements[sid]['applies_when']:
+            if parent not in needed and parent != request['assumed_prerequisites'].get(sid):
+                needed.add(parent)
+                pending.append(parent)
+    introduced = [r for r in request.get('refinement_candidates', []) if needed.intersection(r['statement_ids'])]
+    sections, patches = refinement_patches(source, introduced)
+    patches += response['patches']
+    result = apply_patches(source, request['source_sha256'], request['sections'] + sections, patches)
+    model = parse_model(result.decode('utf-8'), '<generated>')
+    if introduced:
+        classes = unique(model['reactive_classes'], 'name')
+        for item in introduced:
+            cls = classes[item['target']['class']]
+            name = item['target']['variable']
+            fields = unique(cls['state_variables'], 'name')
+            field = fields[name]
+            init = field.get('constructor_initialization', {})
+            if field['type'] != item['type'] or field['array_dimensions'] or init.get('expression') != item['expression']:
+                raise ValueError('Generated refinement declaration or initialization differs from the plan')
+    return result, patches, introduced
 
 
 def invoke_codex(request, timeout, diagnostics_dir=None):
@@ -442,13 +680,17 @@ def _main(argv=None):
     parser.add_argument('--model', required=True, type=Path)
     parser.add_argument('--output-dir', required=True, type=Path)
     parser.add_argument('--rebeca', type=Path, help='Existing Rebeca extraction; validate it against the original model')
+    parser.add_argument('--scenario', type=Path, help='Reviewed scenario refinement specification')
+    parser.add_argument('--regulation', type=Path, help='Original natural-language source for a scenario')
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--response', type=Path, help='Import an LLM response; never invokes a nested CLI')
     mode.add_argument('--prepare-only', action='store_true', help='Save compact request for the current Cloud session')
     args = parser.parse_args(argv)
     created_output = False
     try:
-        inputs = [args.colreg, args.binding, args.model] + ([args.response] if args.response else []) + ([args.rebeca] if args.rebeca else [])
+        if bool(args.scenario) != bool(args.regulation):
+            raise ValueError('Scenario and regulation must be supplied together')
+        inputs = [p for p in (args.colreg, args.binding, args.model, args.response, args.rebeca, args.scenario, args.regulation) if p]
         missing = [str(p) for p in inputs if not p.is_file()]
         if missing:
             raise ValueError('Missing required input: ' + ', '.join(missing))
@@ -462,7 +704,8 @@ def _main(argv=None):
         if colreg['status'] != 'ok':
             raise ValueError('COLREG extraction is not successful')
         source = args.model.read_bytes()
-        request, model = prepare(colreg, binding, source)
+        request, model = prepare(colreg, binding, source, scenario_spec=load(args.scenario) if args.scenario else None,
+                                 regulation=args.regulation.read_bytes() if args.regulation else None)
         if args.rebeca:
             saved_model = load(args.rebeca)
             jsonschema.validate(saved_model, load(ROOT / 'schemas/rebeca_extraction.schema.json'))
@@ -485,9 +728,8 @@ def _main(argv=None):
         usage = {'provider': 'external_response', 'invocations': 0, 'input_tokens': None, 'output_tokens': None}
         response = load(args.response)
         save('response.json', response)
-        validate_response(response, request, model)
-        result = apply_patches(source, request['source_sha256'], request['sections'], response['patches'])
-        parse_model(result.decode('utf-8'), '<generated>')
+        generated = validate_response(response, request, model)
+        result, patches, introduced = materialize_model(source, request, response, generated)
         with (out / 'model.rebeca').open('xb') as handle:
             handle.write(result)
         # An empty property is NOT a valid or useful verification artifact.
@@ -497,12 +739,27 @@ def _main(argv=None):
         diff = ''.join(difflib.unified_diff(source.decode().splitlines(True), result.decode().splitlines(True), fromfile='original.rebeca', tofile='model.rebeca'))
         with (out / 'model.diff').open('x') as handle:
             handle.write(diff)
-        save('patches.json', response['patches'])
+        save('patches.json', patches)
+        scenario_details = None
+        if request.get('scenario'):
+            plan = request['scenario']
+            atoms, checks = scenario.property_parts(plan, generated)
+            scenario_details = {'spec': plan['spec'], 'rejected': plan['rejected'], 'checks': checks, 'atoms': atoms,
+                                'handler': plan['handler'], 'generated_model_sha256': digest(result),
+                                'property_sha256': digest(response['property_content'].encode())}
+            save('scenario.json', scenario_details)
         save('report.json', {'rule_id': colreg['rule_id'], 'status': 'partial' if request['semantic_uncertainties'] or any(r['disposition'] == 'unresolved' for r in response['requirements']) else 'generated',
                              'interpretation': request['interpretation'], 'semantic_uncertainties': request['semantic_uncertainties'],
                              'open_assumptions': colreg['open_assumptions'], 'references': colreg['extraction']['references'],
                              'requirements': response['requirements'], 'unresolved': response['unresolved'], 'blocked': request['blocked'],
                              'assumed_prerequisites': request['assumed_prerequisites'],
+                             'boolean_predicates': request['boolean_predicates'],
+                             'unit_assessments': request['unit_assessments'],
+                             'refinement_candidates': request['refinement_candidates'],
+                             'rejected_refinements': request['rejected_refinements'],
+                             'introduced_variables': introduced,
+                             'scenario': scenario_details,
+                             'refinement_guard_status': request['refinement_guard_status'],
                              'binding_unresolved': binding['unresolved_concepts'], 'source_sha256': digest(source), 'model_sha256': digest(result),
                              'byte_identical': result == source, 'property_generated': bool(response['property_content']), 'verification': 'not_run', 'usage': usage})
         if not (out / 'usage.json').exists():

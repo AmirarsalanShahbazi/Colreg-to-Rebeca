@@ -1,0 +1,548 @@
+{
+  "status": "partial",
+  "rule_id": "Rule-23a",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08",
+        "stmt09",
+        "stmt10",
+        "stmt11",
+        "stmt12",
+        "stmt13",
+        "stmt14"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship represents the vessel participant, and s1 and s2 are its two represented actors.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "entity",
+      "entity": "power_driven_vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt15",
+        "stmt16",
+        "stmt17",
+        "stmt18",
+        "stmt19",
+        "stmt20",
+        "stmt21",
+        "stmt22",
+        "stmt23",
+        "stmt24",
+        "stmt25",
+        "stmt26",
+        "stmt27",
+        "stmt28",
+        "stmt29",
+        "stmt30",
+        "stmt31",
+        "stmt32",
+        "stmt33",
+        "stmt34"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship represents vessels and declares a power-driven vessel classification. Both represented Ship actors are included.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/1"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/30"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": [
+        "The legal criteria for the power-driven classification are unspecified in the extraction."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "restricted_visibility",
+      "statement_ids": [
+        "stmt09"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "restricted_visibility"
+      },
+      "match_type": "exact",
+      "reason": "The scalar Boolean represents the modeled restricted-visibility condition in stmt09. True denotes restricted visibility. The extraction leaves the criteria for that classification open.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/8"
+        },
+        {
+          "input": "colreg",
+          "pointer": "/open_assumptions/3"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/28"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt09",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "vessel_length",
+      "statement_ids": [
+        "stmt18",
+        "stmt22",
+        "stmt24"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "ship_length"
+      },
+      "match_type": "semantic",
+      "reason": "The integer ship_length holds the vessel length supplied through the Ship constructor. All three statements constrain that attribute.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/17"
+        },
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/21"
+        },
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/23"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/22"
+        }
+      ],
+      "limitations": [
+        "The inventory does not specify the units or scale of ship_length."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "sidelights",
+      "statement_ids": [
+        "stmt20"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "side_light_on"
+      },
+      "match_type": "semantic",
+      "reason": "Ship declares side_light_on separately from side_light, supporting the former as the modeled switch state for sidelights.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/19"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/35"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/34"
+        }
+      ],
+      "limitations": [
+        "The switch state does not establish physical exhibition or applicability under the Rule 23 alternatives."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "sternlight",
+      "statement_ids": [
+        "stmt21"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "stern_light"
+      },
+      "match_type": "exact",
+      "reason": "The normalized concept and field identifiers coincide, and Ship declares stern_light alongside a corresponding range field.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/20"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/37"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/38"
+        }
+      ],
+      "limitations": [
+        "The inventory does not establish that stern_light represents active exhibition or accounts for the stated alternatives."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "sidelights_with_all_round_white_light_alternative",
+      "statement_ids": [
+        "stmt29"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "side_light_on"
+      },
+      "match_type": "semantic",
+      "reason": "The consequent in stmt29 concerns the same sidelight switch state represented by side_light_on. Use of the alternative and practicability are separate conditions in the extraction.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/28"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/35"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/34"
+        }
+      ],
+      "limitations": [
+        "The field does not establish physical exhibition, use of the all-round white light alternative, or practicability."
+      ]
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "underway",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "Ship has no underway flag or fields representing anchoring, being made fast to shore, and being aground. Motion and engine state cannot establish the defined status."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "compliance_in_all_weathers",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The inventory has no all-weather compliance attribute. The visibility flag represents one condition."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "sunset_to_sunrise",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "The inventory has no time-of-day or sunset and sunrise state."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_rules_compliance",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "The inventory has individual lamp attributes but no field for compliance with the applicable light rules."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_lights",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "No field identifies lights actively exhibited outside those prescribed in the applicable circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_lights_exception",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No fields establish whether other lights could be mistaken for prescribed lights, impair their visibility or distinctive character, or interfere with a proper look-out. The extraction leaves those criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "prescribed_lights_carried",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "reason": "Individual lamp flags do not identify whether the vessel carries the prescribed set for its circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "sunrise_to_sunset",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "The inventory has no time-of-day or daylight interval state."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "prescribed_lights_in_restricted_visibility",
+      "statement_ids": [
+        "stmt10"
+      ],
+      "reason": "The restricted-visibility flag represents a triggering condition. No field represents active exhibition of the prescribed light set."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "other_light_display_circumstances",
+      "statement_ids": [
+        "stmt11"
+      ],
+      "reason": "No field distinguishes circumstances in which the prescribed display is outside the required cases."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_display_deemed_necessary",
+      "statement_ids": [
+        "stmt12"
+      ],
+      "reason": "No field records a decision that display is necessary, and the extraction leaves the decision-maker and criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "permitted_prescribed_light_display",
+      "statement_ids": [
+        "stmt13"
+      ],
+      "reason": "The lamp attributes do not identify permission to exhibit the prescribed set in the stated discretionary circumstances."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "annex_i_compliance",
+      "statement_ids": [
+        "stmt14"
+      ],
+      "reason": "The inventory has no Annex I compliance field, and the supplied extraction gives Annex I only as an external reference."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "power_driven_vessel_underway",
+      "statement_ids": [
+        "stmt15"
+      ],
+      "reason": "Ship records power-driven classification but does not represent legal underway status or its defining exclusions."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "forward_masthead_light",
+      "statement_ids": [
+        "stmt16"
+      ],
+      "reason": "The generic masthead_light flag does not identify a forward lamp or distinguish it from a second masthead light. Active exhibition is also unspecified."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "second_masthead_light",
+      "statement_ids": [
+        "stmt17"
+      ],
+      "reason": "There is no separate second masthead-light declaration or field for its position abaft of and higher than the forward light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "second_masthead_light_exemption",
+      "statement_ids": [
+        "stmt19"
+      ],
+      "reason": "The ship_length attribute supports the separate length concept. No field represents exemption from the second-light obligation or permission to exhibit that light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "all_round_white_light_and_sidelights_alternative",
+      "statement_ids": [
+        "stmt23"
+      ],
+      "reason": "The individual lamp fields do not identify white color or permission to substitute the two-light configuration for the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "maximum_speed",
+      "statement_ids": [
+        "stmt25"
+      ],
+      "reason": "The velocity fields are not identified as a vessel's maximum speed, and the inventory supplies no basis for expressing a maximum in knots."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "all_round_white_light_alternative",
+      "statement_ids": [
+        "stmt26"
+      ],
+      "reason": "The all-round light fields do not identify white color or permission to use that light in place of the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "use_of_all_round_white_light_alternative",
+      "statement_ids": [
+        "stmt27"
+      ],
+      "reason": "The all-round light switch state does not identify white color or establish that the vessel is exhibiting the light as a substitute for the paragraph (a) display."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "sidelight_display_practicability",
+      "statement_ids": [
+        "stmt28"
+      ],
+      "reason": "Sidelight attributes do not establish whether exhibiting sidelights is practicable, and the extraction supplies no criterion for practicability."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "centreline_fitting_impracticability",
+      "statement_ids": [
+        "stmt30"
+      ],
+      "reason": "No field represents the feasibility of fitting either specified light to the fore and aft centreline. The extraction leaves the practicability criteria open."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "combined_sidelight_lantern",
+      "statement_ids": [
+        "stmt31"
+      ],
+      "reason": "The sidelight fields do not identify whether both sidelights share one lantern."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "light_centreline_displacement",
+      "statement_ids": [
+        "stmt32"
+      ],
+      "reason": "No field represents permission to displace a light from the fore and aft centreline or the associated lantern placement."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "use_of_light_centreline_displacement",
+      "statement_ids": [
+        "stmt33"
+      ],
+      "reason": "The inventory records no mounting position or use of the permitted displacement for either light."
+    },
+    {
+      "kind": "concept",
+      "entity": "power_driven_vessel",
+      "concept": "combined_sidelight_lantern_location",
+      "statement_ids": [
+        "stmt34"
+      ],
+      "reason": "No field identifies the combined lantern or its alignment with the vessel centreline or the other light. The extraction supplies no placement tolerance."
+    }
+  ]
+}

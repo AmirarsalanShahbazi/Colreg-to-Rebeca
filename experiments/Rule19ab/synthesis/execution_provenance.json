@@ -1,40 +1,50 @@
 {
-  "record_type": "publication_metadata",
+  "record_type": "validation_run_metadata",
   "derived_from": [
     "../run.json",
     "../coordinator_report.json",
-    "../colreg_extraction.json",
-    "preparation_error.txt"
+    "../token_usage.json",
+    "request.json",
+    "response.json",
+    "report.json"
   ],
-  "mode": "full_rerun",
-  "status": "preparation_failed",
+  "previous_failed_experiment_commit": "9b3233ba031e91c0a57ada0cb2f24b3930335c15",
+  "mode": "reuse",
+  "status": "partial",
+  "preparation_status": "completed",
+  "reused_stages": [
+    "colreg_extraction",
+    "rebeca_extraction",
+    "binding"
+  ],
+  "specialist_handoff": {
+    "stage": "synthesis",
+    "execution": "native",
+    "input_tokens": null,
+    "output_tokens": null,
+    "status": "response_received"
+  },
+  "synthesis_implementation_sha256": "f54317a2f4b20e63a212fb3f9e8a3df78ca34001a4f229353234386a0634420e",
+  "request_sha256": "faa5cb8a1c606dfc34874c34849726caa330044436de887e8f6641b5534ed156",
+  "raw_specialist_response_sha256": "63ea921d59a9fbb82d59a07a1a66e5bdb9c9c1c64dee44bfb5b2bc51fd91ff30",
+  "imported_response_sha256": "63ea921d59a9fbb82d59a07a1a66e5bdb9c9c1c64dee44bfb5b2bc51fd91ff30",
   "attempt": {
-    "status": "failed",
+    "status": "completed",
     "inputs": {
       "experiments/Rule19ab/colreg_extraction.json": "74c063f8a5c7b8742ead79a8018f4c4b472e111ff9b45b25a3c27c59c21449c5",
       "experiments/Rule19ab/semantic_binding.json": "e2eeeb26b5cad88244a37f5b35b3d366cbf083c6811422cb1dfbcd3423820333",
       "experiments/Rule19ab/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
       "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
       "agents/synthesis_agent.md": "9b6789bcf61bc873a15c60592d982567f58df10869328a9d0f3f449c632fe2a7",
-      "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72"
+      "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+      "output/work/Rule19ab/coordinator/agent-response.json": "63ea921d59a9fbb82d59a07a1a66e5bdb9c9c1c64dee44bfb5b2bc51fd91ff30"
     },
-    "started_at": "2026-11-23T13:45:25.652709+00:00",
-    "error": "synthesis runner failed with exit 1"
+    "started_at": "2026-11-23T14:03:12.364621+00:00"
   },
-  "error": "Synthesis failed: Cross-participant scope requires explicit semantics\nManaged synthesis failed: synthesis runner failed with exit 1",
-  "scope_dependency": {
-    "statement_id": "stmt03",
-    "statement_subjects": [
-      "power_driven_vessel"
-    ],
-    "scope_id": "stmt01",
-    "scope_subjects": [
-      "vessel"
-    ]
-  },
-  "specialist_invocations": 0,
-  "model_generated": false,
+  "model_patches": 0,
+  "model_generated": true,
   "property_generated": false,
   "assertions_generated": 0,
-  "verification_status": "not_run"
+  "verification_status": "not_run",
+  "verification_reason": "Synthesis produced no supported Property"
 }

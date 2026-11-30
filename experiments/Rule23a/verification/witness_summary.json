@@ -1,0 +1,62 @@
+{
+  "assertion": "scenario_stmt21_s1",
+  "actor": "s1",
+  "verdict": "violated",
+  "reachability": "reachable",
+  "transition": {
+    "trace": {
+      "source": "13_0",
+      "destination": "assertion failed",
+      "executionTime": "100",
+      "shift": "0"
+    },
+    "message": {
+      "sender": "s1",
+      "owner": "s1",
+      "title": "SC_ORDINARY_NIGHT_SAMPLE"
+    }
+  },
+  "post_transition_values_implied_by_failed_assertion": {
+    "Ship.vessel_type_powerdriven": true,
+    "Ship.sc_ordinary_night_ready": true,
+    "Ship.sc_underway": true,
+    "Ship.sc_stern_light_on": false
+  },
+  "evidence": "model_result.xml",
+  "evidence_note": "The XML names the failed assertion and marks its terminal state without printing post-transition fields. The reported Boolean values follow from the named implication being false.",
+  "supplemental_export": {
+    "description": "A separate execution of the same compiled checker exported the partial state space and reproduced the named assertion failure.",
+    "file": "output/scenario-rule23a/witness/statespace.xml",
+    "sha256": "c6d1416532c5e8cd55970483d57f62639f7e628aaea636ad4aee7db6d83719ca",
+    "sample_successors_exported_before_termination": [
+      {
+        "transition": {
+          "source": "15_0",
+          "destination": "16_0",
+          "executionTime": "1",
+          "shift": "0"
+        },
+        "s1": {
+          "Ship.vessel_type_powerdriven": true,
+          "Ship.sc_ordinary_night_ready": true,
+          "Ship.sc_underway": false,
+          "Ship.sc_stern_light_on": false
+        }
+      },
+      {
+        "transition": {
+          "source": "15_0",
+          "destination": "17_0",
+          "executionTime": "1",
+          "shift": "0"
+        },
+        "s1": {
+          "Ship.vessel_type_powerdriven": true,
+          "Ship.sc_ordinary_night_ready": true,
+          "Ship.sc_underway": false,
+          "Ship.sc_stern_light_on": true
+        }
+      }
+    ]
+  }
+}

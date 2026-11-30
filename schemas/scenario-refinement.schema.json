@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed scenario refinement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "rule_id", "colreg_sha256", "model_sha256", "target", "assumptions", "variables", "checks"],
+  "properties": {
+    "id": {"$ref": "#/$defs/id"},
+    "rule_id": {"type": "string", "minLength": 1},
+    "colreg_sha256": {"$ref": "#/$defs/hash"},
+    "model_sha256": {"$ref": "#/$defs/hash"},
+    "target": {
+      "type": "object", "additionalProperties": false, "required": ["class", "actor", "selector"],
+      "properties": {"class": {"$ref": "#/$defs/id"}, "actor": {"$ref": "#/$defs/id"}, "selector": {"$ref": "#/$defs/id"}}
+    },
+    "assumptions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/note"}},
+    "variables": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "concept", "meaning", "type", "domain", "initial", "choices", "source", "assumption", "unit"],
+        "properties": {
+          "name": {"$ref": "#/$defs/id"}, "concept": {"$ref": "#/$defs/text"}, "meaning": {"$ref": "#/$defs/text"},
+          "type": {"enum": ["boolean", "int"]}, "domain": {"$ref": "#/$defs/domain"},
+          "initial": {"$ref": "#/$defs/value"}, "choices": {"$ref": "#/$defs/domain"},
+          "source": {"$ref": "#/$defs/text"}, "assumption": {"$ref": "#/$defs/text"}, "unit": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "checks": {
+      "type": "array", "minItems": 1, "maxItems": 4,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source", "dependencies", "exceptions", "guards", "obligation", "limitation"],
+        "properties": {
+          "source": {"$ref": "#/$defs/text"},
+          "dependencies": {"type": "array", "items": {"$ref": "#/$defs/note"}},
+          "exceptions": {"type": "array", "items": {"$ref": "#/$defs/note"}},
+          "guards": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/predicate"}},
+          "obligation": {"$ref": "#/$defs/predicate"},
+          "limitation": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "value": {"type": ["boolean", "integer"]},
+    "domain": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/value"}},
+    "note": {
+      "type": "object", "additionalProperties": false, "required": ["source", "reason"],
+      "properties": {"source": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}
+    },
+    "predicate": {
+      "type": "object", "additionalProperties": false, "required": ["field", "operator", "value"],
+      "properties": {
+        "field": {"$ref": "#/$defs/id"}, "operator": {"enum": ["==", "!=", ">", ">=", "<", "<="]},
+        "value": {"$ref": "#/$defs/value"}
+      }
+    }
+  }
+}

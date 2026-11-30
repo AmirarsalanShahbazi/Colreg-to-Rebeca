@@ -1,0 +1,76 @@
+{
+  "assertion": "scenario_stmt21_s1",
+  "actor": "s1",
+  "guard": "ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway",
+  "checker_assertion_wired": true,
+  "assertion_outcome": "satisfied",
+  "reachability": "reachable",
+  "compiled": true,
+  "model_out": {
+    "executed": true,
+    "exit_code": 0,
+    "outcome": "satisfied",
+    "error": null
+  },
+  "xml_checked_property": {
+    "name": "Deadlock-Freedom and No Deadline Missed",
+    "result": "satisfied",
+    "message": null
+  },
+  "reached_states": 10927,
+  "reached_transitions": 13009,
+  "checker_reported_seconds": 49,
+  "statespace_export": {
+    "file": "output/rule23a-controls/compliant/statespace.xml",
+    "sha256": "4c6c0d13049015e60d60c56d07a7326b61acc00b992636e735dca6749f438eb8",
+    "bytes": 109583825,
+    "exported_s1_states": 10927,
+    "exported_applicable_s1_states": 5456,
+    "exported_applicable_s1_states_with_sternlight_on": 5456,
+    "distinct_sample_successors": [
+      {
+        "transition": {
+          "source": "15_0",
+          "destination": "16_0",
+          "executionTime": "1",
+          "shift": "0"
+        },
+        "s1": {
+          "vessel_type_powerdriven": true,
+          "sc_ordinary_night_ready": true,
+          "sc_underway": false,
+          "sc_stern_light_on": false
+        }
+      },
+      {
+        "transition": {
+          "source": "15_0",
+          "destination": "17_0",
+          "executionTime": "1",
+          "shift": "0"
+        },
+        "s1": {
+          "vessel_type_powerdriven": true,
+          "sc_ordinary_night_ready": true,
+          "sc_underway": true,
+          "sc_stern_light_on": true
+        }
+      }
+    ]
+  },
+  "reachability_method": "Actual guarded s1 state in the exported graph",
+  "wiring_evidence": {
+    "checker_call": "_propAssert_scenario_stmt21_s1 ();",
+    "compiled_predicate": [
+      "void AbstractTimedRebecaAnalyzer::_propAssert_scenario_stmt21_s1 () {",
+      "if (!(((!((_ref_ap_s1_sc_ordinary_night_ready&&_ref_ap_s1_vessel_type_powerdriven)&&_ref_ap_s1_sc_underway))||_ref_ap_s1_sc_stern_light_on)))",
+      "throw AssertionFailedException(\"scenario_stmt21_s1\");",
+      "}"
+    ]
+  },
+  "input_sha256": {
+    "baseline_model": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+    "control_model": "9a33f24777ae003398b69e20e2a6727a463ccd6d8dddc44cd9b8c2cacc0ced3b",
+    "property": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5"
+  }
+}

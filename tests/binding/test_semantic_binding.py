@@ -176,3 +176,40 @@ def test_entity_and_containing_declaration_list_are_valid_evidence(inputs, schem
     result['bindings'][0]['evidence'][0]['pointer'] = '/extraction/entities/0'
     result['bindings'][1]['evidence'][1]['pointer'] = '/reactive_classes/0/state_variables'
     module.validate_result(result, *inputs, schema)
+
+
+@pytest.mark.parametrize(('case', 'error'), [
+    ('valid', None),
+    ('limitations', 'without semantic limitations'),
+    ('declaration_list', 'specific field declaration'),
+    ('explicit', 'only ground qualitative statements'),
+    ('duplicate', 'Unknown or duplicate statement'),
+])
+def test_validated_boolean_predicate_contract(inputs, schema, case, error):
+    colreg, rebeca = inputs
+    result = with_binding(colreg)
+    record = result['bindings'][1]
+    sid, = record['statement_ids']
+    statement = next(s for s in colreg['extraction']['statements'] if s['id'] == sid)
+    statement.update(operator=None, value=None, unit=None)
+    rebeca['reactive_classes'][0]['state_variables'][0]['type'] = 'boolean'
+    record['limitations'] = ['Model meaning is uncertain.'] if case == 'limitations' else []
+    record['boolean_predicates'] = [{'statement_id': sid, 'value': True}]
+    if case == 'declaration_list':
+        record['evidence'][1]['pointer'] = '/reactive_classes/0/state_variables'
+    elif case == 'explicit':
+        statement.update(operator='==', value=True)
+    elif case == 'duplicate':
+        record['boolean_predicates'].append({'statement_id': sid, 'value': False})
+    if error:
+        with pytest.raises(ValueError, match=error):
+            module.validate_result(result, colreg, rebeca, schema)
+    else:
+        module.validate_result(result, colreg, rebeca, schema)
+
+
+def test_boolean_predicates_remain_optional_in_saved_bindings(schema):
+    binding = schema['properties']['bindings']['items']
+    transport = module.transport_schema(schema)['properties']['bindings']['items']
+    assert 'boolean_predicates' not in binding['required']
+    assert 'boolean_predicates' in transport['required']

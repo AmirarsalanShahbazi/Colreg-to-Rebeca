@@ -1,0 +1,535 @@
+{
+  "colreg": {
+    "status": "ok",
+    "rule_id": "Rule-19",
+    "extraction": {
+      "entities": [
+        {
+          "id": "vessel",
+          "name": "vessel",
+          "type": "participant",
+          "source_text": "vessels"
+        },
+        {
+          "id": "power_driven_vessel",
+          "name": "power-driven vessel",
+          "type": "participant",
+          "source_text": "power-driven vessel"
+        }
+      ],
+      "statements": [
+        {
+          "id": "stmt01",
+          "role": "scope",
+          "source_text": "vessels not in sight of one another",
+          "subjects": [
+            "vessel"
+          ],
+          "concept": "mutual_sight",
+          "predicate": "The vessels are not in sight of one another.",
+          "operator": null,
+          "value": null,
+          "unit": null,
+          "applies_when": []
+        },
+        {
+          "id": "stmt02",
+          "role": "scope",
+          "source_text": "navigating in or near an area of restricted visibility",
+          "subjects": [
+            "vessel"
+          ],
+          "concept": "navigation_in_or_near_restricted_visibility",
+          "predicate": "The vessels are navigating in or near an area of restricted visibility.",
+          "operator": null,
+          "value": null,
+          "unit": null,
+          "applies_when": []
+        },
+        {
+          "id": "stmt03",
+          "role": "obligation",
+          "source_text": "Every vessel shall proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
+          "subjects": [
+            "vessel"
+          ],
+          "concept": "safe_speed",
+          "predicate": "Every vessel must proceed at a safe speed adapted to the prevailing circumstances and conditions of restricted visibility.",
+          "operator": null,
+          "value": null,
+          "unit": null,
+          "applies_when": [
+            "stmt01",
+            "stmt02"
+          ]
+        },
+        {
+          "id": "stmt04",
+          "role": "obligation",
+          "source_text": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+          "subjects": [
+            "power_driven_vessel"
+          ],
+          "concept": "engine_readiness",
+          "predicate": "A power-driven vessel must have its engines ready for immediate manoeuvre.",
+          "operator": null,
+          "value": null,
+          "unit": null,
+          "applies_when": [
+            "stmt01",
+            "stmt02"
+          ]
+        }
+      ],
+      "references": []
+    },
+    "open_assumptions": [
+      {
+        "source_text": "not in sight of one another",
+        "reason": "The text supplies no criterion for determining whether the vessels are in sight of one another."
+      },
+      {
+        "source_text": "in or near an area of restricted visibility",
+        "reason": "The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it."
+      },
+      {
+        "source_text": "a safe speed adapted to the prevailing circumstances and conditions of restricted visibility",
+        "reason": "The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions."
+      },
+      {
+        "source_text": "engines ready for immediate manoeuvre",
+        "reason": "The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
+      }
+    ]
+  },
+  "binding": {
+    "status": "partial",
+    "rule_id": "Rule-19",
+    "bindings": [
+      {
+        "kind": "entity",
+        "entity": "vessel",
+        "concept": null,
+        "statement_ids": [
+          "stmt01",
+          "stmt02",
+          "stmt03"
+        ],
+        "target": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "match_type": "semantic",
+        "reason": "Ship represents the vessel participant. The inventory declares s1 and s2 as its two instances.",
+        "evidence": [
+          {
+            "input": "colreg",
+            "pointer": "/extraction/entities/0"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/reactive_classes/0"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/instances/0"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/instances/1"
+          }
+        ],
+        "limitations": []
+      },
+      {
+        "kind": "entity",
+        "entity": "power_driven_vessel",
+        "concept": null,
+        "statement_ids": [
+          "stmt04"
+        ],
+        "target": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "match_type": "semantic",
+        "reason": "Ship declares vessel_type_powerdriven, initialized from is_powerdriven. Both Ship instances supply true for that constructor argument.",
+        "evidence": [
+          {
+            "input": "colreg",
+            "pointer": "/extraction/entities/1"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/reactive_classes/0"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/reactive_classes/0/state_variables/30"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/instances/0"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/instances/1"
+          }
+        ],
+        "limitations": [
+          "The supplied constructor data establishes the propulsion classification at initialization."
+        ]
+      },
+      {
+        "kind": "concept",
+        "entity": "vessel",
+        "concept": "navigation_in_or_near_restricted_visibility",
+        "statement_ids": [
+          "stmt02"
+        ],
+        "target": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": "restricted_visibility"
+        },
+        "match_type": "semantic",
+        "reason": "The per-ship restricted_visibility Boolean corresponds to the restricted-visibility condition in the scope statement.",
+        "evidence": [
+          {
+            "input": "colreg",
+            "pointer": "/extraction/statements/1"
+          },
+          {
+            "input": "rebeca",
+            "pointer": "/reactive_classes/0/state_variables/28"
+          }
+        ],
+        "limitations": [
+          "The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate."
+        ]
+      }
+    ],
+    "unresolved_concepts": [
+      {
+        "kind": "concept",
+        "entity": "vessel",
+        "concept": "mutual_sight",
+        "statement_ids": [
+          "stmt01"
+        ],
+        "reason": "The inventory provides a per-ship visibility range and a map-level proximity flag. It gives no mutual-sight state or criterion linking either declaration to whether the vessels are in sight of one another."
+      },
+      {
+        "kind": "concept",
+        "entity": "vessel",
+        "concept": "safe_speed",
+        "statement_ids": [
+          "stmt03"
+        ],
+        "reason": "Ship declares several velocity fields, but the inventory identifies none as a safe speed adapted to prevailing conditions and restricted visibility. MapServer.speed_safe_range belongs to another class, and its initializer does not establish its units or how the value relates to those conditions."
+      },
+      {
+        "kind": "concept",
+        "entity": "power_driven_vessel",
+        "concept": "engine_readiness",
+        "statement_ids": [
+          "stmt04"
+        ],
+        "reason": "Ship.engine_on indicates engine power state. The inventory gives no readiness state or timing evidence for an immediate manoeuvre."
+      }
+    ]
+  },
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "source_lines": [
+    {
+      "line": 115,
+      "text": "\t\tboolean restricted_visibility;"
+    },
+    {
+      "line": 152,
+      "text": "\t\trestricted_visibility = false;"
+    },
+    {
+      "line": 1553,
+      "text": "\t@priority(3) Ship s1(theMap):(1,5,13,47,13,2,1.1,1500,false,12,20,3,false,true);"
+    },
+    {
+      "line": 1554,
+      "text": "\t@priority(5) Ship s2(theMap):(2,10,5,12,10,2,1.1,2000,false,10,20,3,false,true);"
+    }
+  ],
+  "sections": [],
+  "blocked": {
+    "stmt03": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt01",
+      "Unresolved prerequisite stmt02"
+    ]
+  },
+  "assumed_prerequisites": {},
+  "boolean_predicates": {},
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "refinement_guard_status": {},
+  "semantic_uncertainties": {
+    "stmt01": [
+      "Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
+    ],
+    "stmt02": [
+      "The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate.",
+      "Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
+    ],
+    "stmt03": [
+      "Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre.",
+      "Prerequisite stmt02: The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
+    ],
+    "stmt04": [
+      "The supplied constructor data establishes the propulsion classification at initialization.",
+      "Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre.",
+      "Prerequisite stmt02: The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text supplies no criterion for determining whether the vessels are in sight of one another.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+      "Prerequisite stmt02: Unresolved extraction assumption: The text specifies no readiness criteria or maximum delay for an immediate manoeuvre."
+    ]
+  },
+  "interpretation": "Explicit scenario abstraction, separate from observed behavior of the original model",
+  "eligible_statements": [
+    "stmt04"
+  ],
+  "canonical_supported_property": "// Reviewed scenario abstraction; see report.json for scope and evidence.\n// For the s1\u2013s2 pair, lack of mutual visual sight is an externally sampled scenario fact held for the run. It is independent of modeled fog and machinery readiness.\n// This case covers s1 while moving inside the model\u2019s activated fog zone. The existing restricted_visibility flag and positive cell-motion velocity delimit that modeled subset. The case leaves stationary navigation and the area near the zone outside scope.\n// An external assessment supplies whether s1 has the capability required by the quoted duty. The scenario samples either answer once and holds it. The abstraction adds no engine controller, timing threshold, or claim about operational readiness in the reference model.\nproperty {\n  define {\n    ap_s1_sc_fog_readiness_ready = (s1.sc_fog_readiness_ready == true);\n    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);\n    ap_s1_restricted_visibility = (s1.restricted_visibility == true);\n    ap_s1_velocity = (s1.velocity > 0);\n    ap_s1_sc_pair_not_in_sight = (s1.sc_pair_not_in_sight == true);\n    ap_s1_sc_engines_ready = (s1.sc_engines_ready == true);\n  }\n  Assertion {\n    scenario_stmt04_s1: !(ap_s1_sc_fog_readiness_ready && ap_s1_vessel_type_powerdriven && ap_s1_restricted_visibility && ap_s1_velocity && ap_s1_sc_pair_not_in_sight) || ap_s1_sc_engines_ready;\n  }\n}\n",
+  "scenario": {
+    "spec": {
+      "id": "fog_readiness",
+      "rule_id": "Rule-19",
+      "colreg_sha256": "af5b5cdf8050230ed62213351cd7a813af5df09cd36cb63dbf1e51544f371b85",
+      "model_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index"
+      },
+      "assumptions": [
+        {
+          "source": "not in sight of one another",
+          "reason": "For the s1\u2013s2 pair, lack of mutual visual sight is an externally sampled scenario fact held for the run. It is independent of modeled fog and machinery readiness."
+        },
+        {
+          "source": "when navigating in or near an area of restricted visibility",
+          "reason": "This case covers s1 while moving inside the model\u2019s activated fog zone. The existing restricted_visibility flag and positive cell-motion velocity delimit that modeled subset. The case leaves stationary navigation and the area near the zone outside scope."
+        },
+        {
+          "source": "engines ready for immediate manoeuvre",
+          "reason": "An external assessment supplies whether s1 has the capability required by the quoted duty. The scenario samples either answer once and holds it. The abstraction adds no engine controller, timing threshold, or claim about operational readiness in the reference model."
+        }
+      ],
+      "variables": [
+        {
+          "name": "pair_not_in_sight",
+          "concept": "Lack of mutual visual sight between s1 and s2",
+          "meaning": "True records that s1 and s2 are not in sight of one another.",
+          "type": "boolean",
+          "domain": [
+            false,
+            true
+          ],
+          "initial": false,
+          "choices": [
+            false,
+            true
+          ],
+          "source": "not in sight of one another",
+          "assumption": "The original model has no established observation for this pairwise legal condition. The sampled Boolean is a fixed scenario premise, not an inference from fog or position.",
+          "unit": null
+        },
+        {
+          "name": "engines_ready",
+          "concept": "Engines ready for immediate manoeuvre",
+          "meaning": "True represents the readiness classification from an assumed external assessment of manoeuvre capability.",
+          "type": "boolean",
+          "domain": [
+            false,
+            true
+          ],
+          "initial": false,
+          "choices": [
+            false,
+            true
+          ],
+          "source": "engines ready for immediate manoeuvre",
+          "assumption": "Use an independent Boolean assessment. Both outcomes are admitted. The source sets no response deadline and the model supplies no readiness observer. Engine on/off status does not establish the capability.",
+          "unit": null
+        }
+      ],
+      "checks": [
+        {
+          "source": "engines ready for immediate manoeuvre",
+          "dependencies": [
+            {
+              "source": "not in sight of one another",
+              "reason": "Require the sampled pairwise non-sight fact."
+            },
+            {
+              "source": "when navigating",
+              "reason": "Restrict the case to positive modeled cell-motion velocity."
+            },
+            {
+              "source": "in or near an area of restricted visibility",
+              "reason": "Restrict the case to the interior of the activated fog zone via the existing flag. Near-zone situations remain unresolved."
+            },
+            {
+              "source": "restricted visibility",
+              "reason": "Use the modeled fog state only to delimit the reviewed restricted-visibility subset."
+            },
+            {
+              "source": "power-driven vessel",
+              "reason": "Require the existing power-driven classification of s1."
+            }
+          ],
+          "exceptions": [],
+          "guards": [
+            {
+              "field": "vessel_type_powerdriven",
+              "operator": "==",
+              "value": true
+            },
+            {
+              "field": "restricted_visibility",
+              "operator": "==",
+              "value": true
+            },
+            {
+              "field": "velocity",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "field": "pair_not_in_sight",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "obligation": {
+            "field": "engines_ready",
+            "operator": "==",
+            "value": true
+          },
+          "limitation": "This one-pair, moving-in-fog scenario checks the assumed readiness classification on s1. It does not establish visual contact or real engine capability, implement a safe-speed policy, verify s2, or cover other Rule 19 applicability cases."
+        }
+      ]
+    },
+    "selector_value": 1,
+    "checks": {
+      "stmt04": {
+        "source": "engines ready for immediate manoeuvre",
+        "dependencies": [
+          {
+            "source": "not in sight of one another",
+            "reason": "Require the sampled pairwise non-sight fact."
+          },
+          {
+            "source": "when navigating",
+            "reason": "Restrict the case to positive modeled cell-motion velocity."
+          },
+          {
+            "source": "in or near an area of restricted visibility",
+            "reason": "Restrict the case to the interior of the activated fog zone via the existing flag. Near-zone situations remain unresolved."
+          },
+          {
+            "source": "restricted visibility",
+            "reason": "Use the modeled fog state only to delimit the reviewed restricted-visibility subset."
+          },
+          {
+            "source": "power-driven vessel",
+            "reason": "Require the existing power-driven classification of s1."
+          }
+        ],
+        "exceptions": [],
+        "guards": [
+          {
+            "field": "vessel_type_powerdriven",
+            "operator": "==",
+            "value": true
+          },
+          {
+            "field": "restricted_visibility",
+            "operator": "==",
+            "value": true
+          },
+          {
+            "field": "velocity",
+            "operator": ">",
+            "value": 0
+          },
+          {
+            "field": "pair_not_in_sight",
+            "operator": "==",
+            "value": true
+          }
+        ],
+        "obligation": {
+          "field": "engines_ready",
+          "operator": "==",
+          "value": true
+        },
+        "limitation": "This one-pair, moving-in-fog scenario checks the assumed readiness classification on s1. It does not establish visual contact or real engine capability, implement a safe-speed policy, verify s2, or cover other Rule 19 applicability cases.",
+        "statement": "stmt04",
+        "statement_source": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+        "context": [
+          "stmt01",
+          "stmt02"
+        ],
+        "exception_statements": []
+      }
+    },
+    "rejected": [],
+    "ready": "sc_fog_readiness_ready",
+    "handler": "sc_fog_readiness_sample"
+  },
+  "scenario_context": [
+    "stmt01",
+    "stmt02"
+  ],
+  "input_provenance": {
+    "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/colreg_extraction.json": "a928c16607d2b1b7126370efcce7f1c1e5a587ecd7e48a4076f32517098bb7d2",
+    "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/semantic_binding.json": "9e70703971ca6486c81835a043a0b980ea40e64987887ef8f72a2b430586a7dd",
+    "/workspace/Colreg-to-Rebeca/inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+    "/workspace/Colreg-to-Rebeca/experiments/Rule19ab/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
+  }
+}

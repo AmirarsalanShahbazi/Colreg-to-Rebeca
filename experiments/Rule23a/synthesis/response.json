@@ -1,0 +1,198 @@
+{
+  "property_content": "// Reviewed scenario abstraction; see report.json for scope and evidence.\n// The scenario takes place from sunset to sunrise. Daytime and weather transitions are outside this scenario.\n// The vessel is assessed using the ordinary Rule 23(a) light configuration. It does not elect either Rule 23(d) substitute. No finding about vessel length, maximum speed, or eligibility for substitution is implied.\n// The sample is a snapshot of the vessel condition and exhibited light state. The four combinations are possible in the abstraction. They describe neither a fault in the original model nor a vessel lighting controller.\nproperty {\n  define {\n    ap_s1_sc_ordinary_night_ready = (s1.sc_ordinary_night_ready == true);\n    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);\n    ap_s1_sc_underway = (s1.sc_underway == true);\n    ap_s1_sc_stern_light_on = (s1.sc_stern_light_on == true);\n  }\n  Assertion {\n    scenario_stmt21_s1: !(ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway) || ap_s1_sc_stern_light_on;\n  }\n}\n",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The definition has an unsupported assertion role and lacks an accepted concept binding or supported scalar comparison in the original model. Ship does not represent being at anchor, being made fast to shore, or being aground. The scenario samples a Boolean interpreted using the definition."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for all-weather compliance. The exception applicability recorded for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remains unresolved for this obligation. The scenario has no weather filter."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The inventory has no accepted time-of-day binding or supported scalar comparison for sunset to sunrise. Nighttime is a fixed scenario assumption."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "Individual lamp attributes do not give an accepted compliance binding or scalar comparison for the full light rules. The stmt03 time prerequisite and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "No accepted binding or supported scalar comparison identifies active exhibition of other lights relative to the prescribed set. The stmt03 time prerequisite and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "The exception has an unsupported assertion role and lacks an accepted binding or scalar comparison for confusion, impairment of visibility or distinctive character, and interference with a proper look-out. Its stmt03 time prerequisite remains unresolved."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "Individual lamp flags do not identify the prescribed set carried by a vessel in its circumstances. There is no accepted binding or supported scalar comparison for that condition."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "The inventory supplies no daylight interval state, accepted binding, or supported scalar comparison for sunrise to sunset."
+    },
+    {
+      "statement_id": "stmt09",
+      "disposition": "unresolved",
+      "reason": "The validated restricted_visibility Boolean represents modeled restricted visibility. The nighttime sternlight assertion has no visibility guard, and the extraction leaves the classification criteria open."
+    },
+    {
+      "statement_id": "stmt10",
+      "disposition": "unresolved",
+      "reason": "The visibility flag is a trigger, and active exhibition of the prescribed set has no accepted binding or supported scalar comparison. The carriage and daylight prerequisites stmt07 and stmt08 and exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt11",
+      "disposition": "unresolved",
+      "reason": "No model field distinguishes circumstances outside the required display cases, leaving this condition without an accepted binding or supported scalar comparison."
+    },
+    {
+      "statement_id": "stmt12",
+      "disposition": "unresolved",
+      "reason": "No model field records the necessity decision, so there is no accepted binding or supported scalar comparison. The extraction leaves the decision maker and criteria open."
+    },
+    {
+      "statement_id": "stmt13",
+      "disposition": "unresolved",
+      "reason": "The discretionary permission has an unsupported assertion role and lacks an accepted binding or supported scalar comparison. Its prerequisites stmt11 and stmt12 remain unresolved, and the selected scenario fixes nighttime."
+    },
+    {
+      "statement_id": "stmt14",
+      "disposition": "unresolved",
+      "reason": "Annex I is an external reference, and its conformity requirements have no accepted binding or supported scalar comparison. The blocker also records unresolved exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32."
+    },
+    {
+      "statement_id": "stmt15",
+      "disposition": "context",
+      "reason": "The sternlight assertion uses s1's existing power-driven classification flag and the sampled scenario Boolean for legal underway status as antecedents after sampling. The original inventory does not represent the exclusions that define underway status."
+    },
+    {
+      "statement_id": "stmt16",
+      "disposition": "unresolved",
+      "reason": "The generic masthead flag cannot support an accepted binding or scalar comparison for active exhibition of a forward masthead light. The stmt15 prerequisite remains unresolved for this check, as does the recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32."
+    },
+    {
+      "statement_id": "stmt17",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for a separate second masthead light abaft of and higher than the forward light. The stmt15 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt18",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 50 meters concerns the second masthead light and is unused in the sternlight assertion."
+    },
+    {
+      "statement_id": "stmt19",
+      "disposition": "unresolved",
+      "reason": "The under-50-meter exemption and permission concern only the second masthead light. The exception has an unsupported assertion role, no accepted exemption binding or supported scalar comparison, and an unresolved stmt15 prerequisite for this check."
+    },
+    {
+      "statement_id": "stmt20",
+      "disposition": "unresolved",
+      "reason": "The side_light_on mapping identifies switch state and supplies no supported scalar comparison for physical exhibition. The stmt15 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved for this obligation."
+    },
+    {
+      "statement_id": "stmt21",
+      "disposition": "generated",
+      "reason": "In the reviewed ordinary nighttime configuration, once s1 is sampled, its existing power-driven classification and sampled legal underway status imply sampled active sternlight exhibition. The scenario allows each underway and display truth value once and holds the sample. The check assumes no substitute is elected and applies without a weather filter."
+    },
+    {
+      "statement_id": "stmt22",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 12 meters concerns the substitute display and displacement clauses, which are outside the check."
+    },
+    {
+      "statement_id": "stmt23",
+      "disposition": "unresolved",
+      "reason": "The all-round white light and sidelights substitution has an unsupported assertion role. The lamp fields do not support an accepted binding or scalar comparison for white color or substitute permission, and the stmt15 prerequisite is unresolved for this check. The scenario excludes election of this substitute."
+    },
+    {
+      "statement_id": "stmt24",
+      "disposition": "unresolved",
+      "reason": "The ship_length field has unknown units and scale. The threshold of less than 7 meters concerns an alternative outside the sternlight assertion."
+    },
+    {
+      "statement_id": "stmt25",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding for maximum speed. The velocity fields do not establish that capability, and their comparability with the threshold of 7 knots is unestablished."
+    },
+    {
+      "statement_id": "stmt26",
+      "disposition": "unresolved",
+      "reason": "The all-round white light substitution has an unsupported assertion role. The lamp fields do not support an accepted binding or scalar comparison for white color or substitute permission. The stmt15 and stmt25 prerequisites remain unresolved for this check, and the scenario excludes election of the substitute."
+    },
+    {
+      "statement_id": "stmt27",
+      "disposition": "unresolved",
+      "reason": "The all-round light switch supplies no accepted binding or supported scalar comparison for actual use of the permitted white light substitute. The stmt15 and stmt25 prerequisites remain unresolved for this check."
+    },
+    {
+      "statement_id": "stmt28",
+      "disposition": "unresolved",
+      "reason": "The sidelight fields provide no accepted binding or supported scalar comparison for whether exhibition is practicable, and the extraction supplies no criteria."
+    },
+    {
+      "statement_id": "stmt29",
+      "disposition": "unresolved",
+      "reason": "The switch state supplies no supported scalar comparison for active sidelight exhibition. Its substitute-use and practicability prerequisites stmt27 and stmt28 and recorded exception applicability for stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    },
+    {
+      "statement_id": "stmt30",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for the feasibility of fitting the masthead or all-round white light on the centreline, and the extraction supplies no criteria."
+    },
+    {
+      "statement_id": "stmt31",
+      "disposition": "unresolved",
+      "reason": "The sidelight fields do not identify whether both lights share a single lantern, leaving no accepted binding or supported scalar comparison for this condition."
+    },
+    {
+      "statement_id": "stmt32",
+      "disposition": "unresolved",
+      "reason": "The displacement permission has an unsupported assertion role and lacks an accepted binding or supported scalar comparison for permission and associated lantern placement. The stmt30 and stmt31 prerequisites remain unresolved, and the stmt22 metric length condition is unestablished."
+    },
+    {
+      "statement_id": "stmt33",
+      "disposition": "unresolved",
+      "reason": "The model records no mounting position or use of the permitted displacement, leaving no accepted binding or supported scalar comparison. The stmt30 and stmt31 prerequisites remain unresolved, and the stmt22 metric length condition is unestablished."
+    },
+    {
+      "statement_id": "stmt34",
+      "disposition": "unresolved",
+      "reason": "There is no accepted binding or supported scalar comparison for the combined lantern and its alignment, and the extraction supplies no tolerance. The stmt33 prerequisite and recorded applicability of stmt06, stmt13, stmt19, stmt23, stmt26, and stmt32 remain unresolved."
+    }
+  ],
+  "unresolved": [
+    "The extraction does not specify how to assess whether another light can be mistaken for a specified light.",
+    "The extraction supplies no criterion for assessing impairment of specified lights' visibility or distinctive character.",
+    "The extraction leaves a proper look-out and the criteria for interference with it undefined.",
+    "The extraction does not define which conditions count as restricted visibility.",
+    "The extraction does not identify who deems display necessary or give criteria for that judgment.",
+    "The legal criteria for power-driven vessel classification are unspecified. The scenario uses the existing categorical flag.",
+    "The extraction supplies no criteria for deciding whether exhibiting sidelights is practicable.",
+    "The extraction supplies no criteria for deciding whether centreline fitting is impracticable.",
+    "The extraction supplies no placement tolerance or criteria for how nearly the fore and aft lines must align.",
+    "The inventory does not specify the units or scale of ship_length. Regulatory interpretation of stmt18, stmt22, and stmt24 requires established comparability with meters. Model units are unknown and no conversion is applied.",
+    "The inventory does not establish that a velocity field represents maximum speed. Regulatory interpretation of stmt25 requires established comparability with knots. Model units are unknown and no conversion is applied.",
+    "The side_light_on switch state does not establish physical exhibition or applicability under the Rule 23 alternatives, including use of the all-round white light alternative and practicability.",
+    "The inventory does not establish that stern_light represents active exhibition or accounts for the stated alternatives. The scenario samples active exhibition independently.",
+    "The original model does not observe the anchoring, fastening, and aground conditions that define underway status. The scenario interprets its sampled Boolean using those exclusions without inferring status from velocity or engine state.",
+    "The scenario fixes nighttime and contains no daytime or weather transitions. Time-dependent general compliance, prohibited other lights, the prescribed light set carried or exhibited, and discretionary display remain unresolved.",
+    "The stmt06 allowance concerns other lights, stmt13 concerns discretionary display outside the required circumstances, and stmt19 concerns only the second masthead light. Their wider applicability remains unresolved.",
+    "The ordinary configuration assumes neither stmt23 nor stmt26 is elected. Eligibility for the substitutions and the associated sidelight obligation remain unresolved.",
+    "The stmt32 displacement permission concerns placement of the masthead or all-round white light. That permission, its use, and the combined sidelight lantern placement obligation remain unresolved.",
+    "The scenario checks only active exhibition on s1. Sternlight color, sector, physical visibility, and Annex I conformity remain outside the check. Annex I is an external reference whose provisions are not supplied.",
+    "The four fixed snapshots express possible combinations in the abstraction. An assertion violation would identify one of those combinations and would leave original vessel behavior unresolved."
+  ]
+}

@@ -1,0 +1,37 @@
+--- original.rebeca
++++ model.rebeca
+@@ -132,6 +132,9 @@
+ 		boolean allround_light;
+ 		boolean allround_light_on;
+ 		int allround_light_range;
++	    boolean sc_pair_not_in_sight;
++	    boolean sc_engines_ready;
++	    boolean sc_fog_readiness_ready;
+ 	}
+ 	
+ 	// Constructor
+@@ -207,6 +210,12 @@
+ 		
+ 		// Add target to target list
+ 		setTarget(tx,ty);
++	    sc_pair_not_in_sight = false;
++	    sc_engines_ready = false;
++	    sc_fog_readiness_ready = false;
++	    if (ship_index == 1) {
++	        self.sc_fog_readiness_sample() after(1);
++	    }
+ 	}
+ 	
+ 	boolean isInsideRect(double[4] r,double x, double y){
+@@ -778,6 +787,11 @@
+ 		}
+ 	}
+ 	
++    msgsrv sc_fog_readiness_sample() {
++        sc_pair_not_in_sight = ?(false, true);
++        sc_engines_ready = ?(false, true);
++        sc_fog_readiness_ready = true;
++    }
+ }
+ 
+ 

@@ -1,0 +1,126 @@
+{
+  "id": "ordinary_night",
+  "rule_id": "Rule-23a",
+  "colreg_sha256": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+  "model_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "target": {
+    "class": "Ship",
+    "actor": "s1",
+    "selector": "ship_index"
+  },
+  "assumptions": [
+    {
+      "source": "from sunset to sunrise",
+      "reason": "The scenario takes place from sunset to sunrise. Daytime and weather transitions are outside this scenario."
+    },
+    {
+      "source": "in lieu of the lights prescribed in paragraph (a) of this Rule",
+      "reason": "The vessel is assessed using the ordinary Rule 23(a) light configuration. It does not elect either Rule 23(d) substitute. No finding about vessel length, maximum speed, or eligibility for substitution is implied."
+    },
+    {
+      "source": "A power-driven vessel underway shall exhibit: a sternlight.",
+      "reason": "The sample is a snapshot of the vessel condition and exhibited light state. The four combinations are possible in the abstraction. They describe neither a fault in the original model nor a vessel lighting controller."
+    }
+  ],
+  "variables": [
+    {
+      "name": "underway",
+      "concept": "Legal underway status",
+      "meaning": "True exactly when not at anchor, not made fast to shore, and not aground. False aggregates the cases where one or more of those conditions is present.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "assumption": "The reference has no observations of those three statuses. The scenario explicitly permits either truth value without inferring it from model velocity.",
+      "unit": null,
+      "source": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground."
+    },
+    {
+      "name": "stern_light_on",
+      "concept": "Active sternlight exhibition",
+      "meaning": "True means a sternlight is actively exhibited. False means no sternlight is actively exhibited.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "assumption": "The original stern_light field identifies a light but supplies no operational display evidence. Both exhibition outcomes are considered once and held for the rest of this scenario.",
+      "unit": null,
+      "source": "A power-driven vessel underway shall exhibit: a sternlight."
+    }
+  ],
+  "checks": [
+    {
+      "source": "a sternlight",
+      "dependencies": [
+        {
+          "source": "underway",
+          "reason": "The scenario Boolean applies the legal definition, independent of model speed."
+        },
+        {
+          "source": "power-driven vessel",
+          "reason": "Use the existing Ship.vessel_type_powerdriven categorical flag."
+        },
+        {
+          "source": "from sunset to sunrise",
+          "reason": "Nighttime is fixed by the scenario."
+        },
+        {
+          "source": "all weathers",
+          "reason": "The scenario does not impose a weather filter."
+        }
+      ],
+      "exceptions": [
+        {
+          "source": "cannot be mistaken for the lights specified",
+          "reason": "The allowance concerns other lights and does not relieve exhibition of the sternlight."
+        },
+        {
+          "source": "may be exhibited in all other circumstances",
+          "reason": "The optional exhibition outside prescribed times does not change the nighttime scenario."
+        },
+        {
+          "source": "shall not be obliged to exhibit such light",
+          "reason": "The under-50-meters exception governs the second masthead light only."
+        },
+        {
+          "source": "in lieu of the lights prescribed in paragraph (a) of this Rule",
+          "reason": "Both alternative configurations are outside the ordinary-configuration scenario by explicit choice."
+        },
+        {
+          "source": "may be displaced from the fore and aft centreline",
+          "reason": "The displacement permission concerns masthead or all-round light placement, without removing the sternlight obligation."
+        }
+      ],
+      "guards": [
+        {
+          "field": "vessel_type_powerdriven",
+          "operator": "==",
+          "value": true
+        },
+        {
+          "field": "underway",
+          "operator": "==",
+          "value": true
+        }
+      ],
+      "obligation": {
+        "field": "stern_light_on",
+        "operator": "==",
+        "value": true
+      },
+      "limitation": "Checks active exhibition on s1 only. Sternlight color, sector, visibility and Annex I conformity are outside this abstraction. A violation identifies an allowed abstract combination and does not establish original vessel behavior."
+    }
+  ]
+}

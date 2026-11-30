@@ -1,0 +1,15 @@
+// Reviewed scenario abstraction; see report.json for scope and evidence.
+// The scenario takes place from sunset to sunrise. Daytime and weather transitions are outside this scenario.
+// The vessel is assessed using the ordinary Rule 23(a) light configuration. It does not elect either Rule 23(d) substitute. No finding about vessel length, maximum speed, or eligibility for substitution is implied.
+// The sample is a snapshot of the vessel condition and exhibited light state. The four combinations are possible in the abstraction. They describe neither a fault in the original model nor a vessel lighting controller.
+property {
+  define {
+    ap_s1_sc_ordinary_night_ready = (s1.sc_ordinary_night_ready == true);
+    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);
+    ap_s1_sc_underway = (s1.sc_underway == true);
+    ap_s1_sc_stern_light_on = (s1.sc_stern_light_on == true);
+  }
+  Assertion {
+    scenario_stmt21_s1: !(ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway) || ap_s1_sc_stern_light_on;
+  }
+}

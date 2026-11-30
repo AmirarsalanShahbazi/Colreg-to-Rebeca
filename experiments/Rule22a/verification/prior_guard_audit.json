@@ -1,0 +1,13 @@
+{
+  "method": "Independent constructor and write audit of the original and byte-identical generated model",
+  "length_field": "Ship.ship_length",
+  "initial_raw_values": {
+    "s1": 12,
+    "s2": 10
+  },
+  "guard": ">= 50",
+  "runtime_writes": [],
+  "guard_reachability": "unreachable",
+  "all_ten_assertions_vacuously_satisfied": true,
+  "note": "Raw model values are not verified metres. The conclusion concerns the exact executable guard."
+}

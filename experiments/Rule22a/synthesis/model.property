@@ -1,17 +1,32 @@
 // CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.
-// Source thresholds are untranslated; model units and physical semantics are unestablished.
 // Qualifiers and assumptions require review in report.json; no compliance claim.
+// Where units are unresolved, unconverted thresholds are symbolic only.
+// These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.
 property {
+  define {
+    ap_s1_masthead_light_range = (s1.masthead_light_range >= 6);
+    ap_s1_ship_length = (s1.ship_length >= 50);
+    ap_s2_masthead_light_range = (s2.masthead_light_range >= 6);
+    ap_s2_ship_length = (s2.ship_length >= 50);
+    ap_s1_side_light_range = (s1.side_light_range >= 3);
+    ap_s2_side_light_range = (s2.side_light_range >= 3);
+    ap_s1_stern_light_range = (s1.stern_light_range >= 3);
+    ap_s2_stern_light_range = (s2.stern_light_range >= 3);
+    ap_s1_towing_light_range = (s1.towing_light_range >= 3);
+    ap_s2_towing_light_range = (s2.towing_light_range >= 3);
+    ap_s1_allround_light_range = (s1.allround_light_range >= 3);
+    ap_s2_allround_light_range = (s2.allround_light_range >= 3);
+  }
   Assertion {
-    stmt03_vessel_s1: !((s1.ship_length >= 50)) || (s1.masthead_light_range >= 6);
-    stmt03_vessel_s2: !((s2.ship_length >= 50)) || (s2.masthead_light_range >= 6);
-    stmt04_vessel_s1: !((s1.ship_length >= 50)) || (s1.side_light_range >= 3);
-    stmt04_vessel_s2: !((s2.ship_length >= 50)) || (s2.side_light_range >= 3);
-    stmt05_vessel_s1: !((s1.ship_length >= 50)) || (s1.stern_light_range >= 3);
-    stmt05_vessel_s2: !((s2.ship_length >= 50)) || (s2.stern_light_range >= 3);
-    stmt06_vessel_s1: !((s1.ship_length >= 50)) || (s1.towing_light_range >= 3);
-    stmt06_vessel_s2: !((s2.ship_length >= 50)) || (s2.towing_light_range >= 3);
-    stmt07_vessel_s1: !((s1.ship_length >= 50)) || (s1.allround_light_range >= 3);
-    stmt07_vessel_s2: !((s2.ship_length >= 50)) || (s2.allround_light_range >= 3);
+    stmt04_vessel_s1: !(ap_s1_ship_length) || ap_s1_masthead_light_range;
+    stmt04_vessel_s2: !(ap_s2_ship_length) || ap_s2_masthead_light_range;
+    stmt05_vessel_s1: !(ap_s1_ship_length) || ap_s1_side_light_range;
+    stmt05_vessel_s2: !(ap_s2_ship_length) || ap_s2_side_light_range;
+    stmt06_vessel_s1: !(ap_s1_ship_length) || ap_s1_stern_light_range;
+    stmt06_vessel_s2: !(ap_s2_ship_length) || ap_s2_stern_light_range;
+    stmt07_vessel_s1: !(ap_s1_ship_length) || ap_s1_towing_light_range;
+    stmt07_vessel_s2: !(ap_s2_ship_length) || ap_s2_towing_light_range;
+    stmt08_vessel_s1: !(ap_s1_ship_length) || ap_s1_allround_light_range;
+    stmt08_vessel_s2: !(ap_s2_ship_length) || ap_s2_allround_light_range;
   }
 }

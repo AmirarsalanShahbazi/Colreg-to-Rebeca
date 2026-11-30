@@ -8,7 +8,8 @@
       "concept": null,
       "statement_ids": [
         "stmt01",
-        "stmt02"
+        "stmt02",
+        "stmt03"
       ],
       "target": {
         "class": "Ship",
@@ -19,19 +20,11 @@
         "variable": null
       },
       "match_type": "semantic",
-      "reason": "Ship is the model class for vessels, and s1 and s2 are its represented instances.",
+      "reason": "Ship represents the vessel participant. The inventory declares s1 and s2 as its two instances.",
       "evidence": [
         {
           "input": "colreg",
           "pointer": "/extraction/entities/0"
-        },
-        {
-          "input": "colreg",
-          "pointer": "/extraction/statements/0"
-        },
-        {
-          "input": "colreg",
-          "pointer": "/extraction/statements/1"
         },
         {
           "input": "rebeca",
@@ -53,7 +46,7 @@
       "entity": "power_driven_vessel",
       "concept": null,
       "statement_ids": [
-        "stmt03"
+        "stmt04"
       ],
       "target": {
         "class": "Ship",
@@ -64,15 +57,11 @@
         "variable": null
       },
       "match_type": "semantic",
-      "reason": "Both represented Ship instances are initialized with vessel_type_powerdriven set to true, supporting their classification as power-driven vessels.",
+      "reason": "Ship declares vessel_type_powerdriven, initialized from is_powerdriven. Both Ship instances supply true for that constructor argument.",
       "evidence": [
         {
           "input": "colreg",
           "pointer": "/extraction/entities/1"
-        },
-        {
-          "input": "colreg",
-          "pointer": "/extraction/statements/2"
         },
         {
           "input": "rebeca",
@@ -91,36 +80,69 @@
           "pointer": "/instances/1"
         }
       ],
-      "limitations": []
+      "limitations": [
+        "The supplied constructor data establishes the propulsion classification at initialization."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "navigation_in_or_near_restricted_visibility",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "restricted_visibility"
+      },
+      "match_type": "semantic",
+      "reason": "The per-ship restricted_visibility Boolean corresponds to the restricted-visibility condition in the scope statement.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/1"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/28"
+        }
+      ],
+      "limitations": [
+        "The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate."
+      ]
     }
   ],
   "unresolved_concepts": [
     {
       "kind": "concept",
       "entity": "vessel",
-      "concept": "restricted_visibility_scope",
+      "concept": "mutual_sight",
       "statement_ids": [
         "stmt01"
       ],
-      "reason": "Ship.restricted_visibility represents a visibility condition. The inventory does not establish a Ship variable that also captures whether the vessels are out of sight of one another while navigating in or near the affected area."
+      "reason": "The inventory provides a per-ship visibility range and a map-level proximity flag. It gives no mutual-sight state or criterion linking either declaration to whether the vessels are in sight of one another."
     },
     {
       "kind": "concept",
       "entity": "vessel",
       "concept": "safe_speed",
       "statement_ids": [
-        "stmt02"
+        "stmt03"
       ],
-      "reason": "The inventory does not identify a Ship speed variable as representing a safe speed adapted to the prevailing restricted-visibility conditions. MapServer.speed_safe_range belongs to a different class, and its initializer does not establish a regulatory threshold."
+      "reason": "Ship declares several velocity fields, but the inventory identifies none as a safe speed adapted to prevailing conditions and restricted visibility. MapServer.speed_safe_range belongs to another class, and its initializer does not establish its units or how the value relates to those conditions."
     },
     {
       "kind": "concept",
       "entity": "power_driven_vessel",
       "concept": "engine_readiness",
       "statement_ids": [
-        "stmt03"
+        "stmt04"
       ],
-      "reason": "Ship.engine_on records an on/off state. Its initialization does not establish readiness for immediate manoeuvre, and the inventory supplies no other Ship variable for that capability."
+      "reason": "Ship.engine_on indicates engine power state. The inventory gives no readiness state or timing evidence for an immediate manoeuvre."
     }
   ]
 }

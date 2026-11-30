@@ -142,6 +142,17 @@
                   "type": "string",
                   "minLength": 1
                 },
+                "unit_evidence": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["line", "quote", "unit", "quantity"],
+                  "properties": {
+                    "line": {"type": "integer", "minimum": 1},
+                    "quote": {"type": "string", "minLength": 1},
+                    "unit": {"type": "string", "minLength": 1},
+                    "quantity": {"type": ["string", "null"]}
+                  }
+                },
                 "constructor_initialization": {
                   "type": "object",
                   "additionalProperties": false,

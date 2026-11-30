@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "rule": "Rule13b",
+  "stages": {
+    "colreg_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/colreg/Rule13b.txt": "a664b458f82ae81773fbcfbe158cfac00ed622b0bbdbe3ed6ae66219a8b5baaa",
+          "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+          "schemas/colreg-extractor.schema.json": "1a500c24de2bf4d23f34290d67146043c0a5643e9045c3d4f053f6e24bd21058",
+          "output/work/Rule13b/coordinator/agent-response.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a"
+        },
+        "started_at": "2026-11-28T10:47:14.779193+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/colreg/Rule13b.txt": "a664b458f82ae81773fbcfbe158cfac00ed622b0bbdbe3ed6ae66219a8b5baaa",
+          "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+          "schemas/colreg-extractor.schema.json": "1a500c24de2bf4d23f34290d67146043c0a5643e9045c3d4f053f6e24bd21058"
+        },
+        "artifacts": {
+          "colreg_extraction.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a"
+        },
+        "provenance": {
+          "execution": "coordinator_agent_response"
+        }
+      }
+    },
+    "rebeca_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66"
+        },
+        "started_at": "2026-11-28T10:47:14.814657+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66"
+        },
+        "artifacts": {
+          "rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "binding": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule13b/colreg_extraction.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a",
+          "experiments/Rule13b/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "1c9627fb2ca04c653efe4c1f9ddaa20f37acbfbdb80a8ed35cef746ba61a5ecf",
+          "schemas/semantic-binding.schema.json": "14f9db3745ff957bc75fa10afe0eda10d5b0d722bf4de8c87eebc16b4ecfac75",
+          "output/work/Rule13b/coordinator/agent-response.json": "6c79f0cde597a6b1f8e33c92992c52b15a37f80e2e1f97b82993e9aba3ba8725"
+        },
+        "started_at": "2026-11-28T10:49:10.458884+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule13b/colreg_extraction.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a",
+          "experiments/Rule13b/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "1c9627fb2ca04c653efe4c1f9ddaa20f37acbfbdb80a8ed35cef746ba61a5ecf",
+          "schemas/semantic-binding.schema.json": "14f9db3745ff957bc75fa10afe0eda10d5b0d722bf4de8c87eebc16b4ecfac75"
+        },
+        "artifacts": {
+          "semantic_binding.usage.json": "327cca53349bf0591cb34a84a30f57baa4ced2b237eb2b5a997dd985d20c86c6",
+          "semantic_binding.json": "b4d5693824b1311521eea73ebfc746669f92bb7df882508db3e1f34fdc099a94"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "synthesis": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule13b/colreg_extraction.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a",
+          "experiments/Rule13b/semantic_binding.json": "b4d5693824b1311521eea73ebfc746669f92bb7df882508db3e1f34fdc099a94",
+          "experiments/Rule13b/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "agents/synthesis_agent.md": "bd98a6ad569650380a817b7bcab3fd979e2deb0bf8b5ff3fa1b2f4b164e6bf18",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/synthesis/synthesis.py": "13a52b3f34022fa0a78f904835dc039723703d42407e77c35a7ea7dffd8e4b4c",
+          "scripts/synthesis/refinement.py": "32ebb8dbcde2b213d7d1dcad770fc10a820f22ffef4146ffc46d6794ee013e63",
+          "output/work/Rule13b/coordinator/agent-response.json": "83ae735d572c85d8fe2b2edf77faaf39ee6f9df7109ed9161a45390cfa991a58"
+        },
+        "started_at": "2026-11-28T10:50:28.339481+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule13b/colreg_extraction.json": "d712a44ab278d99f10aab72e156d71c53c4653547d215c8e0f236e671d6c827a",
+          "experiments/Rule13b/semantic_binding.json": "b4d5693824b1311521eea73ebfc746669f92bb7df882508db3e1f34fdc099a94",
+          "experiments/Rule13b/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "agents/synthesis_agent.md": "bd98a6ad569650380a817b7bcab3fd979e2deb0bf8b5ff3fa1b2f4b164e6bf18",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/synthesis/synthesis.py": "13a52b3f34022fa0a78f904835dc039723703d42407e77c35a7ea7dffd8e4b4c",
+          "scripts/synthesis/refinement.py": "32ebb8dbcde2b213d7d1dcad770fc10a820f22ffef4146ffc46d6794ee013e63"
+        },
+        "artifacts": {
+          "synthesis/model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "synthesis/response.json": "83ae735d572c85d8fe2b2edf77faaf39ee6f9df7109ed9161a45390cfa991a58",
+          "synthesis/model.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "synthesis/report.json": "d1bf7e982c2427d8c803a60ad3efd8f019a774d2737e0c04a2ac5e7388b219b7",
+          "synthesis/usage.json": "949bc4057545ceb4f6739f42fc7b8d88dd1257b03e3a8a71c355d2c639c58b77",
+          "synthesis/request.json": "7838c082b9aefc1ab41e668b8d906b7f8c5ec8fb83028b8ddd97149259bb2865",
+          "synthesis/patches.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "verification": {
+      "status": "missing"
+    }
+  }
+}

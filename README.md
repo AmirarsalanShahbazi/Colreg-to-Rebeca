@@ -41,6 +41,11 @@ Both original tracked COLREG input files are preserved. They were locally
 deleted before migration and safely restored from Git during finalization;
 no input text was reconstructed or altered.
 
+## Research evaluation
+
+Use the [central evaluation protocol](EVALUATION.md) for clause selection,
+the current 10-point TQC rubric, and RMC evidence.
+
 ## Per-rule workflow
 
 Invoke the Coordinator from a host that supports agent prompts and shell

@@ -1,0 +1,12 @@
+{
+  "scenario_stmt04_s1": {
+    "source": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+    "actor": "s1",
+    "guard": "ap_s1_sc_fog_readiness_ready && ap_s1_vessel_type_powerdriven && ap_s1_restricted_visibility && ap_s1_velocity && ap_s1_sc_pair_not_in_sight",
+    "checker_assertion_wired": true,
+    "assertion_outcome": "violated",
+    "reachability": "reachable",
+    "evidence": "model_result.xml",
+    "method": "Counterexample to the named guarded obligation"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "rule": "Rule22a",
+  "mode": "full_rerun",
+  "repository_head": "9b3233ba031e91c0a57ada0cb2f24b3930335c15",
+  "prior_artifacts": "output/rule22a-atomic-unit-evaluation/prior.KGLLjD/experiment",
+  "prior_property_sha256": "d32516e9a23c7ac28218aa99d9b4f0ecef0eb655a3051d782419f3dcca343671",
+  "inputs_sha256": {
+    "inputs/colreg/Rule22_baseline_colreg.txt": "f9da270bc73c2a560fd478e1dbbbba6e697925aa2c26610324479990c1848e65",
+    "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+    "verification/rmc/configs/rmc_timing_fixed.json": "c396f67f84926bd876469c7b07d53de149a111bbeab82d808f902bfc626087e4",
+    "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e"
+  },
+  "working_implementation_sha256": {
+    "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+    "agents/semantic_binding_agent.md": "74c9e0ffa1ddd6262f4fd08f483b3c52d7496f215b47980449beae5cf41af65b",
+    "agents/synthesis_agent.md": "b3a77d98228554206f5f5ddf60b867f870fae9b87c23d46ac92b04521d7a2c32",
+    "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+    "scripts/binding/semantic_binding.py": "3d2244366416f2a50ffdd78075d03fe6aceff888802c4c0bdea09d4964d4cba0",
+    "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+    "scripts/synthesis/atomic_property.py": "6ecee83ce96e875e70decab5c7d6c57b7d8ca685ca1cc8248e7310e3871074ff",
+    "scripts/synthesis/synthesis.py": "9af53e97a9bc473c99019635c211885f4b303c5bb994ad5eaf9187fcbd97a387",
+    "scripts/synthesis/scenario.py": "bacaebafabb3f2366a3f92b11503bb3d36effae8b3a049ab23be6023001edfa6",
+    "scripts/coordinator/pipeline.py": "bba07f7abb5a5f50098b4f68bf80459a1bfc4a40519c1b5a389c82d05ce68c56",
+    "verification/verify_gate.py": "469056febdc040139e608139af5449f1647da4da31f904258b83a043b2e4b845",
+    "EVALUATION.md": "2162576c5343a6aa7283479b6d187abff635cb45dbc48145b6dcecc845491caa"
+  },
+  "checkpoints": {
+    "output/rule22a-atomic-unit-evaluation/binding.checkpoint.json": "454d29deaafdd7e6893917f21794eac39c8ff7d9c57aac651a22ef9ead8b674e",
+    "output/rule22a-atomic-unit-evaluation/extraction.checkpoint.json": "6bcf6a371fd073d7ff766d165207914eb1a54ddbd817a7982f7f3f72acc947e6",
+    "output/rule22a-atomic-unit-evaluation/synthesis.checkpoint.json": "26e87bf27c3eccd72bedb119a1b158d14c93a85e347ed9b2f71777aea939f0a3"
+  },
+  "responses": {
+    "output/rule22a-atomic-unit-evaluation/binding.response.json": "1aabd887806b4fdebc0a27fe2b64f7335ec75802466c88a5a5e3f04a2a458fe4",
+    "output/rule22a-atomic-unit-evaluation/extraction.response.json": "5662da5c4dba49adba35a0f3ec6df9fd00d8a07b530f9744311ea4ba229837c4",
+    "output/rule22a-atomic-unit-evaluation/synthesis.response.json": "61ed107eba738843df50da68d71c8c361f37a6d56ef4c6c12575faeeb019c931"
+  },
+  "experiment_sha256": {
+    "colreg_extraction.json": "5662da5c4dba49adba35a0f3ec6df9fd00d8a07b530f9744311ea4ba229837c4",
+    "coordinator_attempt_report.json": "51bef9f556baac9352d17dddbd0865fd2e81ef19384987a8043c3b42ad22c7b5",
+    "evaluation.json": "d3e37be45da157a6ae03d3ef2a5fbc03ff4ce3c7272c573e94a628cbd141b9d0",
+    "evaluation_scope.md": "e4e518a2de748be49a349b07a1204eac3dbb36719b28bfa8cfd9ae1ea1619471",
+    "rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+    "run.json": "ca3354d665aad0005ad378a9ac7a675b91dbbf4516405656a10ac070a69d15aa",
+    "semantic_binding.json": "5307bc39faeeb069ebebf290f30ccf271b1ec76cc79262f8c5b0a8802d492325",
+    "semantic_binding.units.json": "592a321d71bba7958e4b69da5a0d0248c8ede78ac0b0518fe8310ebcf21d738f",
+    "semantic_binding.usage.json": "8e962bc1ebebbcd33255bcfe0d83e8988d29e15a45d1f3242fd08f73f3d53eb6",
+    "synthesis/model.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthesis/model.property": "dd240e44019ee228a6ff76001edf38ee9cc42301874ce72bcbb37e88a1a5eba3",
+    "synthesis/model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+    "synthesis/patches.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "synthesis/report.json": "eb54b8288294130e2424a56d219d2a675f1ab7666fc5abc1a09d6dbdb6c5919c",
+    "synthesis/request.json": "1341ab593c9e85d46c76e2ba84904261495f6152b801708b43969d5dd728a0d7",
+    "synthesis/response.json": "61ed107eba738843df50da68d71c8c361f37a6d56ef4c6c12575faeeb019c931",
+    "synthesis/usage.json": "949bc4057545ceb4f6739f42fc7b8d88dd1257b03e3a8a71c355d2c639c58b77",
+    "token_usage.json": "e0f1c9c3209b9756d176884a81999c54de1a52519d9ef196a9cc91e6e544379e",
+    "verification/evaluation_retry/coordinator_timeout.json": "c3d49d2bdbec03908a4cd5eb626cda7dfe2608fa1b7f035b9fb6680b223f6b83",
+    "verification/evaluation_retry/model_result.xml": "6f57dc3826819cf2b7df639abcdefbf5d289485c39cd421253fc7462641df1d1",
+    "verification/evaluation_retry/result.json": "139661af2297add8c96a79bd55ae1e214edf490a104a8004ad739b55581b348d"
+  },
+  "stage_outcomes": {
+    "colreg_extraction": "executed",
+    "rebeca_extraction": "executed",
+    "binding": "executed",
+    "synthesis": "executed",
+    "verification": "failed",
+    "reporting": "executed"
+  },
+  "verification": {
+    "toolchain": "2.14-colreg-timing.1",
+    "compiled": true,
+    "assertions_wired": 10,
+    "coordinator_status": "failed",
+    "coordinator_error": "model.out timed out after 30s",
+    "verdict": "satisfied",
+    "reached-states": 5470,
+    "reached-transitions": 6512,
+    "counterexample_transitions": 0,
+    "source_result": "experiments/Rule22a/verification/evaluation_retry/model_result.xml",
+    "retry": "experiments/Rule22a/verification/evaluation_retry/result.json",
+    "guard_note": "Previously recorded unreachable guard still applies: the model is byte-identical and all expanded assertions match.",
+    "prior_guard_evidence": "output/rule22a-atomic-unit-evaluation/prior.KGLLjD/experiment/verification/guard_audit.json",
+    "new_vacuity_checks_run": false
+  },
+  "duration_seconds": 343.386
+}

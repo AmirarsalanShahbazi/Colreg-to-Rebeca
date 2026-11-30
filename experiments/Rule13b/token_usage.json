@@ -1,0 +1,57 @@
+{
+  "rule": "Rule13b",
+  "mode": "full_rerun",
+  "started_at": "2026-11-28T10:45:56.163268+00:00",
+  "finished_at": "2026-11-28T10:50:28.575547+00:00",
+  "duration_seconds": 272.412,
+  "timing_scope": "Coordinator wall time including handoffs",
+  "overall": {
+    "native_specialist_invocations": 3,
+    "model": "unavailable",
+    "input_tokens": "unavailable",
+    "output_tokens": "unavailable",
+    "total_tokens": "unavailable",
+    "cached_input_tokens": "unavailable"
+  },
+  "agents": [
+    {
+      "stage": "colreg_extraction",
+      "agent": "colreg_extractor",
+      "execution": "native",
+      "invocations": 1,
+      "duration_seconds": 64.673,
+      "response_validation": "accepted",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "binding",
+      "agent": "semantic_binding_agent",
+      "execution": "native",
+      "invocations": 1,
+      "duration_seconds": 115.156,
+      "response_validation": "accepted",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    },
+    {
+      "stage": "synthesis",
+      "agent": "synthesis_agent",
+      "execution": "native",
+      "invocations": 1,
+      "duration_seconds": 77.445,
+      "response_validation": "accepted",
+      "model": "unavailable",
+      "input_tokens": "unavailable",
+      "output_tokens": "unavailable",
+      "total_tokens": "unavailable",
+      "cached_input_tokens": "unavailable"
+    }
+  ]
+}

@@ -136,6 +136,18 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "boolean_predicates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["statement_id", "value"],
+              "properties": {
+                "statement_id": {"type": "string", "minLength": 1},
+                "value": {"type": "boolean"}
+              }
+            }
           }
         }
       }
@@ -182,6 +194,34 @@
           "reason": {
             "type": "string",
             "minLength": 1
+          },
+          "refinement": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["operation", "operands", "evidence", "justification", "boolean_predicates"],
+            "properties": {
+              "operation": {"enum": ["all", "any", "not", "sum", "difference"]},
+              "operands": {
+                "type": "array", "uniqueItems": true, "minItems": 1, "maxItems": 2,
+                "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"}
+              },
+              "evidence": {
+                "type": "array", "minItems": 2,
+                "items": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["input", "pointer"],
+                  "properties": {
+                    "input": {"enum": ["colreg", "rebeca"]},
+                    "pointer": {"type": "string", "pattern": "^/"}
+                  }
+                }
+              },
+              "justification": {"type": "string", "minLength": 1},
+              "boolean_predicates": {
+                "type": "array",
+                "items": {"$ref": "#/properties/bindings/items/properties/boolean_predicates/items"}
+              }
+            }
           }
         }
       }

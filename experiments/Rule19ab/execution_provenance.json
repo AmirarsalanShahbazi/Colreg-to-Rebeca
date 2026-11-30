@@ -1,0 +1,224 @@
+{
+  "record_type": "experiment_metadata",
+  "attempt": "fog_readiness_full_rerun",
+  "status": "completed",
+  "repository_head": "9b3233ba031e91c0a57ada0cb2f24b3930335c15",
+  "previous_attempt": {
+    "archive": "output/rule19ab-fog-readiness/prior.CpnmKp/Rule19ab",
+    "run_json_sha256": "f635481362a454d509faadbadaa58926b111906aa8b7357b456d41902165d60c",
+    "historical_commit": "9b3233ba031e91c0a57ada0cb2f24b3930335c15"
+  },
+  "scenario_origin": "External scenario specification authored during this experiment. The existing runner generated its Rebeca patches and canonical Property. It was not a specialist-derived refinement.",
+  "inputs_sha256": {
+    "inputs/colreg/Rule19_baseline_colreg.txt": "af5b5cdf8050230ed62213351cd7a813af5df09cd36cb63dbf1e51544f371b85",
+    "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+    "inputs/scenarios/rule19ab-fog-readiness.json": "89ce798ffc8552e994bc22d8ed1805339f153850e8bb387bd4b426a97df5089c"
+  },
+  "implementation_sha256": {
+    "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+    "agents/semantic_binding_agent.md": "1c9627fb2ca04c653efe4c1f9ddaa20f37acbfbdb80a8ed35cef746ba61a5ecf",
+    "agents/synthesis_agent.md": "150fb4a95bf961a7d3c8159fa4292e060ffebcd842c9a69bfa9d2f4b210f6392",
+    "scripts/coordinator/pipeline.py": "bea8d6d355e507810df1320a5f22fd6672188d24f42bf1c53967a0bfed09e2c4",
+    "scripts/synthesis/synthesis.py": "026fe2f7a39776b0d9e2cfaa8591502cfe88c7be343abe13e6c6afb091491c96",
+    "scripts/synthesis/scenario.py": "642f326cf152546aaa19ed3e9c812f8b45913fc082f9cff6ccb97d5b85c019e9",
+    "verification/verify_gate.py": "469056febdc040139e608139af5449f1647da4da31f904258b83a043b2e4b845",
+    "verification/scenario_coverage.py": "ba40e4380606415a477b2f7821b01db976f590f25b4416df079f0f353f0b43b6"
+  },
+  "artifact_sha256": {
+    "colreg_extraction.json": "a928c16607d2b1b7126370efcce7f1c1e5a587ecd7e48a4076f32517098bb7d2",
+    "rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+    "semantic_binding.json": "9e70703971ca6486c81835a043a0b980ea40e64987887ef8f72a2b430586a7dd",
+    "synthesis/report.json": "a3166f7390729d5d11997350483d87408300e992428a8b2ff5038f9f15d7d260",
+    "synthesis/model.rebeca": "d1ed7c026ca4beb6cad18b12b477a1e56c94477f5753d15c7e5d695c34f59eae",
+    "synthesis/model.diff": "7c3ba71a5ec7ae359e8efe0d6cfd0c02f3296eaf1a04b27efa3d508a238d142a",
+    "synthesis/model.property": "9c06d79c279ad979e8a579565526fc5a93d7c4bab63878a44889861f7a9213b3",
+    "synthesis/response.json": "8dd2df06822f816ed5fff39c3f12d254bbd177f768846b91903f0c512b9fa02e",
+    "synthesis/scenario.json": "cbed4a436a0182dc835a2d00cd20244c20999b3b8bd87198230e99591f23bf91",
+    "synthesis/patches.json": "e49dcbde85b5d1746e954f7fa8939befcac978403866be7279522e17e4cbb07d",
+    "verification/result.json": "422a644904a7b7dd71ca0ca6654c915636791ab4fa8d6f6a0c20ba438c7bdd60",
+    "verification/guard_coverage.json": "bd5f6b64810a6dd012f6a637cbe96f735a94a8d1c51b708b5218654733098966",
+    "run.json": "3cf4d829ae56b269614d1d031c6b1b5ac1b055e9a38df74a3ef744bfb6dd664e",
+    "coordinator_report.json": "8f6394363767280ac427764a7ecb5995890a535025c4ab7a640cab2b2162861f",
+    "evaluation_scope.md": "6aae24b158349ab4dac0fb5715acdb0235408b4366fbcac3dcb8ef5f7fe425c1",
+    "token_usage.json": "fc736f1be66e51bf9bdb8e4d5ddea41e2b8c6eb086ed73abfbf0533065f75dc3",
+    "verification/model_result.xml.gz": "143ee5fe86543e364718a6bb0683f49b6b3bca750fa099b6bd12df34f29034be"
+  },
+  "stage_status": {
+    "colreg_extraction": "executed",
+    "rebeca_extraction": "executed",
+    "binding": "executed",
+    "synthesis": "executed",
+    "verification": "executed",
+    "reporting": "executed"
+  },
+  "extracted_statements": 4,
+  "binding_mappings": 3,
+  "unresolved_binding_concepts": 3,
+  "synthesis_status": "partial",
+  "synthesis_dispositions": {
+    "context": 2,
+    "unresolved": 1,
+    "generated": 1
+  },
+  "derived_refinements_proposed": 0,
+  "introduced_variables": [
+    {
+      "name": "pair_not_in_sight",
+      "concept": "Lack of mutual visual sight between s1 and s2",
+      "meaning": "True records that s1 and s2 are not in sight of one another.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "source": "not in sight of one another",
+      "assumption": "The original model has no established observation for this pairwise legal condition. The sampled Boolean is a fixed scenario premise, not an inference from fog or position.",
+      "unit": null,
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_pair_not_in_sight"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_fog_readiness_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Contributes to a reviewed assertion antecedent or consequent"
+    },
+    {
+      "name": "engines_ready",
+      "concept": "Engines ready for immediate manoeuvre",
+      "meaning": "True represents the readiness classification from an assumed external assessment of manoeuvre capability.",
+      "type": "boolean",
+      "domain": [
+        false,
+        true
+      ],
+      "initial": false,
+      "choices": [
+        false,
+        true
+      ],
+      "source": "engines ready for immediate manoeuvre",
+      "assumption": "Use an independent Boolean assessment. Both outcomes are admitted. The source sets no response deadline and the model supplies no readiness observer. Engine on/off status does not establish the capability.",
+      "unit": null,
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_engines_ready"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_fog_readiness_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Contributes to a reviewed assertion antecedent or consequent"
+    },
+    {
+      "type": "boolean",
+      "initial": false,
+      "choices": [
+        true
+      ],
+      "domain": [
+        false,
+        true
+      ],
+      "concept": "Scenario sample readiness",
+      "meaning": "True after the one-shot transition",
+      "assumption": "Pre-sampling placeholder values are outside the assertion scope.",
+      "unit": null,
+      "target": {
+        "class": "Ship",
+        "actor": "s1",
+        "selector": "ship_index",
+        "variable": "sc_fog_readiness_ready"
+      },
+      "origin": "scenario_assumption",
+      "update": "One sc_fog_readiness_sample message after 1 model time unit on s1; then held",
+      "property_effect": "Gates assertions until sampling"
+    }
+  ],
+  "assertions": [
+    "scenario_stmt04_s1"
+  ],
+  "verification": {
+    "compiler_version": "2.14-colreg-timing.1",
+    "cpp_generated": true,
+    "cpp_compile_ok": true,
+    "verification_status": "violated",
+    "execution": {
+      "executed": true,
+      "exit_code": 0,
+      "outcome": "satisfied",
+      "error": null
+    },
+    "rmc_xml": "output/work/Rule19ab/verification/latest/result/rmc/model_result.xml",
+    "xml_result": "assertion failed",
+    "named_assertion": "scenario_stmt04_s1",
+    "reached_states": 4024,
+    "reached_transitions": 4786,
+    "guard_coverage": {
+      "scenario_stmt04_s1": {
+        "source": "A power-driven vessel shall have engines ready for immediate manoeuvre.",
+        "actor": "s1",
+        "guard": "ap_s1_sc_fog_readiness_ready && ap_s1_vessel_type_powerdriven && ap_s1_restricted_visibility && ap_s1_velocity && ap_s1_sc_pair_not_in_sight",
+        "checker_assertion_wired": true,
+        "assertion_outcome": "violated",
+        "reachability": "reachable",
+        "evidence": "model_result.xml",
+        "method": "Counterexample to the named guarded obligation"
+      }
+    },
+    "counterexample": {
+      "transition": {
+        "source": "825_0",
+        "destination": "assertion failed",
+        "executionTime": "19007",
+        "shift": "0"
+      },
+      "message_server": {
+        "sender": "s1",
+        "owner": "s1",
+        "title": "UPDATEMOVINGSTATUS"
+      },
+      "trace_transition_count": 825,
+      "s1_before_failure": {
+        "Ship.ship_x": "14",
+        "Ship.ship_y": "16",
+        "Ship.velocity": "1",
+        "Ship.restricted_visibility": "false",
+        "Ship.vessel_type_powerdriven": "true",
+        "Ship.sc_pair_not_in_sight": "true",
+        "Ship.sc_engines_ready": "false",
+        "Ship.sc_fog_readiness_ready": "true"
+      },
+      "post_transition_evidence": "Failure of the named implication witnesses the full guard and a false readiness consequent. The terminal XML marker carries no post-transition field vector."
+    },
+    "archived_rmc_xml": "verification/model_result.xml.gz",
+    "rmc_xml_sha256": "bda59bfc7c4ff61bae70b8b89f23ba77db71ed384d0fde1c49d96381e4f2b242"
+  },
+  "error": null,
+  "duration_seconds": 261.713,
+  "usage": "token_usage.json",
+  "evaluation": {
+    "protocol": "EVALUATION.md",
+    "scope": "evaluation_scope.md",
+    "csc_core_duties_covered": 1,
+    "csc_core_duties_total": 2,
+    "tqc": {
+      "syntax": 1,
+      "attributes": 1,
+      "actors": 1,
+      "hallucination_freedom": 1,
+      "expression_completeness": 1,
+      "atomic_granularity": 2,
+      "total": 7,
+      "max": 10
+    },
+    "attribute_denominator": 4,
+    "actor_denominator": 2
+  }
+}

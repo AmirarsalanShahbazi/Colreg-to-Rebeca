@@ -51,13 +51,31 @@ It never regenerates either input or supplies external domain knowledge.
   actual correspondence from being established, report unresolved instead.
 - Related concepts are not automatically equivalent. Do not infer operational
   capability from a constant flag, a threshold from an initializer, or a missing
-  property from another similarly named variable. Do not introduce conversions.
+  property from another similarly named variable. Never infer a model unit
+  from an identifier, type, or similar-looking number. Use a state variable's
+  `unit_evidence` when supplied and cite its exact pointer. Compare the meaning
+  of each regulatory quantity to the field meaning independently of its units.
+  Do not accept a demonstrably incompatible quantity. An otherwise meaningful
+  mapping with an unestablished unit may be retained with an explicit symbolic
+  limitation. Keep source units and values unchanged. The deterministic runner
+  records unit compatibility and any exact conversion outside the agent JSON.
 - Preserve uncertainty/open assumptions; do not resolve external references.
 - For each binding cite at least one pointer from each input. Rebeca evidence must
   include the selected class declaration (entity) or state-variable declaration
-  (concept). Never invent evidence from model source that is not in these inputs.
+  (concept). Check that each zero-based array index resolves to the intended
+  record. Never invent evidence from model source that is not in these inputs.
 - Select one class per entity and one variable per concept. If several targets
   cannot be distinguished from the supplied information, abstain explicitly.
+- A concept binding can include `boolean_predicates`, a list of
+  `{"statement_id": "stmt01", "value": true}` entries, when a scalar Boolean
+  field represents the truth of the whole qualitative predicate for a single
+  participant. Use this only for a scope, condition, obligation, or prohibition
+  with null operator, value, and unit. A prohibition's predicate describes the
+  forbidden state. Explain both the correspondence and the truth value in the
+  binding reason. Cite the exact field declaration and each specific statement.
+  Leave this array empty or omit it when the correspondence has semantic limitations.
+  A presence flag or initializer alone cannot prove active exhibition,
+  applicability, or regulatory equivalence.
 
 ## Output contract
 
@@ -69,6 +87,21 @@ Each binding contains `kind`, `entity`, `concept`, `statement_ids`, `target`
 (`class`, nonempty `instances`, `variable`), `match_type`, `reason`, `evidence`
 (list of `{input: colreg|rebeca, pointer: JSON pointer}`), and `limitations`.
 Each unresolved entry contains `kind`, `entity`, `concept`, `statement_ids`, `reason`.
+For a missing concept on an already bound participant, optionally include
+`refinement` when the quoted predicate is fully represented by a deterministic
+expression over existing scalar fields of that participant. The operation is
+`all`, `any`, or unary `not` over Boolean fields, or `sum` or `difference` over
+integer fields whose meaning, scale and units support the computation. List the
+field identifiers as `operands`. Cite each exact statement and operand declaration
+in `evidence`. Explain the whole correspondence and why the fields appear to be
+fixed configuration in `justification`. The synthesis runner checks that the
+operands are fixed after initialization against the original source. Supply
+statement-specific `boolean_predicates` only under the same requirements as a
+direct Boolean mapping, otherwise use `[]`. The binding stays unresolved until a
+later stage validates and uses the proposal. Omit `refinement` or set it to `null`
+if evidence is insufficient. Never propose derivations that convert movement
+into legal underway status, presence into active exhibition, or assume an
+unknown legal or physical state from an initializer.
 Use exact identifiers and nonempty explanations. Do not add properties, predicates,
 verification verdicts, fabricated confidence scores, or model modifications.
 

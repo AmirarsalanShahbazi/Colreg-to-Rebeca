@@ -1,0 +1,587 @@
+{
+  "status": "ok",
+  "rule_id": "Rule-23a",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "a vessel"
+      },
+      {
+        "id": "power_driven_vessel",
+        "name": "power-driven vessel",
+        "type": "participant",
+        "source_text": "power-driven vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "definition",
+        "source_text": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground.",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "underway",
+        "predicate": "A vessel is underway if it is neither at anchor, made fast to the shore, nor aground.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt02",
+        "role": "obligation",
+        "source_text": "Rules in this Part shall be complied with in all weathers.",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "compliance_in_all_weathers",
+        "predicate": "Vessels must comply with the rules in this Part in all weather conditions.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt03",
+        "role": "scope",
+        "source_text": "from sunset to sunrise",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "sunset_to_sunrise",
+        "predicate": "The time is from sunset to sunrise.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt04",
+        "role": "obligation",
+        "source_text": "The Rules concerning lights shall be complied with from sunset to sunrise",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "light_rules_compliance",
+        "predicate": "The vessel must comply with the rules concerning lights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt03"
+        ]
+      },
+      {
+        "id": "stmt05",
+        "role": "prohibition",
+        "source_text": "during such times no other lights shall be exhibited",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "other_lights",
+        "predicate": "The vessel must not exhibit lights other than those specified by the rules, subject to the stated exception.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt03"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "exception",
+        "source_text": "except such lights as cannot be mistaken for the lights specified in these Rules or do not impair their visibility or distinctive character, or interfere with the keeping of a proper look-out",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "other_lights_exception",
+        "predicate": "The prohibition exempts lights that cannot be mistaken for specified lights or that neither impair their visibility or distinctive character nor interfere with keeping a proper look-out.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt03"
+        ]
+      },
+      {
+        "id": "stmt07",
+        "role": "condition",
+        "source_text": "if carried",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "prescribed_lights_carried",
+        "predicate": "The vessel carries the lights prescribed by the rules.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt08",
+        "role": "scope",
+        "source_text": "from sunrise to sunset",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "sunrise_to_sunset",
+        "predicate": "The time is from sunrise to sunset.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt09",
+        "role": "condition",
+        "source_text": "in restricted visibility",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "restricted_visibility",
+        "predicate": "Visibility is restricted.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt10",
+        "role": "obligation",
+        "source_text": "The lights prescribed by these Rules shall, if carried, also be exhibited from sunrise to sunset in restricted visibility",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "prescribed_lights_in_restricted_visibility",
+        "predicate": "The vessel must exhibit the prescribed lights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt07",
+          "stmt08",
+          "stmt09"
+        ]
+      },
+      {
+        "id": "stmt11",
+        "role": "condition",
+        "source_text": "in all other circumstances",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "other_light_display_circumstances",
+        "predicate": "The circumstances are other than those in which the light display is required.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt12",
+        "role": "condition",
+        "source_text": "when it is deemed necessary",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "light_display_deemed_necessary",
+        "predicate": "Exhibiting the prescribed lights is deemed necessary.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt13",
+        "role": "exception",
+        "source_text": "may be exhibited in all other circumstances when it is deemed necessary",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "permitted_prescribed_light_display",
+        "predicate": "The vessel may exhibit the prescribed lights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt11",
+          "stmt12"
+        ]
+      },
+      {
+        "id": "stmt14",
+        "role": "obligation",
+        "source_text": "The lights and shapes specified in these Rules shall comply with the provisions of Annex I to these Regulations.",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "annex_i_compliance",
+        "predicate": "The lights and shapes specified by the rules must comply with Annex I to these Regulations.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt15",
+        "role": "scope",
+        "source_text": "A power-driven vessel underway",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "power_driven_vessel_underway",
+        "predicate": "The power-driven vessel is underway.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt16",
+        "role": "obligation",
+        "source_text": "a masthead light forward",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "forward_masthead_light",
+        "predicate": "The vessel must exhibit a masthead light forward.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15"
+        ]
+      },
+      {
+        "id": "stmt17",
+        "role": "obligation",
+        "source_text": "a second masthead light abaft of and higher than the forward one",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "second_masthead_light",
+        "predicate": "Subject to the stated exemption, the vessel must exhibit a second masthead light abaft of and higher than the forward masthead light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15"
+        ]
+      },
+      {
+        "id": "stmt18",
+        "role": "condition",
+        "source_text": "less than 50 meters in length",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "vessel_length",
+        "predicate": "The vessel is less than 50 meters in length.",
+        "operator": "<",
+        "value": 50,
+        "unit": "meters",
+        "applies_when": []
+      },
+      {
+        "id": "stmt19",
+        "role": "exception",
+        "source_text": "a vessel of less than 50 meters in length shall not be obliged to exhibit such light but may do so",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "second_masthead_light_exemption",
+        "predicate": "The vessel may exhibit the second masthead light but is exempt from the obligation to exhibit it.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15",
+          "stmt18"
+        ]
+      },
+      {
+        "id": "stmt20",
+        "role": "obligation",
+        "source_text": "A power-driven vessel underway shall exhibit: sidelights",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "sidelights",
+        "predicate": "The vessel must exhibit sidelights, subject to the stated alternatives.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15"
+        ]
+      },
+      {
+        "id": "stmt21",
+        "role": "obligation",
+        "source_text": "A power-driven vessel underway shall exhibit: a sternlight",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "sternlight",
+        "predicate": "The vessel must exhibit a sternlight, subject to the stated alternatives.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15"
+        ]
+      },
+      {
+        "id": "stmt22",
+        "role": "condition",
+        "source_text": "less than 12 meters in length",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "vessel_length",
+        "predicate": "The vessel is less than 12 meters in length.",
+        "operator": "<",
+        "value": 12,
+        "unit": "meters",
+        "applies_when": []
+      },
+      {
+        "id": "stmt23",
+        "role": "exception",
+        "source_text": "may in lieu of the lights prescribed in paragraph (a) of this Rule exhibit an all-round white light and sidelights",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "all_round_white_light_and_sidelights_alternative",
+        "predicate": "The vessel may exhibit an all-round white light and sidelights in place of the lights prescribed in paragraph (a).",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15",
+          "stmt22"
+        ]
+      },
+      {
+        "id": "stmt24",
+        "role": "condition",
+        "source_text": "less than 7 meters in length",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "vessel_length",
+        "predicate": "The vessel is less than 7 meters in length.",
+        "operator": "<",
+        "value": 7,
+        "unit": "meters",
+        "applies_when": []
+      },
+      {
+        "id": "stmt25",
+        "role": "condition",
+        "source_text": "maximum speed does not exceed 7 knots",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "maximum_speed",
+        "predicate": "The vessel's maximum speed does not exceed 7 knots.",
+        "operator": "<=",
+        "value": 7,
+        "unit": "knots",
+        "applies_when": []
+      },
+      {
+        "id": "stmt26",
+        "role": "exception",
+        "source_text": "may in lieu of the lights prescribed in paragraph (a) of this Rule exhibit an all-round white light",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "all_round_white_light_alternative",
+        "predicate": "The vessel may exhibit an all-round white light in place of the lights prescribed in paragraph (a).",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15",
+          "stmt24",
+          "stmt25"
+        ]
+      },
+      {
+        "id": "stmt27",
+        "role": "condition",
+        "source_text": "in lieu of the lights prescribed in paragraph (a) of this Rule exhibit an all-round white light",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "use_of_all_round_white_light_alternative",
+        "predicate": "The vessel uses the permitted all-round white light alternative to the lights prescribed in paragraph (a).",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt15",
+          "stmt24",
+          "stmt25"
+        ]
+      },
+      {
+        "id": "stmt28",
+        "role": "condition",
+        "source_text": "if practicable",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "sidelight_display_practicability",
+        "predicate": "It is practicable for the vessel to exhibit sidelights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt29",
+        "role": "obligation",
+        "source_text": "shall, if practicable, also exhibit sidelights",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "sidelights_with_all_round_white_light_alternative",
+        "predicate": "The vessel must also exhibit sidelights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt27",
+          "stmt28"
+        ]
+      },
+      {
+        "id": "stmt30",
+        "role": "condition",
+        "source_text": "centreline fitting is not practicable",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "centreline_fitting_impracticability",
+        "predicate": "Fitting the masthead light or all-round white light on the fore and aft centreline is impracticable.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt31",
+        "role": "condition",
+        "source_text": "the sidelights are combined in one lantern",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "combined_sidelight_lantern",
+        "predicate": "The vessel's sidelights are combined in a single lantern.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt32",
+        "role": "exception",
+        "source_text": "the masthead light or all-round white light on a power-driven vessel of less than 12 meters in length may be displaced from the fore and aft centreline of the vessel",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "light_centreline_displacement",
+        "predicate": "The vessel may displace its masthead light or all-round white light from its fore and aft centreline, with the combined sidelight lantern located as required.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt22",
+          "stmt30",
+          "stmt31"
+        ]
+      },
+      {
+        "id": "stmt33",
+        "role": "condition",
+        "source_text": "may be displaced from the fore and aft centreline of the vessel",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "use_of_light_centreline_displacement",
+        "predicate": "The vessel displaces its masthead light or all-round white light from its fore and aft centreline under the stated permission.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt22",
+          "stmt30",
+          "stmt31"
+        ]
+      },
+      {
+        "id": "stmt34",
+        "role": "obligation",
+        "source_text": "shall be carried on the fore and aft centreline of the vessel or located as nearly as practicable in the same fore and aft line as the masthead light or the all-round white light",
+        "subjects": [
+          "power_driven_vessel"
+        ],
+        "concept": "combined_sidelight_lantern_location",
+        "predicate": "The combined sidelight lantern must be on the vessel's fore and aft centreline or as nearly as practicable in the same fore and aft line as the masthead light or all-round white light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt33"
+        ]
+      }
+    ],
+    "references": [
+      "Annex I"
+    ]
+  },
+  "open_assumptions": [
+    {
+      "source_text": "cannot be mistaken for the lights specified in these Rules",
+      "reason": "The text does not specify how to assess whether another light can be mistaken for a specified light."
+    },
+    {
+      "source_text": "do not impair their visibility or distinctive character",
+      "reason": "The text supplies no criterion for assessing impairment of the specified lights' visibility or distinctive character."
+    },
+    {
+      "source_text": "interfere with the keeping of a proper look-out",
+      "reason": "The text neither defines a proper look-out nor specifies how to decide whether another light interferes with it."
+    },
+    {
+      "source_text": "restricted visibility",
+      "reason": "The text does not define which conditions count as restricted visibility."
+    },
+    {
+      "source_text": "when it is deemed necessary",
+      "reason": "The text does not identify who deems display necessary or give criteria for that judgment."
+    },
+    {
+      "source_text": "power-driven vessel",
+      "reason": "The text does not define which vessels fall in this class."
+    },
+    {
+      "source_text": "if practicable",
+      "reason": "The text supplies no criteria for deciding whether exhibiting sidelights is practicable."
+    },
+    {
+      "source_text": "centreline fitting is not practicable",
+      "reason": "The text supplies no criteria for deciding whether centreline fitting is impracticable."
+    },
+    {
+      "source_text": "as nearly as practicable",
+      "reason": "The text does not give a placement tolerance or criteria for how nearly the lines must align."
+    }
+  ]
+}

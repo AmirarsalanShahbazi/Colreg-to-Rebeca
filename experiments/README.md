@@ -1,32 +1,20 @@
 # Permanent rule artifacts
 
-Rule22a contains the authentic paragraph (a) extraction, original-model Rebeca
-inventory, supplied Semantic Binding response, current-session Synthesis output,
-and successful corrected-RMC verification. Rule19ab contains the saved Rule 19
-(a)/(b) extraction and the same saved original-model inventory. No binding,
-Synthesis or verification output was available for Rule19ab; these are missing.
-No LLM was rerun to populate artifacts during migration.
+The experiment directories preserve the latest completed research artifacts
+for each rule. See [EVALUATION.md](../EVALUATION.md) for the evaluation protocol.
 
-```text
-Rule22a/
-  colreg_extraction.json
-  rebeca_extraction.json
-  semantic_binding.json
-  extraction/                 Original extraction provenance/review
-  synthesis/                  Model copy, Property, response, report, hashes/usage
-  verification/               result.json, model_result.xml, assessment, execution
-  run.json
-Rule19ab/
-  colreg_extraction.json
-  rebeca_extraction.json
-  run.json
-```
+| Rule | Snapshot |
+| --- | --- |
+| [Rule 13(b)](Rule13b/) | Partial result. No supported relational Property was produced, so verification was skipped. |
+| [Rule 19(a,b)](Rule19ab/) | The reviewed fog-readiness scenario violated its assertion. The compressed RMC counterexample is in `verification/model_result.xml.gz`. |
+| [Rule 22(a)](Rule22a/) | Ten symbolic range assertions use twelve atomic definitions. After the Coordinator timed out, a separate run of the same compiled checker returned `satisfied`. Both results are preserved under `verification/evaluation_retry/`. The [earlier guard audit](Rule22a/verification/prior_guard_audit.json) still applies because the model bytes and assertion logic agree with the earlier run. |
+| [Rule 23(a)](Rule23a/) | The ordinary-night scenario violated its guarded sternlight assertion. The two controlled variants and their coverage evidence are under `controls/`. |
 
-Payloads were migrated byte-for-byte. Embedded paths in historical JSON/reports
-are frozen provenance from the actual run, not active inputs to a new execution.
-The new run.json records canonical dependencies, hashes and freshness. Curated
-README files contain current commands. No binary, generated C++, full statespace,
-cache, failed candidate or historical smoke log belongs here.
+The per-rule manifests and execution provenance identify the original stage
+artifacts by hash. They may refer to earlier implementation revisions and
+local toolchain or scratch paths. Requests, responses, and usage records from
+the final stages are included to preserve those links. Build outputs,
+statespaces, logs, and intermediate attempts stay in local storage.
 
 ## Controlled overwrite and failure handling
 

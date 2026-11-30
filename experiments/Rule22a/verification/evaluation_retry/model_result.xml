@@ -1,6 +1,6 @@
 <model-checking-report>
 <system-info>
-	<total-spent-time>24</total-spent-time>
+	<total-spent-time>34</total-spent-time>
 	<reached-states>5470</reached-states>
 	<reached-transitions>6512</reached-transitions>
 	<consumed-mem>65640</consumed-mem>

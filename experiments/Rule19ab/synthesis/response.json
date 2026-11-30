@@ -1,0 +1,34 @@
+{
+  "property_content": "// Reviewed scenario abstraction; see report.json for scope and evidence.\n// For the s1\u2013s2 pair, lack of mutual visual sight is an externally sampled scenario fact held for the run. It is independent of modeled fog and machinery readiness.\n// This case covers s1 while moving inside the model\u2019s activated fog zone. The existing restricted_visibility flag and positive cell-motion velocity delimit that modeled subset. The case leaves stationary navigation and the area near the zone outside scope.\n// An external assessment supplies whether s1 has the capability required by the quoted duty. The scenario samples either answer once and holds it. The abstraction adds no engine controller, timing threshold, or claim about operational readiness in the reference model.\nproperty {\n  define {\n    ap_s1_sc_fog_readiness_ready = (s1.sc_fog_readiness_ready == true);\n    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);\n    ap_s1_restricted_visibility = (s1.restricted_visibility == true);\n    ap_s1_velocity = (s1.velocity > 0);\n    ap_s1_sc_pair_not_in_sight = (s1.sc_pair_not_in_sight == true);\n    ap_s1_sc_engines_ready = (s1.sc_engines_ready == true);\n  }\n  Assertion {\n    scenario_stmt04_s1: !(ap_s1_sc_fog_readiness_ready && ap_s1_vessel_type_powerdriven && ap_s1_restricted_visibility && ap_s1_velocity && ap_s1_sc_pair_not_in_sight) || ap_s1_sc_engines_ready;\n  }\n}\n",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "The antecedent uses an externally sampled lack-of-mutual-sight fact for the s1\u2013s2 pair. The scenario holds that fact for the run and treats it independently of modeled fog and machinery readiness."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "context",
+      "reason": "The antecedent requires s1.restricted_visibility to be true and s1.velocity to be positive, delimiting s1 moving inside the model\u2019s activated fog zone."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The safe-speed obligation has no supported scalar comparison or accepted binding for safe speed. Its regulatory prerequisites stmt01 and stmt02 remain unresolved, and the reviewed scenario authorizes only the engine-readiness check."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "generated",
+      "reason": "The invariant requires the assumed external readiness assessment to classify s1 as ready after scenario sampling, whenever s1 is power-driven, has positive modeled cell-motion velocity inside the activated fog zone, and the sampled pairwise lack-of-sight fact holds. The scenario admits both readiness assessments and holds the sampled assessment for the run."
+    }
+  ],
+  "unresolved": [
+    "stmt01 mutual_sight remains unresolved in the original model. The inventory provides a per-ship visibility range and a map-level proximity flag. It gives no mutual-sight state or criterion linking either declaration to whether the vessels are in sight of one another. The text supplies no criterion for determining whether the vessels are in sight of one another.",
+    "stmt02 remains unresolved outside the modeled moving-in-fog subset. The inventory gives no area boundary or proximity criterion and does not establish that the vessel is navigating. The flag alone cannot determine the full scope predicate. The text gives neither criteria for identifying the boundaries of an area of restricted visibility nor a distance for determining whether a vessel is near it. Stationary navigation and near-zone situations remain outside the scenario.",
+    "stmt03 is blocked by the following recorded reasons: No supported scalar comparison; Missing accepted concept or entity binding; Unresolved prerequisite stmt01; Unresolved prerequisite stmt02.",
+    "stmt03 safe_speed remains unresolved. Ship declares several velocity fields, but the inventory identifies none as a safe speed adapted to prevailing conditions and restricted visibility. MapServer.speed_safe_range belongs to another class, and its initializer does not establish its units or how the value relates to those conditions. The text gives no numeric limit or method for determining a safe speed from the prevailing circumstances and conditions.",
+    "stmt04 engine_readiness remains unresolved in the original model. Ship.engine_on indicates engine power state. The inventory gives no readiness state or timing evidence for an immediate manoeuvre. The text specifies no readiness criteria or maximum delay for an immediate manoeuvre. The scenario assumes an external assessment and supplies neither an engine controller nor a timing threshold.",
+    "The supplied constructor data establishes the propulsion classification at initialization. The assertion checks only s1 in the reviewed s1\u2013s2 scenario. Engine readiness for s2, other vessel pairs, and Rule 19 applicability beyond the reviewed case remain outside its scope."
+  ]
+}

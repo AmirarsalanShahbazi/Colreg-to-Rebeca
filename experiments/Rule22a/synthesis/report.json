@@ -1,0 +1,405 @@
+{
+  "rule_id": "Rule-22a",
+  "status": "partial",
+  "interpretation": "symbolic candidates only where caveats are present; no inferred model units or behavior",
+  "semantic_uncertainties": {
+    "stmt01": [
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt02": [
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt03": [
+      "The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt04": [
+      "The model unit is unestablished, so comparison to 6 miles remains symbolic.",
+      "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+      "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+      "Regulatory unit is unspecified or not unambiguously recognized",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Prerequisite stmt03: Model unit is not established by supported source evidence",
+      "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt05": [
+      "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+      "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+      "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+      "Regulatory unit is unspecified or not unambiguously recognized",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Prerequisite stmt03: Model unit is not established by supported source evidence",
+      "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt06": [
+      "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+      "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+      "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+      "Regulatory unit is unspecified or not unambiguously recognized",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Prerequisite stmt03: Model unit is not established by supported source evidence",
+      "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt07": [
+      "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+      "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+      "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+      "Regulatory unit is unspecified or not unambiguously recognized",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Prerequisite stmt03: Model unit is not established by supported source evidence",
+      "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ],
+    "stmt08": [
+      "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+      "The inventory identifies a generic all-round light and leaves its color unspecified, so applicability to the listed white, red, green or yellow lights is undetermined.",
+      "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+      "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+      "Regulatory unit is unspecified or not unambiguously recognized",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only",
+      "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+      "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+      "Prerequisite stmt03: Model unit is not established by supported source evidence",
+      "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+      "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    ]
+  },
+  "open_assumptions": [
+    {
+      "source_text": "The lights prescribed in these Rules",
+      "reason": "The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information."
+    },
+    {
+      "source_text": "be visible at the following minimum ranges",
+      "reason": "The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
+    }
+  ],
+  "references": [
+    "Section 8 Annex I"
+  ],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The inventory supplies no accepted concept binding or scalar comparison that establishes which lights the Rules prescribe for a given vessel or circumstance."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "The prescribed-light prerequisite stmt01 remains unresolved. The inventory supplies no accepted intensity binding or scalar comparison, and the required intensity depends on Section 8 of Annex I."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "context",
+      "reason": "The scalar comparison ship_length >= 50 is used only as an antecedent for the range checks on s1 and s2. The unknown model length unit makes this guard symbolic."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "generated",
+      "reason": "For s1 and s2, masthead_light_range >= 6 is a scalar-only candidate conditional on ship_length >= 50. Prescribed-light applicability is assumed, the range and length thresholds are untranslated, and physical visibility remains unresolved."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "generated",
+      "reason": "For s1 and s2, side_light_range >= 3 is a scalar-only candidate conditional on ship_length >= 50. Prescribed-light applicability is assumed, the range and length thresholds are untranslated, and physical visibility remains unresolved."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "generated",
+      "reason": "For s1 and s2, stern_light_range >= 3 is a scalar-only candidate conditional on ship_length >= 50. Prescribed-light applicability is assumed, the range and length thresholds are untranslated, and physical visibility remains unresolved."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "generated",
+      "reason": "For s1 and s2, towing_light_range >= 3 is a scalar-only candidate conditional on ship_length >= 50. Prescribed-light applicability is assumed, the range and length thresholds are untranslated, and physical visibility remains unresolved."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "generated",
+      "reason": "For s1 and s2, allround_light_range >= 3 is a scalar-only candidate conditional on ship_length >= 50. Prescribed-light applicability is assumed and the thresholds are untranslated. Physical visibility and applicability to the listed colors remain unresolved."
+    }
+  ],
+  "unresolved": [
+    "stmt01 (prescribed_lights): No supported scalar comparison. Missing accepted concept or entity binding. The inventory identifies modeled light types and flags. It supplies no field or supported combination that establishes which lights the Rules prescribe for a vessel or circumstance.",
+    "stmt02 (light_intensity): No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt01. The inventory supplies light range attributes but no intensity attribute or supported derivation. Section 8 of Annex I remains an external reference.",
+    "These symbolic range checks assume the checked lights are prescribed for the vessel. Legal applicability remains unresolved.",
+    "Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+    "Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+    "The inputs leave the light prescription and the visibility observation conditions and method undetermined.",
+    "The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+    "The model unit is unestablished, so comparison to 6 miles remains symbolic.",
+    "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+    "Regulatory unit is unspecified or not unambiguously recognized",
+    "Model unit is not established by supported source evidence",
+    "Unconverted source threshold is used for symbolic interpretation only",
+    "Prerequisite stmt01: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+    "Prerequisite stmt03: The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic.",
+    "Prerequisite stmt03: Model unit is not established by supported source evidence",
+    "Prerequisite stmt03: Unconverted source threshold is used for symbolic interpretation only",
+    "Prerequisite stmt03: Unresolved extraction assumption: The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information.",
+    "Prerequisite stmt03: Unresolved extraction assumption: The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range.",
+    "The inventory identifies a generic all-round light and leaves its color unspecified, so applicability to the listed white, red, green or yellow lights is undetermined."
+  ],
+  "blocked": {
+    "stmt01": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt02": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding",
+      "Unresolved prerequisite stmt01"
+    ]
+  },
+  "assumed_prerequisites": {
+    "stmt04": "stmt01",
+    "stmt05": "stmt01",
+    "stmt06": "stmt01",
+    "stmt07": "stmt01",
+    "stmt08": "stmt01"
+  },
+  "boolean_predicates": {},
+  "unit_assessments": [
+    {
+      "statement_id": "stmt03",
+      "entity": "vessel",
+      "regulatory_quantity": "vessel_length",
+      "regulatory_unit": "metres",
+      "regulatory_unit_normalized": "m",
+      "regulatory_value": 50,
+      "model_class": "Ship",
+      "model_field": "ship_length",
+      "model_quantity": "ship_length",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "50"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "regulatory_quantity": "masthead_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 6,
+      "model_class": "Ship",
+      "model_field": "masthead_light_range",
+      "model_quantity": "masthead_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "6"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "regulatory_quantity": "sidelight_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "side_light_range",
+      "model_quantity": "side_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "regulatory_quantity": "sternlight_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "stern_light_range",
+      "model_quantity": "stern_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt07",
+      "entity": "vessel",
+      "regulatory_quantity": "towing_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "towing_light_range",
+      "model_quantity": "towing_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    },
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "regulatory_quantity": "all_round_light_visibility_range",
+      "regulatory_unit": "miles",
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 3,
+      "model_class": "Ship",
+      "model_field": "allround_light_range",
+      "model_quantity": "allround_light_range",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": ">=",
+        "literal": "3"
+      },
+      "discretization": "exact integer"
+    }
+  ],
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [],
+  "scenario": null,
+  "refinement_guard_status": {},
+  "binding_unresolved": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "prescribed_lights",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The inventory identifies modeled light types and flags. It supplies no field or supported combination that establishes which lights the Rules prescribe for a vessel or circumstance."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_intensity",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The inventory supplies light range attributes but no intensity attribute or supported derivation. The intensity requirement in Section 8 of Annex I remains an external reference."
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "model_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "byte_identical": true,
+  "property_generated": true,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "rule": "Rule23a",
+  "stages": {
+    "colreg_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/colreg/Rule23a.txt": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+          "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+          "schemas/colreg-extractor.schema.json": "1a500c24de2bf4d23f34290d67146043c0a5643e9045c3d4f053f6e24bd21058",
+          "output/work/Rule23a/coordinator/agent-response.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32"
+        },
+        "started_at": "2026-11-23T21:40:36.284857+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/colreg/Rule23a.txt": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+          "agents/colreg_extractor.md": "6ba6bd54f426f504c6cb3ba6635837f902febe1edb6e580d61ee5bf8f1f958ae",
+          "schemas/colreg-extractor.schema.json": "1a500c24de2bf4d23f34290d67146043c0a5643e9045c3d4f053f6e24bd21058"
+        },
+        "artifacts": {
+          "colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32"
+        },
+        "provenance": {
+          "execution": "coordinator_agent_response"
+        }
+      }
+    },
+    "rebeca_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66"
+        },
+        "started_at": "2026-11-23T21:40:36.310976+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66"
+        },
+        "artifacts": {
+          "rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "binding": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule23a/colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32",
+          "experiments/Rule23a/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "1c9627fb2ca04c653efe4c1f9ddaa20f37acbfbdb80a8ed35cef746ba61a5ecf",
+          "schemas/semantic-binding.schema.json": "14f9db3745ff957bc75fa10afe0eda10d5b0d722bf4de8c87eebc16b4ecfac75",
+          "output/work/Rule23a/coordinator/agent-response.json": "8b3e19b8bee49d6980a5b3d4e3f8e66784460b1b3464e67fd3958c7e6684d5d1"
+        },
+        "started_at": "2026-11-23T21:43:38.115122+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule23a/colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32",
+          "experiments/Rule23a/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "1c9627fb2ca04c653efe4c1f9ddaa20f37acbfbdb80a8ed35cef746ba61a5ecf",
+          "schemas/semantic-binding.schema.json": "14f9db3745ff957bc75fa10afe0eda10d5b0d722bf4de8c87eebc16b4ecfac75"
+        },
+        "artifacts": {
+          "semantic_binding.usage.json": "30b58136c010d8cea808d3203813c666019501aed91c296102b05bc5d1094d80",
+          "semantic_binding.json": "e1ada99a6a1ff2b83d887a85a79fbf240e1c12ad6d726be89ec817d90ac8fe1a"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "synthesis": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule23a/colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32",
+          "experiments/Rule23a/semantic_binding.json": "e1ada99a6a1ff2b83d887a85a79fbf240e1c12ad6d726be89ec817d90ac8fe1a",
+          "experiments/Rule23a/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "inputs/scenarios/rule23a-ordinary-night.json": "d69a8f1a930bb548917639255d283333ef2fccd52a1c08ecfc1f63429aeee50b",
+          "inputs/colreg/Rule23a.txt": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+          "agents/synthesis_agent.md": "150fb4a95bf961a7d3c8159fa4292e060ffebcd842c9a69bfa9d2f4b210f6392",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/synthesis/synthesis.py": "026fe2f7a39776b0d9e2cfaa8591502cfe88c7be343abe13e6c6afb091491c96",
+          "scripts/synthesis/refinement.py": "32ebb8dbcde2b213d7d1dcad770fc10a820f22ffef4146ffc46d6794ee013e63",
+          "scripts/synthesis/scenario.py": "642f326cf152546aaa19ed3e9c812f8b45913fc082f9cff6ccb97d5b85c019e9",
+          "schemas/scenario-refinement.schema.json": "add047028cbba13efecc29869ce20cf51101240487860a5f28f69ff1812bf02a",
+          "output/work/Rule23a/coordinator/agent-response.json": "2c3e8c25a9af934150c76d4051b98d409e4fdf6d489d79dd88eb4744d7d67820"
+        },
+        "started_at": "2026-11-23T21:46:27.398689+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule23a/colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32",
+          "experiments/Rule23a/semantic_binding.json": "e1ada99a6a1ff2b83d887a85a79fbf240e1c12ad6d726be89ec817d90ac8fe1a",
+          "experiments/Rule23a/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "inputs/scenarios/rule23a-ordinary-night.json": "d69a8f1a930bb548917639255d283333ef2fccd52a1c08ecfc1f63429aeee50b",
+          "inputs/colreg/Rule23a.txt": "f4c2da751ecaf7498a810c737d50173fad6048da01d92f64adf05409742843cd",
+          "agents/synthesis_agent.md": "150fb4a95bf961a7d3c8159fa4292e060ffebcd842c9a69bfa9d2f4b210f6392",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/synthesis/synthesis.py": "026fe2f7a39776b0d9e2cfaa8591502cfe88c7be343abe13e6c6afb091491c96",
+          "scripts/synthesis/refinement.py": "32ebb8dbcde2b213d7d1dcad770fc10a820f22ffef4146ffc46d6794ee013e63",
+          "scripts/synthesis/scenario.py": "642f326cf152546aaa19ed3e9c812f8b45913fc082f9cff6ccb97d5b85c019e9",
+          "schemas/scenario-refinement.schema.json": "add047028cbba13efecc29869ce20cf51101240487860a5f28f69ff1812bf02a"
+        },
+        "artifacts": {
+          "synthesis/model.property": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5",
+          "synthesis/model.rebeca": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+          "synthesis/response.json": "64a20f79764238dd600e10f93bf59209f0f94a586023a63492fd47fc1ba1072c",
+          "synthesis/model.diff": "dcfb84f5a616a1f4c7b857690d330658588deebc5c54204f28637506aeffa4f8",
+          "synthesis/report.json": "32be5356c32b3e8eec9636ed67c2b4e02bc04f520d4b7abbd0d0e687773d1f5a",
+          "synthesis/usage.json": "949bc4057545ceb4f6739f42fc7b8d88dd1257b03e3a8a71c355d2c639c58b77",
+          "synthesis/request.json": "01d427fd2f210afd764e7a3d6c5921c4fe1b47564b8f5a2fddee44443b344fd0",
+          "synthesis/scenario.json": "36e3ac439a08c586b4095073c64c1657cf93a70d1ed65ee67bdd62e245bc35d7",
+          "synthesis/patches.json": "b2d8254f3c32ff74be763b44dd14d38e5ff1b4bbc28f48b1da353b96ccfd7741"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "verification": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule23a/synthesis/model.rebeca": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+          "experiments/Rule23a/synthesis/model.property": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5",
+          "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e",
+          "experiments/Rule23a/synthesis/scenario.json": "36e3ac439a08c586b4095073c64c1657cf93a70d1ed65ee67bdd62e245bc35d7",
+          "verification/scenario_coverage.py": "ba40e4380606415a477b2f7821b01db976f590f25b4416df079f0f353f0b43b6",
+          "verification/verify_gate.py": "469056febdc040139e608139af5449f1647da4da31f904258b83a043b2e4b845"
+        },
+        "started_at": "2026-11-23T21:46:28.375332+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule23a/synthesis/model.rebeca": "498e80b4b62d649cdbb1922a7e9abf717105da39e68ad015b17f86fdc636e43d",
+          "experiments/Rule23a/synthesis/model.property": "a368148532369478e892cc14831211a7e9cc4a92120c5e2bc8159cf6397935e5",
+          "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e",
+          "experiments/Rule23a/synthesis/scenario.json": "36e3ac439a08c586b4095073c64c1657cf93a70d1ed65ee67bdd62e245bc35d7",
+          "verification/scenario_coverage.py": "ba40e4380606415a477b2f7821b01db976f590f25b4416df079f0f353f0b43b6",
+          "verification/verify_gate.py": "469056febdc040139e608139af5449f1647da4da31f904258b83a043b2e4b845"
+        },
+        "artifacts": {
+          "verification/result.json": "c15e1c4328192fabec85568d9733fe22c10c1fbf19a84fd72062227b7a366a1f",
+          "verification/model_result.xml": "512ffd2506005a8e901c080f2f04bdd4333150c5d98abd7882077f631ffc11bc",
+          "verification/guard_coverage.json": "184289a9a368948fd9b3c47d3e19f425ba025bac0979525491185e6b6b161231",
+          "verification/assessment.md": "34841c247c36611e375ae9976626c103ede2fae8d5b73586626625f87be789c4"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    }
+  }
+}

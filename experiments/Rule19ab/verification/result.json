@@ -1,7 +1,7 @@
 {
-  "verified": true,
-  "verification_status": "satisfied",
-  "verification_outcome": "satisfied",
+  "verified": false,
+  "verification_status": "violated",
+  "verification_outcome": "cex",
   "optional_checks": {
     "vacuity": "disabled",
     "mutation": "disabled"
@@ -18,20 +18,20 @@
       "outcome": "satisfied",
       "error": null
     },
-    "verification_outcome": "satisfied",
+    "verification_outcome": "cex",
     "result_artifact": {
-      "path": "/workspace/Colreg-to-Rebeca/output/work/Rule22a/verification/latest/result/rmc/model_result.xml",
+      "path": "/workspace/Colreg-to-Rebeca/output/work/Rule19ab/verification/latest/result/rmc/model_result.xml",
       "exists": true,
       "parsed": true,
       "format": "xml",
-      "outcome": "satisfied",
+      "outcome": "cex",
       "error": null
     },
-    "output_dir": "/workspace/Colreg-to-Rebeca/output/work/Rule22a/verification/latest/result/rmc",
-    "executable_path": "/workspace/Colreg-to-Rebeca/output/work/Rule22a/verification/latest/result/rmc/model.out"
+    "output_dir": "/workspace/Colreg-to-Rebeca/output/work/Rule19ab/verification/latest/result/rmc",
+    "executable_path": "/workspace/Colreg-to-Rebeca/output/work/Rule19ab/verification/latest/result/rmc/model.out"
   },
   "vacuity_status": null,
   "mutation_score": null,
   "mutation_details": null,
-  "passes_gate": true
+  "passes_gate": false
 }

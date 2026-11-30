@@ -19,6 +19,8 @@ import tempfile
 
 from jsonschema import Draft202012Validator
 
+from scripts.binding.units import binding_assessments
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -63,7 +65,7 @@ def compact_inventory(rebeca):
         'reactive_classes': [
             {'name': c['name'], 'state_variables': [
                 {k: v[k] for k in ('name', 'type', 'array_dimensions',
-                                   'constructor_initialization') if k in v}
+                                   'constructor_initialization', 'unit_evidence') if k in v}
                 for v in c['state_variables']]}
             for c in rebeca['reactive_classes']],
         'instances': [{k: i[k] for k in ('name', 'class', 'known_rebec_bindings',
@@ -104,6 +106,46 @@ def normalized(value):
     return value.replace('_', '').casefold()
 
 
+def validate_boolean_predicates(record, colreg, rebeca):
+    """Check explicit, statement-specific Boolean groundings in either runner."""
+    predicates = record.get('boolean_predicates', [])
+    if not isinstance(predicates, list):
+        raise ValueError('Boolean predicates must be an array')
+    if not predicates:
+        return
+    if record['kind'] != 'concept' or record['limitations']:
+        raise ValueError('Boolean predicates require a concept binding without semantic limitations')
+    target = record['target']
+    ci, cls = next((i, c) for i, c in enumerate(rebeca['reactive_classes']) if c['name'] == target['class'])
+    vi, field = next((i, v) for i, v in enumerate(cls['state_variables']) if v['name'] == target['variable'])
+    if field['type'] != 'boolean' or field['array_dimensions']:
+        raise ValueError('Boolean predicates require a scalar Boolean field')
+
+    def cites(source, path):
+        return any(e['input'] == source and (e['pointer'] == path or e['pointer'].startswith(path + '/'))
+                   for e in record['evidence'])
+
+    if not cites('rebeca', f'/reactive_classes/{ci}/state_variables/{vi}'):
+        raise ValueError('Boolean predicates require evidence for the specific field declaration')
+    statements = {s['id']: (i, s) for i, s in enumerate(colreg['extraction']['statements'])}
+    seen = set()
+    for predicate in predicates:
+        if (not isinstance(predicate, dict) or set(predicate) != {'statement_id', 'value'}
+                or not isinstance(predicate['statement_id'], str) or type(predicate['value']) is not bool):
+            raise ValueError('Invalid Boolean predicate')
+        sid = predicate['statement_id']
+        if sid not in record['statement_ids'] or sid in seen:
+            raise ValueError('Unknown or duplicate statement for Boolean predicate')
+        seen.add(sid)
+        i, statement = statements[sid]
+        if (statement['subjects'] != [record['entity']]
+                or statement['role'] not in ('scope', 'condition', 'obligation', 'prohibition')
+                or any(statement[key] is not None for key in ('operator', 'value', 'unit'))):
+            raise ValueError('Boolean predicates only ground qualitative statements with one participant')
+        if not cites('colreg', f'/extraction/statements/{i}'):
+            raise ValueError('Boolean predicates require evidence for each specific statement')
+
+
 def validate_result(result, colreg, rebeca, schema):
     Draft202012Validator(schema).validate(result)
     if result['rule_id'] != colreg['rule_id']:
@@ -118,6 +160,8 @@ def validate_result(result, colreg, rebeca, schema):
         key = (item['kind'], item['entity'], item['concept'])
         if key not in expected or key in seen or set(item['statement_ids']) != expected[key]:
             raise ValueError('Duplicate, unknown, or incompletely covered concept/entity')
+        if item.get('refinement') is not None and item['kind'] != 'concept':
+            raise ValueError('Only unresolved concepts can propose refinement')
         seen.add(key)
     if seen != set(expected):
         raise ValueError('Some participants or concepts were omitted')
@@ -191,6 +235,7 @@ def validate_result(result, colreg, rebeca, schema):
                 declaration_cited = True
         if not declaration_cited or not statement_cited:
             raise ValueError('Evidence must cite a relevant statement and the selected declaration')
+        validate_boolean_predicates(b, colreg, rebeca)
     wanted_status = 'partial' if result['unresolved_concepts'] else 'ok'
     if result['status'] != wanted_status:
         raise ValueError('Status disagrees with unresolved coverage')
@@ -200,7 +245,11 @@ def transport_schema(value):
     # Codex structured-output transport omits this unsupported keyword; local
     # validation still enforces the unchanged complete output schema.
     if isinstance(value, dict):
-        return {k: transport_schema(v) for k, v in value.items() if k not in ('uniqueItems', '$schema')}
+        result = {k: transport_schema(v) for k, v in value.items() if k not in ('uniqueItems', '$schema')}
+        for optional in ('boolean_predicates', 'refinement'):
+            if optional in result.get('properties', {}) and optional not in result['required']:
+                result['required'].append(optional)  # Empty array or null in strict transport.
+        return result
     if isinstance(value, list):
         return [transport_schema(v) for v in value]
     return value
@@ -264,13 +313,14 @@ def run(colreg_path, rebeca_path, output, *, model=None, timeout=180, provider=c
     output = Path(output)
     usage = output.with_suffix('.usage.json')
     inputs = [Path(colreg_path), Path(rebeca_path)]
-    if output.exists() or usage.exists():
+    numeric_units = output.with_suffix('.units.json')
+    if any(path.exists() for path in (output, usage, numeric_units)):
         raise ValueError('Use fresh output/usage paths; existing results are never overwritten')
     protected = inputs + [ROOT / 'agents/semantic_binding_agent.md',
                           ROOT / 'schemas/semantic-binding.schema.json',
                           ROOT / 'schemas/colreg-extractor.schema.json',
                           ROOT / 'schemas/rebeca_extraction.schema.json']
-    if any(p.resolve() in {output.resolve(), usage.resolve()} for p in protected):
+    if any(p.resolve() in {output.resolve(), usage.resolve(), numeric_units.resolve()} for p in protected):
         raise ValueError('Output would overwrite an input, instruction or schema')
     metadata = {'status': 'failed', 'provider': 'codex_cli', 'model_requested': model,
                 'llm_calls_attempted': 0, 'llm_calls_completed': 0,
@@ -290,6 +340,9 @@ def run(colreg_path, rebeca_path, output, *, model=None, timeout=180, provider=c
         validate_result(result, colreg, rebeca, schema)
         if any(hashlib.sha256(Path(p).read_bytes()).hexdigest() != h for p, h in original.items()):
             raise ValueError('A protected input changed during the run')
+        assessments = binding_assessments(result['bindings'], colreg, rebeca)
+        if assessments:
+            write_json(numeric_units, {'rule_id': colreg['rule_id'], 'assessments': assessments})
         write_json(output, result)
         metadata['status'] = 'completed'
         return result

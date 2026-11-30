@@ -1,0 +1,45 @@
+{
+  "property_content": "",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. The definition depends on visual observability between the vessels, which the available visibility fields and proximity flag do not establish."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. The section scope depends on pairwise visual observability, so it cannot serve as an executable antecedent."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt04. Unresolved prerequisite stmt05. Overtaking is a classification of an ordered vessel pair and requires executable scope, approach, and relative direction conditions."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Individual vessel positions, directions, and velocities do not establish a criterion for one vessel coming up with the other."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "Multiple participant roles require an explicit relational predicate. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt04. The strict comparison of more than 22.5 degrees abaft the approached vessel's beam requires a beam-relative measure for the ordered pair and established model units comparable to degrees."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. Multiple participant roles require an explicit relational predicate. No supported scalar comparison. Missing accepted concept or entity binding. Unresolved prerequisite stmt02. Unresolved prerequisite stmt05. The definition describes what the approaching vessel would see at night from the specified relative position. The available light flags and ranges do not establish that it would see the approached vessel's sternlight and neither sidelight."
+    }
+  ],
+  "unresolved": [
+    "Both vessel entities map to Ship instances s1 and s2. Assignment of the approaching and approached roles depends on the encounter. Neither role is resolved to an instance, and no executable predicate with explicit role bindings is supplied.",
+    "stmt01, in_sight_of_one_another, remains unbound for both vessel roles. Individual visibility range and restricted visibility fields and the MapServer proximity flag do not establish whether one vessel can be observed visually from the other. The extraction supplies no operational test for visual observability.",
+    "stmt02, vessels_in_sight, remains unbound for both vessel roles. It is an encounter-level scope condition that depends on the unresolved visual observability in stmt01.",
+    "stmt03, overtaking, remains unbound for both the overtaking and overtaken roles. The inventory has no state identifying those roles, and the classification depends on unresolved scope, relative approach, and beam-relative direction in stmt02, stmt04, and stmt05.",
+    "stmt04, coming_up_with_another_vessel, remains unbound for both vessel roles. The inventory supplies individual motion fields, while the extraction supplies no measurement or threshold for determining relative approach. The scope in stmt02 also remains unresolved.",
+    "stmt05, direction_abaft_beam, remains unbound for both roles. The approached vessel's beam is the reference, and the extraction supplies no convention for measuring the approaching vessel's relative direction. The inventory supplies no established beam-relative angle. Model units are unknown, comparability with degrees is unestablished, and no conversion is applied. The scope and relative approach prerequisites in stmt02 and stmt04 remain unresolved.",
+    "stmt06, nighttime_light_visibility, remains unbound for both the observing vessel and the vessel carrying the lights. The extraction supplies no method for evaluating hypothetical nighttime visibility from the stated relative position. Light flags and ranges do not establish the observer-relative visibility of the sternlight and the exclusion of both sidelights. The scope and relative direction prerequisites in stmt02 and stmt05 remain unresolved."
+  ]
+}

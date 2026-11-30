@@ -1,0 +1,12 @@
+{
+  "scenario_stmt21_s1": {
+    "source": "A power-driven vessel underway shall exhibit: a sternlight",
+    "actor": "s1",
+    "guard": "ap_s1_sc_ordinary_night_ready && ap_s1_vessel_type_powerdriven && ap_s1_sc_underway",
+    "checker_assertion_wired": true,
+    "assertion_outcome": "violated",
+    "reachability": "reachable",
+    "evidence": "model_result.xml",
+    "method": "Counterexample to the named guarded obligation"
+  }
+}

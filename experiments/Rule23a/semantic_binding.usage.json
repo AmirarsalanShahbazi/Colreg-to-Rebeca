@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "provider": "external_response",
+  "model_requested": null,
+  "llm_calls_attempted": 0,
+  "llm_calls_completed": 0,
+  "token_usage": null,
+  "provider_request_count": null,
+  "note": "Imported existing response; no provider invocation.",
+  "input_sha256": {
+    "/workspace/Colreg-to-Rebeca/experiments/Rule23a/colreg_extraction.json": "ecc42403dd59f04f554d9d6ad9d68f069dde3afc019ba6af0e5b54f11477bb32",
+    "/workspace/Colreg-to-Rebeca/experiments/Rule23a/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
+  },
+  "prompt_characters": 32281
+}

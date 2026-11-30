@@ -13,7 +13,8 @@
         "stmt04",
         "stmt05",
         "stmt06",
-        "stmt07"
+        "stmt07",
+        "stmt08"
       ],
       "target": {
         "class": "Ship",
@@ -24,7 +25,7 @@
         "variable": null
       },
       "match_type": "semantic",
-      "reason": "The Ship class contains vessel attributes such as length and navigation lights, and the inventory identifies s1 and s2 as its instances.",
+      "reason": "Ship represents the vessel participant through vessel dimensions and light attributes. Both s1 and s2 are Ship instances.",
       "evidence": [
         {
           "input": "colreg",
@@ -50,7 +51,7 @@
       "entity": "vessel",
       "concept": "vessel_length",
       "statement_ids": [
-        "stmt02"
+        "stmt03"
       ],
       "target": {
         "class": "Ship",
@@ -61,11 +62,11 @@
         "variable": "ship_length"
       },
       "match_type": "semantic",
-      "reason": "The Ship inventory declares ship_length as a scalar ship dimension alongside width and draught.",
+      "reason": "The ship_length field is initialized from the vessel-specific s_length constructor input and represents vessel length.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/1"
+          "pointer": "/extraction/statements/2"
         },
         {
           "input": "rebeca",
@@ -73,7 +74,7 @@
         }
       ],
       "limitations": [
-        "The Rebeca inventory leaves the unit of ship_length unspecified."
+        "The unit of ship_length is unestablished, so comparison to the threshold of 50 metres remains symbolic."
       ]
     },
     {
@@ -81,7 +82,7 @@
       "entity": "vessel",
       "concept": "masthead_light_visibility_range",
       "statement_ids": [
-        "stmt03"
+        "stmt04"
       ],
       "target": {
         "class": "Ship",
@@ -92,15 +93,11 @@
         "variable": "masthead_light_range"
       },
       "match_type": "semantic",
-      "reason": "Ship declares a masthead light flag and a scalar range attribute for that light.",
+      "reason": "The scalar masthead_light_range field is the model's range attribute for its masthead light.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/2"
-        },
-        {
-          "input": "rebeca",
-          "pointer": "/reactive_classes/0/state_variables/32"
+          "pointer": "/extraction/statements/3"
         },
         {
           "input": "rebeca",
@@ -108,7 +105,8 @@
         }
       ],
       "limitations": [
-        "The supplied evidence leaves the range unit, prescribed-light applicability, and visibility assessment criteria and conditions unspecified."
+        "The model unit is unestablished, so comparison to 6 miles remains symbolic.",
+        "The inputs leave the light prescription and the visibility observation conditions and method undetermined."
       ]
     },
     {
@@ -116,7 +114,7 @@
       "entity": "vessel",
       "concept": "sidelight_visibility_range",
       "statement_ids": [
-        "stmt04"
+        "stmt05"
       ],
       "target": {
         "class": "Ship",
@@ -127,15 +125,11 @@
         "variable": "side_light_range"
       },
       "match_type": "semantic",
-      "reason": "Ship declares sidelight flags and a scalar range attribute for the sidelight.",
+      "reason": "The scalar side_light_range field is the model's range attribute for its sidelight.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/3"
-        },
-        {
-          "input": "rebeca",
-          "pointer": "/reactive_classes/0/state_variables/34"
+          "pointer": "/extraction/statements/4"
         },
         {
           "input": "rebeca",
@@ -143,7 +137,8 @@
         }
       ],
       "limitations": [
-        "The supplied evidence leaves the range unit, prescribed-light applicability, and visibility assessment criteria and conditions unspecified."
+        "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+        "The inputs leave the light prescription and the visibility observation conditions and method undetermined."
       ]
     },
     {
@@ -151,7 +146,7 @@
       "entity": "vessel",
       "concept": "sternlight_visibility_range",
       "statement_ids": [
-        "stmt05"
+        "stmt06"
       ],
       "target": {
         "class": "Ship",
@@ -162,15 +157,11 @@
         "variable": "stern_light_range"
       },
       "match_type": "semantic",
-      "reason": "Ship declares a sternlight flag and a scalar range attribute for the sternlight.",
+      "reason": "The scalar stern_light_range field is the model's range attribute for its sternlight.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/4"
-        },
-        {
-          "input": "rebeca",
-          "pointer": "/reactive_classes/0/state_variables/37"
+          "pointer": "/extraction/statements/5"
         },
         {
           "input": "rebeca",
@@ -178,7 +169,8 @@
         }
       ],
       "limitations": [
-        "The supplied evidence leaves the range unit, prescribed-light applicability, and visibility assessment criteria and conditions unspecified."
+        "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+        "The inputs leave the light prescription and the visibility observation conditions and method undetermined."
       ]
     },
     {
@@ -186,7 +178,7 @@
       "entity": "vessel",
       "concept": "towing_light_visibility_range",
       "statement_ids": [
-        "stmt06"
+        "stmt07"
       ],
       "target": {
         "class": "Ship",
@@ -197,15 +189,11 @@
         "variable": "towing_light_range"
       },
       "match_type": "semantic",
-      "reason": "Ship declares a towing light flag and a scalar range attribute for that light.",
+      "reason": "The scalar towing_light_range field is the model's range attribute for its towing light.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/5"
-        },
-        {
-          "input": "rebeca",
-          "pointer": "/reactive_classes/0/state_variables/39"
+          "pointer": "/extraction/statements/6"
         },
         {
           "input": "rebeca",
@@ -213,7 +201,8 @@
         }
       ],
       "limitations": [
-        "The supplied evidence leaves the range unit, prescribed-light applicability, and visibility assessment criteria and conditions unspecified."
+        "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+        "The inputs leave the light prescription and the visibility observation conditions and method undetermined."
       ]
     },
     {
@@ -221,7 +210,7 @@
       "entity": "vessel",
       "concept": "all_round_light_visibility_range",
       "statement_ids": [
-        "stmt07"
+        "stmt08"
       ],
       "target": {
         "class": "Ship",
@@ -232,15 +221,11 @@
         "variable": "allround_light_range"
       },
       "match_type": "semantic",
-      "reason": "Ship declares all-round light flags and a scalar range attribute for the all-round light.",
+      "reason": "The scalar allround_light_range field is the model's range attribute for its all-round light.",
       "evidence": [
         {
           "input": "colreg",
-          "pointer": "/extraction/statements/6"
-        },
-        {
-          "input": "rebeca",
-          "pointer": "/reactive_classes/0/state_variables/43"
+          "pointer": "/extraction/statements/7"
         },
         {
           "input": "rebeca",
@@ -248,8 +233,9 @@
         }
       ],
       "limitations": [
-        "The model declarations leave the white, red, green, and yellow color qualifier unspecified.",
-        "The supplied evidence leaves the range unit, prescribed-light applicability, and visibility assessment criteria and conditions unspecified."
+        "The model unit is unestablished, so comparison to 3 miles remains symbolic.",
+        "The inventory identifies a generic all-round light and leaves its color unspecified, so applicability to the listed white, red, green or yellow lights is undetermined.",
+        "The inputs leave the light prescription and the visibility observation conditions and method undetermined."
       ]
     }
   ],
@@ -257,11 +243,20 @@
     {
       "kind": "concept",
       "entity": "vessel",
-      "concept": "prescribed_light_intensity",
+      "concept": "prescribed_lights",
       "statement_ids": [
         "stmt01"
       ],
-      "reason": "The supplied Ship declarations provide light flags and range variables and leave intensity unrepresented. The intensity requirement refers to Section 8 of Annex I, whose criteria are outside the supplied extraction."
+      "reason": "The inventory identifies modeled light types and flags. It supplies no field or supported combination that establishes which lights the Rules prescribe for a vessel or circumstance."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "light_intensity",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "The inventory supplies light range attributes but no intensity attribute or supported derivation. The intensity requirement in Section 8 of Annex I remains an external reference."
     }
   ]
 }

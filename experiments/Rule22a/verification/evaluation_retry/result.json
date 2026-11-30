@@ -1,0 +1,34 @@
+{
+  "method": "Execute the same binary compiled by the current fresh Coordinator attempt",
+  "timeout_seconds": 120,
+  "cpp_compile_ok_from_coordinator": true,
+  "execution": {
+    "executed": true,
+    "exit_code": 0,
+    "outcome": "satisfied",
+    "error": null
+  },
+  "result_artifact": {
+    "path": "/workspace/Colreg-to-Rebeca/experiments/Rule22a/verification/evaluation_retry/model_result.xml",
+    "exists": true,
+    "parsed": true,
+    "format": "xml",
+    "outcome": "satisfied",
+    "error": null
+  },
+  "xml_verdict": "satisfied",
+  "reached_states": 5470,
+  "reached_transitions": 6512,
+  "counterexample_transitions": 0,
+  "semantic_outcome": "satisfied",
+  "started_epoch": 1795865941.880336,
+  "finished_epoch": 1795865975.839451,
+  "duration_seconds": 33.959,
+  "compiled_executable": "output/work/Rule22a/verification/failed/result/rmc/model.out",
+  "compiled_executable_sha256": "4ba456e8ce8e5009b5580961b7e8f950bbf288cc2f8481b1f58e51579002c099",
+  "inputs_sha256": {
+    "experiments/Rule22a/synthesis/model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+    "experiments/Rule22a/synthesis/model.property": "dd240e44019ee228a6ff76001edf38ee9cc42301874ce72bcbb37e88a1a5eba3",
+    "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "rule_id": "Rule-13b",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "A vessel"
+      },
+      {
+        "id": "other_vessel",
+        "name": "other vessel",
+        "type": "participant",
+        "source_text": "another vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "definition",
+        "source_text": "Vessels shall be deemed to be in sight of one another only when one can be observed visually from the other.",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "in_sight_of_one_another",
+        "predicate": "Vessels are deemed in sight of one another only when one can be observed visually from the other.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt02",
+        "role": "scope",
+        "source_text": "Rules in this Section apply to vessels in sight of one another.",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "vessels_in_sight",
+        "predicate": "The rules in this Section apply to vessels in sight of one another.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt03",
+        "role": "definition",
+        "source_text": "A vessel shall be deemed to be overtaking",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "overtaking",
+        "predicate": "The vessel is deemed to be overtaking the other vessel.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": ["stmt02", "stmt04", "stmt05"]
+      },
+      {
+        "id": "stmt04",
+        "role": "condition",
+        "source_text": "coming up with another vessel",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "coming_up_with_another_vessel",
+        "predicate": "The vessel is coming up with the other vessel.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": ["stmt02"]
+      },
+      {
+        "id": "stmt05",
+        "role": "condition",
+        "source_text": "from a direction more than 22.5 degrees abaft her beam",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "direction_abaft_beam",
+        "predicate": "The vessel is coming from a direction more than 22.5 degrees abaft the other vessel's beam.",
+        "operator": ">",
+        "value": 22.5,
+        "unit": "degrees",
+        "applies_when": ["stmt02", "stmt04"]
+      },
+      {
+        "id": "stmt06",
+        "role": "definition",
+        "source_text": "in such a position with reference to the vessel she is overtaking, that at night she would be able to see only the sternlight of that vessel but neither of her sidelights",
+        "subjects": ["vessel", "other_vessel"],
+        "concept": "nighttime_light_visibility",
+        "predicate": "From that position relative to the other vessel, the approaching vessel would be able to see only the other vessel's sternlight and neither of its sidelights at night.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": ["stmt02", "stmt05"]
+      }
+    ],
+    "references": []
+  },
+  "open_assumptions": [
+    {
+      "source_text": "one can be observed visually from the other",
+      "reason": "The text gives no operational test for whether visual observation is possible."
+    },
+    {
+      "source_text": "coming up with another vessel",
+      "reason": "The text gives no measurement or threshold for deciding whether a vessel is coming up with another."
+    },
+    {
+      "source_text": "abaft her beam",
+      "reason": "The text gives an angle relative to the other vessel's beam without specifying how to measure the relative direction."
+    },
+    {
+      "source_text": "at night she would be able to see only the sternlight of that vessel but neither of her sidelights",
+      "reason": "The text characterizes the position by hypothetical nighttime visibility without specifying how to evaluate that visibility."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "verified": false,
+  "verification_status": "violated",
+  "verification_outcome": "cex",
+  "optional_checks": {
+    "vacuity": "disabled",
+    "mutation": "disabled"
+  },
+  "rmc_exit_code": 0,
+  "rmc_details": {
+    "rmc_exit_code": 0,
+    "rmc_outcome": "verified",
+    "cpp_generated": true,
+    "cpp_compile_ok": true,
+    "model_out": {
+      "executed": true,
+      "exit_code": 0,
+      "outcome": "satisfied",
+      "error": null
+    },
+    "verification_outcome": "cex",
+    "result_artifact": {
+      "path": "/workspace/Colreg-to-Rebeca/output/work/Rule23a/verification/latest/result/rmc/model_result.xml",
+      "exists": true,
+      "parsed": true,
+      "format": "xml",
+      "outcome": "cex",
+      "error": null
+    },
+    "output_dir": "/workspace/Colreg-to-Rebeca/output/work/Rule23a/verification/latest/result/rmc",
+    "executable_path": "/workspace/Colreg-to-Rebeca/output/work/Rule23a/verification/latest/result/rmc/model.out"
+  },
+  "vacuity_status": null,
+  "mutation_score": null,
+  "mutation_details": null,
+  "passes_gate": false
+}

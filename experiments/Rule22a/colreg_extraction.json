@@ -13,11 +13,11 @@
     "statements": [
       {
         "id": "stmt01",
-        "role": "obligation",
-        "source_text": "The lights prescribed in these Rules shall have an intensity as specified in Section 8 Annex I",
+        "role": "scope",
+        "source_text": "The lights prescribed in these Rules",
         "subjects": ["vessel"],
-        "concept": "prescribed_light_intensity",
-        "predicate": "A vessel's prescribed lights must have the intensity specified in Section 8 of Annex I.",
+        "concept": "prescribed_lights",
+        "predicate": "The requirements apply to lights prescribed in these Rules.",
         "operator": null,
         "value": null,
         "unit": null,
@@ -25,6 +25,18 @@
       },
       {
         "id": "stmt02",
+        "role": "obligation",
+        "source_text": "shall have an intensity as specified in Section 8 Annex I to these Regulation",
+        "subjects": ["vessel"],
+        "concept": "light_intensity",
+        "predicate": "The prescribed lights shall have the intensity specified in Section 8 of Annex I to achieve the applicable minimum visibility ranges.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": ["stmt01"]
+      },
+      {
+        "id": "stmt03",
         "role": "scope",
         "source_text": "In vessels of 50 metres or more in length",
         "subjects": ["vessel"],
@@ -36,64 +48,64 @@
         "applies_when": []
       },
       {
-        "id": "stmt03",
+        "id": "stmt04",
         "role": "obligation",
         "source_text": "a masthead light, 6 miles",
         "subjects": ["vessel"],
         "concept": "masthead_light_visibility_range",
-        "predicate": "A prescribed masthead light must be visible at a minimum range of 6 miles.",
+        "predicate": "A prescribed masthead light shall be visible at a range of at least 6 miles.",
         "operator": ">=",
         "value": 6,
         "unit": "miles",
-        "applies_when": ["stmt02"]
-      },
-      {
-        "id": "stmt04",
-        "role": "obligation",
-        "source_text": "a sidelight, 3 miles",
-        "subjects": ["vessel"],
-        "concept": "sidelight_visibility_range",
-        "predicate": "A prescribed sidelight must be visible at a minimum range of 3 miles.",
-        "operator": ">=",
-        "value": 3,
-        "unit": "miles",
-        "applies_when": ["stmt02"]
+        "applies_when": ["stmt01", "stmt03"]
       },
       {
         "id": "stmt05",
         "role": "obligation",
-        "source_text": "a sternlight, 3 miles",
+        "source_text": "a sidelight, 3 miles",
         "subjects": ["vessel"],
-        "concept": "sternlight_visibility_range",
-        "predicate": "A prescribed sternlight must be visible at a minimum range of 3 miles.",
+        "concept": "sidelight_visibility_range",
+        "predicate": "A prescribed sidelight shall be visible at a range of at least 3 miles.",
         "operator": ">=",
         "value": 3,
         "unit": "miles",
-        "applies_when": ["stmt02"]
+        "applies_when": ["stmt01", "stmt03"]
       },
       {
         "id": "stmt06",
         "role": "obligation",
-        "source_text": "a towing light, 3 miles",
+        "source_text": "a sternlight, 3 miles",
         "subjects": ["vessel"],
-        "concept": "towing_light_visibility_range",
-        "predicate": "A prescribed towing light must be visible at a minimum range of 3 miles.",
+        "concept": "sternlight_visibility_range",
+        "predicate": "A prescribed sternlight shall be visible at a range of at least 3 miles.",
         "operator": ">=",
         "value": 3,
         "unit": "miles",
-        "applies_when": ["stmt02"]
+        "applies_when": ["stmt01", "stmt03"]
       },
       {
         "id": "stmt07",
         "role": "obligation",
-        "source_text": "a white, red, green or yellow all-round light, 3 miles",
+        "source_text": "a towing light, 3 miles",
         "subjects": ["vessel"],
-        "concept": "all_round_light_visibility_range",
-        "predicate": "A prescribed white, red, green or yellow all-round light must be visible at a minimum range of 3 miles.",
+        "concept": "towing_light_visibility_range",
+        "predicate": "A prescribed towing light shall be visible at a range of at least 3 miles.",
         "operator": ">=",
         "value": 3,
         "unit": "miles",
-        "applies_when": ["stmt02"]
+        "applies_when": ["stmt01", "stmt03"]
+      },
+      {
+        "id": "stmt08",
+        "role": "obligation",
+        "source_text": "a white, red, green or yellow all-round light, 3 miles",
+        "subjects": ["vessel"],
+        "concept": "all_round_light_visibility_range",
+        "predicate": "A prescribed white, red, green or yellow all-round light shall be visible at a range of at least 3 miles.",
+        "operator": ">=",
+        "value": 3,
+        "unit": "miles",
+        "applies_when": ["stmt01", "stmt03"]
       }
     ],
     "references": ["Section 8 Annex I"]
@@ -101,11 +113,11 @@
   "open_assumptions": [
     {
       "source_text": "The lights prescribed in these Rules",
-      "reason": "The text leaves which lights are prescribed for a given vessel unspecified."
+      "reason": "The text does not identify which lights are prescribed for a particular vessel or circumstance. Applying the requirements to a particular light requires that information."
     },
     {
-      "source_text": "visible at the following minimum ranges",
-      "reason": "The text leaves the criteria and conditions for assessing visibility at those ranges unspecified."
+      "source_text": "be visible at the following minimum ranges",
+      "reason": "The text does not specify the observation conditions or method for deciding whether a light is visible at the stated range."
     }
   ]
 }

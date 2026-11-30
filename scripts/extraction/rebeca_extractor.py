@@ -19,6 +19,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from scripts.binding.units import NUMERIC, evidence_from_line
+
 ID = r"[A-Za-z_]\w*"
 DECL = re.compile(rf"^\s*(?P<type>{ID})(?P<dims>(?:\s*\[[^\]]*\])*)\s+(?P<names>.+?)\s*$", re.S)
 HEADER = re.compile(rf"^\s*(?:@priority\s*\(\s*(?P<priority>\d+)\s*\)\s*)?(?P<msgsrv>msgsrv\s+)?(?:(?P<rtype>{ID}(?:\s*\[[^\]]+\])*)\s+)?(?P<name>{ID})\s*\((?P<params>.*?)\)\s*$", re.S)
@@ -330,6 +332,7 @@ def parse_method(block: dict[str, Any], source: str, structure: str, class_name:
 
 def parse_model(text: str, input_path: str) -> dict[str, Any]:
     clean, structure = mask_source(text)
+    source_lines = text.splitlines()
     env: dict[str, dict[str, Any]] = {}
     for m in re.finditer(rf"\benv\s+({ID})\s+({ID})\s*=\s*([^;]+);", structure):
         env[m.group(2)] = {"type": m.group(1), "expression": simplified(clean[m.start(3):m.end(3)]), "line": at_line(text, m.start())}
@@ -360,6 +363,12 @@ def parse_model(text: str, input_path: str) -> dict[str, Any]:
             head = simplified(member["header"])
             if head in ("knownrebecs", "statevars"):
                 decls = parse_declarations(clean[member["begin"] + 1:member["end"]], line=at_line(text, member["begin"] + 1))
+                if head == "statevars":
+                    for field in decls:
+                        number = field["line"]
+                        if (field["type"] in NUMERIC and not field["array_dimensions"]
+                                and (evidence := evidence_from_line(source_lines[number - 1], number, field["name"]))):
+                            field["unit_evidence"] = evidence
                 class_data["known_rebecs" if head == "knownrebecs" else "state_variables"] = decls
         state_set = {x["name"] for x in class_data["state_variables"]}
         for member in children:
