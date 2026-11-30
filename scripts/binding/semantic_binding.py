@@ -16,10 +16,12 @@ import re
 import subprocess
 import sys
 import tempfile
+from time import perf_counter
 
 from jsonschema import Draft202012Validator
 
 from scripts.binding.units import binding_assessments
+from scripts.utilities import token_usage
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -270,18 +272,37 @@ def call_codex(prompt, schema, metadata, model=None, timeout=180):
                    '--output-last-message', str(response)]
         if model:
             command += ['--model', model]
-        metadata['llm_calls_attempted'] = 1
-        process = subprocess.run(command + ['-'], input=prompt, text=True,
-                                 capture_output=True, timeout=timeout)
+        parts = [token_usage.text_part('input', 'cli_prompt', prompt),
+                 token_usage.text_part('input', 'transport_schema', contract.read_text(encoding='utf-8'))]
+        metadata['llm_calls_attempted'] = 1  # This is a CLI process count.
+        started = perf_counter()
+        try:
+            process = subprocess.run(command + ['-'], input=prompt, text=True,
+                                     capture_output=True, timeout=timeout)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raw = getattr(exc, 'stdout', None) or ''
+            stdout = raw.decode('utf-8', errors='replace') if isinstance(raw, bytes) else raw
+            metadata['actual_usage'] = token_usage.codex_exec_usage(
+                stdout, finished=False, duration_seconds=round(perf_counter() - started, 3))
+            metadata['estimated_observable'] = token_usage.estimate(parts, model)
+            raise
+        measured = token_usage.codex_exec_usage(
+            process.stdout, finished=process.returncode == 0,
+            duration_seconds=round(perf_counter() - started, 3))
+        metadata['actual_usage'] = measured
+        metadata['llm_calls_completed'] = measured['cli_turns_completed']
+        metadata['token_usage'] = {key: measured[key] for key in token_usage.TOKEN_FIELDS}
+        if response.is_file():
+            parts.append(token_usage.text_part('output', 'structured_response', response.read_text(encoding='utf-8')))
+        metadata['estimated_observable'] = token_usage.estimate(parts, measured['model'] or model)
         forbidden_tools = []
         for line in process.stdout.splitlines():
             try:
                 event = json.loads(line)
             except ValueError:
                 continue
-            if event.get('type') == 'turn.completed':
-                metadata['llm_calls_completed'] += 1
-                metadata['token_usage'] = event.get('usage')
+            if not isinstance(event, dict):
+                continue
             item_type = event.get('item', {}).get('type', '')
             if item_type in {'command_execution', 'mcp_tool_call', 'web_search', 'file_change'}:
                 forbidden_tools.append(item_type)

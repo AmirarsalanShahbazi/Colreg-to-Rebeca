@@ -119,6 +119,20 @@ def test_order_full_rerun_reuse_and_failed_verification(capsys, run_setup):
     assert report['binding_status'] == report['synthesis_status'] == 'partial'
     assert report['llm']['passes_reported_this_invocation'] == 3
     assert report['llm']['input_tokens'] is None  # two calls did not supply counts
+    accounting = pipeline.read(result['token_usage'])
+    assert accounting['actual_totals']['input_tokens'] is None
+    assert accounting['reported_actual_subtotals']['input_tokens'] == 10
+    extraction = accounting['components']['colreg_extraction']['passes'][0]
+    assert extraction['actual']['input_tokens'] is None
+    estimate = extraction['estimated_observable']
+    if estimate['status'] == 'estimated':
+        assert estimate['input_tokens'] > 0 and estimate['output_tokens'] > 0
+        assert {p['label'] for p in estimate['parts']} == {
+            'checkpoint_read', 'specialist_instructions', 'output_schema',
+            'colreg_source', 'delegate_prompt', 'structured_response',
+        }
+    else:
+        assert estimate['input_tokens'] is None and estimate['error']
     assert report['incomplete_checks'] == ['vacuity', 'mutation']
     assert calls[0]['jar'] == str(jar)
     assert Path(calls[0]['model']) == exp.folder / 'synthesis/model.rebeca'
@@ -205,3 +219,103 @@ def test_verification_interpretation(tmp_path, gate, xml_status, expected):
     xml.write_text(f'<report><checked-property><result>{xml_status}</result></checked-property></report>')
     result = {'verification_status': gate, 'rmc_details': {}, 'optional_checks': {}}
     assert pipeline.verification_summary(result, xml)['outcome'] == expected
+
+
+@pytest.mark.parametrize('binding_coverage', ['complete', 'partial'])
+def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_setup, tmp_path, monkeypatch,
+                                                                 binding_coverage):
+    from scripts.utilities import token_usage as meter
+    from types import SimpleNamespace
+
+    # A predictable encoder isolates attribution from package/cache setup.
+    def encoder_fixture():
+        encoder = SimpleNamespace(encode_ordinary=lambda text: text.split())
+        return encoder, 'fixture', lambda _: 'o200k_base'
+
+    monkeypatch.setattr(meter, 'get_tokenizer', encoder_fixture)
+    common, exp, calls, _, _ = run_setup
+    common += ['--full-rerun']
+    _, first = invoke(capsys, *common)
+    assert first['delegation_prompt'] and first['run_id']
+
+    def reported(scope, scope_id, evidence, count, coverage='complete'):
+        path = tmp_path / (evidence + '.json')
+        path.write_text(json.dumps({'scope': scope, 'scope_id': scope_id, 'source': 'fixture_provider',
+                                    'coverage': coverage, 'evidence_ids': [evidence],
+                                    'input_tokens': count, 'cached_input_tokens': 2,
+                                    'output_tokens': 6, 'reasoning_tokens': 3,
+                                    'model_invocations': 2, 'duration_seconds': 1.25, 'model': 'gpt-5'}))
+        return path
+
+    first_usage = reported('specialist_checkpoint', first['request_id'], 'first', 10)
+    code, second = resume(capsys, common, first, RULE22A_HANDOFF / 'colreg_extraction.json',
+                          '--usage-file', first_usage, '--execution', 'native')
+    assert code == 0
+    assert second['run_id'] == first['run_id']
+    context = tmp_path / 'context.json'
+    context.write_text(json.dumps({'mode': 'replace', 'parts': [
+        {'direction': 'input', 'label': 'observed_tool', 'text': 'actual tool result'},
+        {'direction': 'output', 'label': 'observed_response', 'text': 'actual response'},
+    ]}))
+    second_usage = reported('specialist_checkpoint', second['request_id'], 'second', 20, binding_coverage)
+    code, third = resume(capsys, common, second, RULE22A_HANDOFF / 'semantic_binding.json',
+                         '--usage-file', second_usage, '--observed-context', context)
+    assert code == 0
+    response, _ = mock_synthesis_response(third)
+    third_usage = reported('specialist_checkpoint', third['request_id'], 'third', 30)
+    code, terminal = resume(capsys, common, third, response, '--usage-file', third_usage)
+    assert code == 0 and len(calls) == 1
+    report = pipeline.read(terminal['token_usage'])
+    assert Path(terminal['token_usage']) == exp.folder / 'token_usage.json'
+    assert report['actual_totals']['total_tokens'] is None
+    assert report['reported_actual_subtotals']['total_tokens'] == 78
+    legacy = pipeline.read(terminal['report'])['llm']
+    assert legacy['input_tokens'] == (60 if binding_coverage == 'complete' else None)
+    assert legacy['output_tokens'] == (18 if binding_coverage == 'complete' else None)
+    binding = report['components']['binding']['passes'][0]
+    assert binding['actual']['model_invocations'] == 2
+    assert binding['actual']['duration_seconds'] == 1.25
+    assert binding['checkpoint_wall_seconds'] >= 0
+    assert binding['estimated_observable']['input_tokens'] == 3
+    assert binding['estimated_observable']['output_tokens'] == 2
+    for stage in ('rebeca_extraction', 'verification', 'reporting'):
+        actual = report['components'][stage]['actual']
+        assert actual['total_tokens'] == actual['model_invocations'] == 0
+        assert actual['duration_seconds'] >= 0
+
+    overlap = reported('coordinator_exclusive', first['run_id'], 'first', 20)
+    code, failed = invoke(capsys, *common, '--finalize-usage', first['run_id'],
+                          '--coordinator-usage-file', overlap)
+    assert code == 1 and 'overlaps' in failed['error']['message']
+    assert pipeline.read(terminal['token_usage']) == report
+    coordinator_usage = reported('coordinator_exclusive', first['run_id'], 'coord', 40)
+    for _ in range(2):  # A replacement snapshot cannot add itself to run totals.
+        code, result = invoke(capsys, *common, '--finalize-usage', first['run_id'],
+                              '--coordinator-usage-file', coordinator_usage, '--coordinator-context', context)
+        assert code == 0 and result['status'] == 'usage_finalized'
+        report = pipeline.read(result['token_usage'])
+        recorded = {
+            'input_tokens': 100, 'cached_input_tokens': 8, 'output_tokens': 24,
+            'reasoning_tokens': 12, 'total_tokens': 124, 'model_invocations': 8,
+        }
+        assert report['reported_actual_subtotals'] == recorded
+        assert report['actual_totals'] == (
+            recorded if binding_coverage == 'complete' else dict.fromkeys(recorded))
+        assert report['components']['coordinator']['estimated_observable']['input_tokens'] == 3
+    assert len(calls) == 1
+    historical = exp.folder.joinpath('token_usage.json').read_bytes()
+    code, result = invoke(capsys, '--experiments-dir', exp.folder.parent, '--reuse')
+    assert code == 0 and Path(result['token_usage']).name == 'last-token-usage.json'
+    assert exp.folder.joinpath('token_usage.json').read_bytes() == historical
+
+    durable = exp.folder / 'token_usage.json'
+    durable.unlink()  # Simulate cached stage artifacts from before usage was published.
+    reuse = ['--experiments-dir', exp.folder.parent, '--reuse']
+    code, reused = invoke(capsys, *reuse)
+    assert code == 0 and Path(reused['token_usage']) == durable
+    code, finalized = invoke(capsys, *reuse, '--finalize-usage', reused['run_id'],
+                             '--coordinator-context', context)
+    assert code == 0
+    assert finalized['token_usage'] == reused['token_usage']
+    assert pipeline.read(durable)['components']['coordinator']['estimated_observable']['input_tokens'] == 3
+    assert len(calls) == 1

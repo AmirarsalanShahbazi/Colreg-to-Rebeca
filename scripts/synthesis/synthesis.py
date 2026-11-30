@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from time import perf_counter
 
 import jsonschema
 from scripts.binding.semantic_binding import validate_boolean_predicates
@@ -26,6 +27,7 @@ from scripts.binding.units import assess, binding_assessments, literal, numeric_
 from scripts.synthesis.atomic_property import AtomicPredicates
 from scripts.synthesis import scenario
 from scripts.synthesis.refinement import plan_refinements, refinement_patches
+from scripts.utilities import token_usage
 
 try:
     from .apply_model_patches import apply_patches, digest
@@ -640,29 +642,43 @@ def invoke_codex(request, timeout, diagnostics_dir=None):
                     handle.write(value)
         def as_text(value):
             return value.decode('utf-8', errors='replace') if isinstance(value, bytes) else (value or '')
+        started = perf_counter()
+
+        def measure(stdout, finished):
+            measured = token_usage.codex_exec_usage(
+                stdout, finished=finished, duration_seconds=round(perf_counter() - started, 3))
+            parts = [token_usage.text_part('input', 'cli_prompt', prompt),
+                     token_usage.text_part('input', 'output_schema',
+                                           (ROOT / 'schemas/synthesis.schema.json').read_text(encoding='utf-8'))]
+            if output.is_file():
+                parts.append(token_usage.text_part('output', 'structured_response', output.read_text(encoding='utf-8')))
+            return {'provider': 'codex', 'invocations': 1, 'actual_usage': measured,
+                    'estimated_observable': token_usage.estimate(parts, measured['model']),
+                    **{key: measured[key] for key in token_usage.TOKEN_FIELDS}}
+
         try:
             process = subprocess.run(command, input=prompt, text=True, capture_output=True, timeout=timeout, env=child_env)
         except (subprocess.TimeoutExpired, OSError) as exc:
             persist('cli.stdout.jsonl', as_text(getattr(exc, 'stdout', None)))
             persist('cli.stderr.log', as_text(getattr(exc, 'stderr', None)))
             persist('cli.diagnostics.json', json.dumps({'status': 'timeout' if isinstance(exc, subprocess.TimeoutExpired) else 'launch_failed', 'error': str(exc), 'exit_code': None}, indent=2))
+            persist('usage.result.json', json.dumps(measure(as_text(getattr(exc, 'stdout', None)), False), indent=2) + '\n')
             raise
         persist('cli.stdout.jsonl', process.stdout)
         persist('cli.stderr.log', getattr(process, 'stderr', '') or '')
         persist('cli.diagnostics.json', json.dumps({'status': 'exited', 'exit_code': process.returncode}, indent=2))
-        usage = {'provider': 'codex', 'invocations': 1, 'input_tokens': None, 'output_tokens': None}
+        usage = measure(process.stdout, process.returncode == 0)
         used_tools = False
         for line in process.stdout.splitlines():
             try:
                 event = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            if not isinstance(event, dict):
+                continue
             item = event.get('item', {})
             if (item and item.get('type') not in ('agent_message', 'reasoning')) or event.get('type', '').endswith('tool_call'):
                 used_tools = True
-            if event.get('type') == 'turn.completed':
-                for key in ('input_tokens', 'output_tokens', 'cached_input_tokens'):
-                    usage[key] = event.get('usage', {}).get(key)
         persist('usage.result.json', json.dumps(usage, indent=2) + '\n')
         if used_tools:
             raise ValueError('Provider used tools; response rejected')

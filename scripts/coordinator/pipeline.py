@@ -8,12 +8,14 @@ import json
 import os
 from pathlib import Path
 import sys
+from time import perf_counter, time
 from uuid import uuid4
 import xml.etree.ElementTree as ET
 
 from jsonschema import ValidationError, validate
 
 from scripts.binding import semantic_binding as binding
+from scripts.coordinator import usage
 from scripts.extraction import rebeca_extractor
 from scripts.synthesis import synthesis
 from scripts.utilities.experiment_store import (
@@ -216,14 +218,25 @@ class Coordinator:
             'instructions': str(self.contracts(stage)[0]), 'schema': str(ROOT / 'schemas' / contract),
             'input': data, 'response_path': str(response),
         }
-        self.state['pending'] = {'request_id': request['request_id'], 'stage': stage, 'inputs': tracked}
-        atomic_json(self.work / 'request.json', request)
-        atomic_json(self.state_path, self.state)
-        return {
+        request_path = self.work / 'request.json'
+        delegate_prompt = (
+            f"Execute {agent} for checkpoint {request['request_id']}. Read {request_path}, "
+            'then use its canonical instructions, schema, and bounded input. Follow only this specialist '
+            'workflow and return its response to the Coordinator.'
+        )
+        handoff = {
             'status': 'awaiting_agent', 'rule': self.exp.rule, 'stage': stage,
-            'agent': agent, 'request_id': request['request_id'], 'request': str(self.work / 'request.json'),
-            'response_path': str(response),
+            'agent': agent, 'request_id': request['request_id'], 'request': str(request_path),
+            'response_path': str(response), 'run_id': self.state['usage']['run_id'],
+            'delegation_prompt': delegate_prompt,
         }
+        atomic_json(request_path, request)
+        usage.measure_handoff(self.state, request_path, handoff)
+        self.state['pending'] = {'request_id': request['request_id'], 'stage': stage, 'inputs': tracked,
+                                 'delegation_prompt': delegate_prompt, 'dispatched_epoch': time(),
+                                 'request_sha256': digest(request_path)}
+        atomic_json(self.state_path, self.state)
+        return handoff
 
     def import_response(self, stage, response, expected):
         if stage == 'colreg_extraction':
@@ -285,6 +298,7 @@ class Coordinator:
             self.validate_verification(read(folder / ('result' if scratch else 'verification') / 'result.json'))
 
     def report(self, status, error=None):
+        started = perf_counter()
         folder = self.exp.folder
         stages = dict(self.state['stages'])
         verification = self.state.get('verification')
@@ -306,9 +320,12 @@ class Coordinator:
         synthesis_report = read(folder / 'synthesis/report.json') if 'synthesis' in processed else {}
         colreg = read(folder / 'colreg_extraction.json') if 'colreg_extraction' in processed else {}
         llm = self.state['llm']
-        totals = {}
-        for key in ('input_tokens', 'output_tokens'):
-            totals[key] = sum(call[key] for call in llm) if all(call[key] is not None for call in llm) else None
+        complete_usage = all(call.get('actual', {}).get('coverage') == 'complete' for call in llm)
+        totals = {
+            key: sum(call[key] for call in llm)
+            if complete_usage and all(call[key] is not None for call in llm) else None
+            for key in ('input_tokens', 'output_tokens')
+        }
         report = {
             'rule': self.exp.rule, 'rule_id': self.agent_id, 'status': status, 'mode': self.mode,
             'stages': {**{stage: stages.get(stage, {'status': 'not_run'}) for stage in STAGES},
@@ -336,12 +353,48 @@ class Coordinator:
             'llm': {'passes_reported_this_invocation': len(llm), **totals, 'passes': llm},
             'error': error,
         }
+        self.state['usage']['finished_epoch'] = time()
+        self.state['usage']['deterministic_seconds']['reporting'] = round(perf_counter() - started, 6)
+        self.state['usage']['terminal_status'] = status
+        self.state['usage']['terminal_stages'] = {key: {'status': stage['status']}
+                                                   for key, stage in report['stages'].items()}
+        token_path = self.publish_usage()
+        report['run_id'] = self.state['usage']['run_id']
+        report['token_usage'] = str(token_path)
         target = self.work / 'last-report.json'
         atomic_json(target, report)
         if status in {'completed', 'partial'}:
             atomic_json(self.report_path, report)
             target = self.report_path
-        return {'status': status, 'rule': self.exp.rule, 'report': str(target), 'error': error}
+        atomic_json(self.state_path, self.state)
+        return {'status': status, 'rule': self.exp.rule, 'report': str(target), 'error': error,
+                'run_id': report['run_id'], 'token_usage': str(token_path)}
+
+    def publish_usage(self):
+        measured = self.state['usage']
+        report = usage.summarize(self.state, measured['terminal_stages'], ROOT)
+        target = self.work / 'last-token-usage.json'
+        atomic_json(target, report)
+        durable = self.exp.folder / 'token_usage.json'
+        if 'publish_durable' not in measured:
+            measured['publish_durable'] = (measured['terminal_status'] in {'completed', 'partial'}
+                                            and (bool(self.state['llm']) or not durable.exists()))
+        if measured['publish_durable']:
+            atomic_json(durable, report)
+            return durable
+        return target
+
+    def finalize_usage(self, args):
+        self.state = read(self.state_path)
+        measured = self.state.get('usage', {})
+        if (measured.get('run_id') != args.finalize_usage or not measured.get('terminal_status')
+                or self.state['selection'] != self.selection()):
+            raise ValueError('No matching terminal run for this rule, inputs, and run mode')
+        usage.update_coordinator(self.state, args, ROOT)
+        target = self.publish_usage()
+        atomic_json(self.state_path, self.state)
+        return {'status': 'usage_finalized', 'rule': self.exp.rule, 'run_id': measured['run_id'],
+                'token_usage': str(target)}
 
     def advance(self, args):
         if args.resume:
@@ -349,18 +402,21 @@ class Coordinator:
             pending = self.state.get('pending')
             if not pending or args.resume != pending['request_id'] or self.state['selection'] != self.selection():
                 raise ValueError('No matching pending request for this rule, inputs, and run mode')
-            self.state['llm'].append({
-                'stage': pending['stage'], 'execution': args.execution, 'input_tokens': args.input_tokens,
-                'output_tokens': args.output_tokens, 'status': 'failed' if args.agent_error else 'response_received',
-            })
+            if 'usage' not in self.state:
+                self.state['usage'] = usage.start()
+            usage.update_coordinator(self.state, args, ROOT)
+            self.state['llm'].append(usage.measure_specialist(self.state, pending, args, self.work / 'request.json'))
         else:
-            self.state = {'selection': self.selection(), 'stages': {}, 'llm': [], 'pending': None}
+            self.state = {'selection': self.selection(), 'stages': {}, 'llm': [], 'pending': None,
+                          'usage': usage.start()}
+            usage.update_coordinator(self.state, args, ROOT)
 
         for stage in STAGES:
             if stage in self.state['stages']:
                 continue
             prior_verification_attempt = (self.exp.inspect()['stages'][stage].get('last_attempt')
                                           if stage == 'verification' else None)
+            started = perf_counter()
             try:
                 self.stages_current()
                 if stage == 'verification' and not (self.exp.folder / 'synthesis/model.property').is_file():
@@ -395,12 +451,16 @@ class Coordinator:
                     status = 'executed'
 
                 self.record(stage, status)
+                if stage in usage.DETERMINISTIC and status == 'executed':
+                    self.state['usage']['deterministic_seconds'][stage] = round(perf_counter() - started, 6)
                 if stage == 'verification':
                     self.state['verification'] = self.verification_result()
                 self.stages_current()
                 atomic_json(self.state_path, self.state)
             except Exception as exc:
                 self.state['stages'][stage] = {'status': 'failed'}
+                if stage in usage.DETERMINISTIC:
+                    self.state['usage']['deterministic_seconds'][stage] = round(perf_counter() - started, 6)
                 if (stage == 'verification'
                         and self.exp.inspect()['stages'][stage].get('last_attempt') != prior_verification_attempt):
                     try:
@@ -463,16 +523,34 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reuse', action='store_true', help='Reuse current matching outputs (default)')
     mode.add_argument('--full-rerun', action='store_true', help='Execute every stage again')
-    parser.add_argument('--resume', metavar='REQUEST_ID')
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('--resume', metavar='REQUEST_ID')
+    action.add_argument('--finalize-usage', metavar='RUN_ID', help='Attach Coordinator telemetry after the terminal report')
     response = parser.add_mutually_exclusive_group()
     response.add_argument('--response', type=Path)
     response.add_argument('--agent-error')
     parser.add_argument('--execution', choices=['native', 'same-session', 'external'], default='external')
     parser.add_argument('--input-tokens', type=int)
     parser.add_argument('--output-tokens', type=int)
+    actual = parser.add_mutually_exclusive_group()
+    actual.add_argument('--usage-file', type=Path, help='Exclusive provider usage for this specialist checkpoint')
+    actual.add_argument('--codex-events', type=Path, action='append', metavar='FRESH_EXEC_JSONL',
+                        help='One fresh isolated Codex exec stream per attempt; repeat for retries')
+    parser.add_argument('--observed-context', type=Path, help='Supplement or replace the specialist observable text')
+    parser.add_argument('--coordinator-usage-file', type=Path, help='Exclusive provider usage for the Coordinator run')
+    parser.add_argument('--coordinator-context', type=Path, help='Supplement or replace the Coordinator observable text')
     args = parser.parse_args(argv)
     if bool(args.resume) != bool(args.response or args.agent_error):
         parser.error('--resume requires --response or --agent-error and vice versa')
+    flags = any(count is not None for count in (args.input_tokens, args.output_tokens))
+    if flags and (args.usage_file or args.codex_events):
+        parser.error('Choose one source for specialist usage')
+    if (flags or args.usage_file or args.codex_events or args.observed_context) and not args.resume:
+        parser.error('Specialist telemetry requires --resume')
+    if args.coordinator_usage_file and not (args.resume or args.finalize_usage):
+        parser.error('Coordinator telemetry needs the run ID from a checkpoint or final report')
+    if args.finalize_usage and not (args.coordinator_usage_file or args.coordinator_context):
+        parser.error('--finalize-usage requires Coordinator telemetry or observable context')
     if any(count is not None and count < 0 for count in (args.input_tokens, args.output_tokens)):
         parser.error('Token counts must be nonnegative')
     try:
@@ -482,7 +560,7 @@ def main(argv=None):
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         os.close(fd)
         try:
-            result = coordinator.advance(args)
+            result = coordinator.finalize_usage(args) if args.finalize_usage else coordinator.advance(args)
         finally:
             lock.unlink(missing_ok=True)
     except Exception as exc:

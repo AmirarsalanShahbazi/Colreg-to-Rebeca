@@ -45,6 +45,8 @@ no input text was reconstructed or altered.
 
 Use the [central evaluation protocol](EVALUATION.md) for clause selection,
 the current 10-point TQC rubric, and RMC evidence.
+The [token usage guide](docs/token-usage.md) explains how to collect scoped
+provider measurements and separate tokenizer estimates for pipeline execution.
 
 ## Per-rule workflow
 
