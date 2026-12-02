@@ -72,6 +72,15 @@ def run_setup(tmp_path, monkeypatch):
     return ['--experiments-dir', str(exp.folder.parent)], exp, calls, outcome, jar
 
 
+def mock_rebeca_response(checkpoint):
+    request = pipeline.read(checkpoint['request'])['input']
+    response = dict(request['structural_skeleton'])
+    response['extraction_mode'] = 'hybrid_agentic'
+    path = Path(checkpoint['response_path'])
+    path.write_text(json.dumps(response))
+    return path
+
+
 def to_synthesis(capsys, common):
     code, first = invoke(capsys, *common)
     assert code == 0 and first['stage'] == 'colreg_extraction'
@@ -80,18 +89,26 @@ def to_synthesis(capsys, common):
     assert Path(request['instructions']) == ROOT / 'agents/colreg_extractor.md'
     assert Path(request['input']['colreg_input']).name == 'Rule22_baseline_colreg.txt'
     code, second = resume(capsys, common, first, RULE22A_HANDOFF / 'colreg_extraction.json')
-    assert code == 0 and second['stage'] == 'binding'
+    assert code == 0 and second['stage'] == 'rebeca_extraction'
     request = pipeline.read(second['request'])
+    assert request['agent'] == 'rebeca_extractor'
+    assert Path(request['instructions']) == ROOT / 'agents/rebeca_extractor.md'
+    assert Path(request['schema']).name == 'rebeca_extraction.schema.json'
+    assert 'source_context' in request['input'] and 'structural_skeleton' in request['input']
+    rebeca_resp = mock_rebeca_response(second)
+    code, third = resume(capsys, common, second, rebeca_resp)
+    assert code == 0 and third['stage'] == 'binding'
+    request = pipeline.read(third['request'])
     assert request['agent'] == 'semantic_binding_agent'
     assert Path(request['schema']).name == 'semantic-binding.schema.json'
     assert 'message_servers' not in request['input']['rebeca_extraction']['reactive_classes'][0]
-    code, third = resume(capsys, common, second, RULE22A_HANDOFF / 'semantic_binding.json')
-    assert code == 0 and third['stage'] == 'synthesis'
-    request = pipeline.read(third['request'])
+    code, fourth = resume(capsys, common, third, RULE22A_HANDOFF / 'semantic_binding.json')
+    assert code == 0 and fourth['stage'] == 'synthesis'
+    request = pipeline.read(fourth['request'])
     assert request['agent'] == 'synthesis_agent'
     assert Path(request['schema']).name == 'synthesis.schema.json'
     assert request['input']['source_sha256'] == pipeline.digest(ROOT / 'inputs/rebeca/original_model.rebeca')
-    return third
+    return fourth
 
 
 def mock_synthesis_response(checkpoint, *, with_property=True):
@@ -117,8 +134,8 @@ def test_order_full_rerun_reuse_and_failed_verification(capsys, run_setup):
     report = pipeline.read(result['report'])
     assert all(v['status'] == 'executed' for v in report['stages'].values())
     assert report['binding_status'] == report['synthesis_status'] == 'partial'
-    assert report['llm']['passes_reported_this_invocation'] == 3
-    assert report['llm']['input_tokens'] is None  # two calls did not supply counts
+    assert report['llm']['passes_reported_this_invocation'] == 4
+    assert report['llm']['input_tokens'] is None  # three calls did not supply counts
     accounting = pipeline.read(result['token_usage'])
     assert accounting['actual_totals']['input_tokens'] is None
     assert accounting['reported_actual_subtotals']['input_tokens'] == 10
@@ -207,6 +224,24 @@ def test_bad_contract_fails_before_python_extraction(capsys, run_setup):
     assert not calls
 
 
+def test_bad_rebeca_extraction_fails_before_binding(capsys, run_setup):
+    common, exp, calls, _, _ = run_setup
+    _, first = invoke(capsys, *common)
+    code, second = resume(capsys, common, first, RULE22A_HANDOFF / 'colreg_extraction.json')
+    assert code == 0 and second['stage'] == 'rebeca_extraction'
+    request = pipeline.read(second['request'])['input']
+    bad = dict(request['structural_skeleton'])
+    bad['extraction_mode'] = 'hybrid_agentic'
+    bad['reactive_classes'][0]['state_variables'][0]['name'] = 'hallucinated_var'
+    path = Path(second['response_path'])
+    path.write_text(json.dumps(bad))
+    code, result = resume(capsys, common, second, path)
+    assert code == 1 and result['error']['stage'] == 'rebeca_extraction'
+    assert exp.inspect()['stages']['rebeca_extraction']['last_attempt']['status'] == 'failed'
+    assert not (exp.folder / 'rebeca_extraction.json').exists()
+    assert not calls
+
+
 @pytest.mark.parametrize(('gate', 'xml_status', 'expected'), [
     ('violated', 'queue overflow', 'queue_overflow'),
     ('violated', 'assertion failed', 'violated'),
@@ -248,9 +283,14 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
         return path
 
     first_usage = reported('specialist_checkpoint', first['request_id'], 'first', 10)
-    code, second = resume(capsys, common, first, RULE22A_HANDOFF / 'colreg_extraction.json',
-                          '--usage-file', first_usage, '--execution', 'native')
-    assert code == 0
+    code, rebeca_cp = resume(capsys, common, first, RULE22A_HANDOFF / 'colreg_extraction.json',
+                             '--usage-file', first_usage, '--execution', 'native')
+    assert code == 0 and rebeca_cp['stage'] == 'rebeca_extraction'
+    assert rebeca_cp['run_id'] == first['run_id']
+    rebeca_usage = reported('specialist_checkpoint', rebeca_cp['request_id'], 'rebeca', 15)
+    code, second = resume(capsys, common, rebeca_cp, mock_rebeca_response(rebeca_cp),
+                          '--usage-file', rebeca_usage, '--execution', 'native')
+    assert code == 0 and second['stage'] == 'binding'
     assert second['run_id'] == first['run_id']
     context = tmp_path / 'context.json'
     context.write_text(json.dumps({'mode': 'replace', 'parts': [
@@ -268,17 +308,17 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
     report = pipeline.read(terminal['token_usage'])
     assert Path(terminal['token_usage']) == exp.folder / 'token_usage.json'
     assert report['actual_totals']['total_tokens'] is None
-    assert report['reported_actual_subtotals']['total_tokens'] == 78
+    assert report['reported_actual_subtotals']['total_tokens'] == 99
     legacy = pipeline.read(terminal['report'])['llm']
-    assert legacy['input_tokens'] == (60 if binding_coverage == 'complete' else None)
-    assert legacy['output_tokens'] == (18 if binding_coverage == 'complete' else None)
+    assert legacy['input_tokens'] == (75 if binding_coverage == 'complete' else None)
+    assert legacy['output_tokens'] == (24 if binding_coverage == 'complete' else None)
     binding = report['components']['binding']['passes'][0]
     assert binding['actual']['model_invocations'] == 2
     assert binding['actual']['duration_seconds'] == 1.25
     assert binding['checkpoint_wall_seconds'] >= 0
     assert binding['estimated_observable']['input_tokens'] == 3
     assert binding['estimated_observable']['output_tokens'] == 2
-    for stage in ('rebeca_extraction', 'verification', 'reporting'):
+    for stage in ('verification', 'reporting'):
         actual = report['components'][stage]['actual']
         assert actual['total_tokens'] == actual['model_invocations'] == 0
         assert actual['duration_seconds'] >= 0
@@ -295,8 +335,8 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
         assert code == 0 and result['status'] == 'usage_finalized'
         report = pipeline.read(result['token_usage'])
         recorded = {
-            'input_tokens': 100, 'cached_input_tokens': 8, 'output_tokens': 24,
-            'reasoning_tokens': 12, 'total_tokens': 124, 'model_invocations': 8,
+            'input_tokens': 115, 'cached_input_tokens': 10, 'output_tokens': 30,
+            'reasoning_tokens': 15, 'total_tokens': 145, 'model_invocations': 10,
         }
         assert report['reported_actual_subtotals'] == recorded
         assert report['actual_totals'] == (

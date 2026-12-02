@@ -90,7 +90,8 @@ def managed_main(
                 raise ValueError('Stage inputs changed before the runner started')
             work = attempt.workspace
             if stage == 'rebeca_extraction':
-                args += ['--output', str(work / 'rebeca_extraction.json')]
+                output_name = 'request.json' if '--prepare-only' in args else 'rebeca_extraction.json'
+                args += ['--output', str(work / output_name)]
             elif stage == 'binding':
                 args += ['--output', str(work / 'semantic_binding.json')]
             else:
@@ -107,9 +108,10 @@ def managed_main(
                 print(diagnostics.getvalue(), end='', file=sys.stderr)
             if code not in (None, 0):
                 raise ValueError(f'{stage} runner failed with exit {code}')
-            if stage == 'synthesis' and '--prepare-only' in args:
+            if '--prepare-only' in args and stage in {'rebeca_extraction', 'synthesis'}:
                 target = attempt.prepared()
-                print(json.dumps({'status': 'prepared', 'request': str(target / 'result/request.json')}))
+                rel = 'request.json' if stage == 'rebeca_extraction' else 'result/request.json'
+                print(json.dumps({'status': 'prepared', 'request': str(target / rel)}))
                 return 0
             if validate_outputs is not None:
                 validate_outputs(work)

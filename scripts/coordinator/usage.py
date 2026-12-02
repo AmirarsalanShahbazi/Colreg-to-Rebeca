@@ -10,8 +10,9 @@ from scripts.utilities import token_usage as meter
 from scripts.utilities.experiment_store import path_key
 
 AGENTS = {'coordinator': 'colreg_to_rebeca', 'colreg_extraction': 'colreg_extractor',
-          'binding': 'semantic_binding_agent', 'synthesis': 'synthesis_agent'}
-DETERMINISTIC = ('rebeca_extraction', 'verification', 'reporting')
+          'rebeca_extraction': 'rebeca_extractor', 'binding': 'semantic_binding_agent',
+          'synthesis': 'synthesis_agent'}
+DETERMINISTIC = ('verification', 'reporting')
 
 
 def start():

@@ -213,3 +213,29 @@ def test_boolean_predicates_remain_optional_in_saved_bindings(schema):
     transport = module.transport_schema(schema)['properties']['bindings']['items']
     assert 'boolean_predicates' not in binding['required']
     assert 'boolean_predicates' in transport['required']
+
+
+def test_compact_inventory_forwards_agentic_semantics_and_validates_pointers(inputs, schema):
+    colreg, rebeca = inputs
+    enriched = copy.deepcopy(rebeca)
+    enriched['extraction_mode'] = 'hybrid_agentic'
+    enriched['reactive_classes'][0]['semantic_role'] = 'Autonomous ship'
+    var = enriched['reactive_classes'][0]['state_variables'][0]
+    var['source_comment'] = {'line': 1, 'quote': '// length in metres'}
+    var['semantic_description'] = 'Vessel overall length'
+    var['comment_unit_evidence'] = {
+        'line': 1, 'quote': '// length in metres', 'unit': 'metres',
+        'quantity': 'vessel_length', 'confidence': 'explicit_comment',
+    }
+    var['behavioral_summary'] = 'Fixed in constructor'
+    payload = module.compact_inventory(enriched)
+    assert payload['reactive_classes'][0]['semantic_role'] == 'Autonomous ship'
+    assert payload['reactive_classes'][0]['state_variables'][0]['comment_unit_evidence']['unit'] == 'metres'
+    assert 'message_servers' not in payload['reactive_classes'][0]
+    assert len(json.dumps(payload)) < len(json.dumps(enriched))
+
+    result = with_binding(colreg)
+    result['bindings'][1]['evidence'].append(
+        {'input': 'rebeca', 'pointer': '/reactive_classes/0/state_variables/0/comment_unit_evidence'}
+    )
+    module.validate_result(result, colreg, enriched, schema)

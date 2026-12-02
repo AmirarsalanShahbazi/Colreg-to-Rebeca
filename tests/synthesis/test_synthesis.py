@@ -600,3 +600,29 @@ def test_synthesis_requires_explicit_prepare_or_import(monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as exc:
         main(['--colreg', 'missing.json', '--binding', 'missing.json', '--model', 'missing.rebeca', '--output-dir', str(tmp_path / 'out')])
     assert exc.value.code == 2
+
+
+def test_prepare_accepts_hybrid_agentic_rebeca_extraction(monkeypatch, tmp_path):
+    from scripts.extraction.rebeca_extractor import parse_model
+    monkeypatch.setattr('scripts.synthesis.synthesis.invoke_codex', lambda *a: pytest.fail('No nested CLI'))
+    colreg, binding = fixture()
+    binding['bindings'][0]['evidence'][1]['pointer'] = '/reactive_classes/0/semantic_role'
+    binding['bindings'][1]['evidence'][1]['pointer'] = '/reactive_classes/0/state_variables/0/semantic_description'
+    enriched = parse_model(SOURCE.decode(), '<input>')
+    enriched['extraction_mode'] = 'hybrid_agentic'
+    enriched['reactive_classes'][0]['semantic_role'] = 'Autonomous ship'
+    enriched['reactive_classes'][0]['state_variables'][0]['semantic_description'] = 'Vessel length'
+    for name, value in [('colreg', colreg), ('binding', binding), ('rebeca', enriched)]:
+        (tmp_path / (name + '.json')).write_text(json.dumps(value))
+    model_path = tmp_path / 'model.rebeca'
+    model_path.write_bytes(SOURCE)
+    prepared = tmp_path / 'prepared'
+    assert main([
+        '--colreg', str(tmp_path / 'colreg.json'),
+        '--binding', str(tmp_path / 'binding.json'),
+        '--rebeca', str(tmp_path / 'rebeca.json'),
+        '--model', str(model_path),
+        '--output-dir', str(prepared),
+        '--prepare-only',
+    ]) == 0
+    assert (prepared / 'request.json').is_file()

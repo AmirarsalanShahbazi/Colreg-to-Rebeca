@@ -214,5 +214,141 @@ class TestIntegrationSafety(unittest.TestCase):
         Draft202012Validator(schema).validate(output)
 
 
+class TestHybridAgenticExtraction(unittest.TestCase):
+    COMMENTED_MODEL = '''
+env int MAX_SPEED = 20; // Maximum speed in knots
+reactiveclass Ship(10) {
+  knownrebecs { MapServer theMap; }
+  statevars {
+    // Kinematics
+    int ship_velocity; //Current speed in knots for our calculation
+    int original_velocity; //"Ship max speed" in knots for our calculation
+  }
+  Ship(int v) {
+    ship_velocity = v;
+    original_velocity = v;
+  }
+  msgsrv step(int nv) {
+    if (nv <= original_velocity) {
+      ship_velocity = nv;
+    }
+    theMap.report(ship_velocity) after(1) deadline(5);
+  }
+}
+reactiveclass MapServer(5) {
+  knownrebecs { Ship s1; }
+  statevars { int seen; }
+  MapServer() { seen = 0; }
+  msgsrv report(int v) { seen = v; }
+}
+main {
+  Ship s1(theMap):(10);
+  MapServer theMap(s1):();
+}
+'''.lstrip()
+
+    def _enriched(self, source_text, path='commented.rebeca'):
+        req = extractor.prepare(source_text, path)
+        data = json.loads(json.dumps(req['structural_skeleton']))
+        data['extraction_mode'] = 'hybrid_agentic'
+        data['environment_constants'][0]['source_comment'] = {'line': 1, 'quote': '// Maximum speed in knots'}
+        data['environment_constants'][0]['comment_unit_evidence'] = {
+            'line': 1, 'quote': '// Maximum speed in knots', 'unit': 'knots',
+            'quantity': 'max_speed', 'confidence': 'explicit_comment',
+        }
+        ship = data['reactive_classes'][0]
+        ship['semantic_role'] = 'Autonomous vessel actor'
+        ship['state_variables'][0]['source_comment'] = {
+            'line': 6, 'quote': '//Current speed in knots for our calculation',
+        }
+        ship['state_variables'][0]['semantic_description'] = 'Current vessel speed in knots'
+        ship['state_variables'][0]['comment_unit_evidence'] = {
+            'line': 6, 'quote': '//Current speed in knots for our calculation',
+            'unit': 'knots', 'quantity': 'ship_velocity', 'confidence': 'explicit_comment',
+        }
+        ship['state_variables'][0]['updated_by'] = [
+            {'method': 'Ship', 'kind': 'constructor', 'line': 10, 'condition': None, 'effect': 'initialized from v'},
+            {'method': 'step', 'kind': 'message_server', 'line': 15, 'condition': 'nv <= original_velocity', 'effect': 'updates speed'},
+        ]
+        ship['state_variables'][1]['source_comment'] = {
+            'line': 7, 'quote': '//"Ship max speed" in knots for our calculation',
+        }
+        ship['state_variables'][1]['semantic_description'] = 'Configured maximum vessel speed in knots'
+        ship['state_variables'][1]['behavioral_summary'] = 'Fixed after constructor initialization'
+        ship['message_servers'][0]['behavioral_summary'] = 'Conditionally updates ship_velocity and reports to MapServer'
+        ship['message_servers'][0]['state_updates'] = [
+            {'variable': 'ship_velocity', 'line': 15, 'condition': 'nv <= original_velocity',
+             'expression': 'nv', 'effect': 'sets current speed'},
+        ]
+        ship['message_servers'][0]['messages_sent'] = [
+            {'target': 'theMap', 'message_server': 'report', 'line': 17,
+             'condition': None, 'after': '1', 'deadline': '5'},
+        ]
+        data['actor_interactions'] = [
+            {'from_class': 'Ship', 'to_class': 'MapServer', 'via_known_rebec': 'theMap',
+             'message_server': 'report', 'method': 'step', 'line': 17,
+             'timing': 'after(1) deadline(5)', 'description': 'Ship reports updated speed to MapServer'},
+        ]
+        data['behavioral_assumptions'] = ['original_velocity is fixed after Ship construction']
+        return req, data
+
+    def test_prepare_preserves_comments_and_method_sources(self):
+        req = extractor.prepare(self.COMMENTED_MODEL, 'commented.rebeca')
+        ctx = req['source_context']
+        self.assertEqual(ctx['env_contexts'][0]['inline_comment']['quote'], '// Maximum speed in knots')
+        ship_ctx = ctx['class_contexts'][0]
+        sv_ctx = {v['name']: v for v in ship_ctx['statevar_contexts']}
+        self.assertEqual(sv_ctx['ship_velocity']['preceding_comments'][0]['quote'], '// Kinematics')
+        self.assertEqual(sv_ctx['ship_velocity']['inline_comment']['quote'], '//Current speed in knots for our calculation')
+        self.assertEqual(sv_ctx['original_velocity']['inline_comment']['quote'], '//"Ship max speed" in knots for our calculation')
+        self.assertTrue(any(m['name'] == 'step' and any('L17:' in ln for ln in m['lines']) for m in ship_ctx['method_sources']))
+        self.assertTrue(any('Ship s1(theMap):(10);' in ln for ln in ctx['main_context']['lines']))
+
+    def test_validate_agent_response_accepts_grounded_enrichment_and_cli_roundtrip(self):
+        _, enriched = self._enriched(self.COMMENTED_MODEL)
+        validated = extractor.validate_agent_response(enriched, self.COMMENTED_MODEL, 'commented.rebeca')
+        self.assertEqual(validated['extraction_mode'], 'hybrid_agentic')
+        with tempfile.TemporaryDirectory() as tmp:
+            model_p = Path(tmp) / 'model.rebeca'
+            req_p = Path(tmp) / 'req.json'
+            resp_p = Path(tmp) / 'resp.json'
+            out_p = Path(tmp) / 'out.json'
+            model_p.write_text(self.COMMENTED_MODEL, encoding='utf-8')
+            resp_p.write_text(json.dumps(enriched), encoding='utf-8')
+            self.assertEqual(extractor.main(['--input', str(model_p), '--output', str(req_p), '--prepare-only']), 0)
+            self.assertIn('source_context', json.loads(req_p.read_text(encoding='utf-8')))
+            self.assertEqual(extractor.main(['--input', str(model_p), '--output', str(out_p), '--response', str(resp_p)]), 0)
+            self.assertEqual(json.loads(out_p.read_text(encoding='utf-8'))['extraction_mode'], 'hybrid_agentic')
+
+    def test_validate_agent_response_rejects_hallucinations(self):
+        import copy
+        _, base = self._enriched(self.COMMENTED_MODEL)
+        # Fabricated comment quote on wrong line
+        bad_quote = copy.deepcopy(base)
+        bad_quote['reactive_classes'][0]['state_variables'][0]['source_comment']['quote'] = '// invented comment'
+        with self.assertRaises(extractor.ExtractionError):
+            extractor.validate_agent_response(bad_quote, self.COMMENTED_MODEL, 'commented.rebeca')
+        # Fabricated state variable in state_updates
+        bad_var = copy.deepcopy(base)
+        bad_var['reactive_classes'][0]['message_servers'][0]['state_updates'][0]['variable'] = 'ghost_var'
+        with self.assertRaises(extractor.ExtractionError):
+            extractor.validate_agent_response(bad_var, self.COMMENTED_MODEL, 'commented.rebeca')
+        # Structural tampering
+        bad_struct = copy.deepcopy(base)
+        bad_struct['reactive_classes'][0]['state_variables'][0]['type'] = 'boolean'
+        with self.assertRaises(extractor.ExtractionError):
+            extractor.validate_agent_response(bad_struct, self.COMMENTED_MODEL, 'commented.rebeca')
+
+    def test_prepare_real_reference_model_surfaces_velocity_comments(self):
+        source = HERE.parents[2] / 'inputs' / 'rebeca' / 'original_model.rebeca'
+        if not source.is_file():
+            self.skipTest('Repo reference model not present')
+        req = extractor.prepare(source.read_text(encoding='utf-8-sig'), source.as_posix())
+        ship_ctx = next(c for c in req['source_context']['class_contexts'] if c['name'] == 'Ship')
+        sv = {v['name']: v for v in ship_ctx['statevar_contexts']}
+        self.assertIn('knots', sv['original_velocity']['inline_comment']['quote'])
+        self.assertIn('knots', sv['ship_velocity']['inline_comment']['quote'])
+
+
 if __name__ == '__main__':
     unittest.main()

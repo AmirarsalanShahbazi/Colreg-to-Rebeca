@@ -1,30 +1,159 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Rebeca Structural Extraction (v1)",
-  "description": "Deterministic, read-only partial structural snapshot. No control-flow or semantic guarantees.",
+  "title": "Rebeca Structural and Behavioral Extraction (v1)",
+  "description": "Grounded structural, semantic, and behavioral snapshot for a Rebeca model.",
   "type": "object",
   "additionalProperties": false,
+  "$defs": {
+    "source_comment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "quote"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1}
+      }
+    },
+    "comment_unit_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "quote", "unit", "quantity", "confidence"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "unit": {"type": "string", "minLength": 1},
+        "quantity": {"type": ["string", "null"]},
+        "confidence": {"enum": ["explicit_comment", "inferred_from_context"]}
+      }
+    },
+    "variable_update_site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "kind", "line", "condition", "effect"],
+      "properties": {
+        "method": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["constructor", "message_server", "helper_method"]},
+        "line": {"type": "integer", "minimum": 1},
+        "condition": {"type": ["string", "null"]},
+        "effect": {"type": "string", "minLength": 1}
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "type": {"type": "string", "minLength": 1},
+        "array_dimensions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "line": {"type": "integer", "minimum": 1},
+        "declaration_initializer": {"type": "string", "minLength": 1}
+      },
+      "required": ["name", "type", "array_dimensions"]
+    },
+    "state_write": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variable": {"type": "string", "minLength": 1},
+        "count": {"type": "integer", "minimum": 1},
+        "lines": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "operators": {
+          "type": "array",
+          "items": {"enum": ["=", "+=", "-=", "*=", "/=", "%=", "++", "--"]}
+        }
+      },
+      "required": ["variable", "count", "lines", "operators"]
+    },
+    "inline_assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "condition": {"type": "string", "minLength": 1},
+        "message": {"type": ["string", "null"]}
+      },
+      "required": ["line", "condition", "message"]
+    },
+    "state_update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variable", "line", "condition", "expression", "effect"],
+      "properties": {
+        "variable": {"type": "string", "minLength": 1},
+        "line": {"type": "integer", "minimum": 1},
+        "condition": {"type": ["string", "null"]},
+        "expression": {"type": "string", "minLength": 1},
+        "effect": {"type": "string", "minLength": 1}
+      }
+    },
+    "message_send": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "message_server", "line", "condition", "after", "deadline"],
+      "properties": {
+        "target": {"type": "string", "minLength": 1},
+        "message_server": {"type": "string", "minLength": 1},
+        "line": {"type": "integer", "minimum": 1},
+        "condition": {"type": ["string", "null"]},
+        "after": {"type": ["string", "null"]},
+        "deadline": {"type": ["string", "null"]}
+      }
+    },
+    "method_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["constructor", "message_server", "helper_method"]},
+        "line": {"type": "integer", "minimum": 1},
+        "parameters": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/parameter"}
+        },
+        "priority": {"type": ["integer", "null"]},
+        "state_writes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/state_write"}
+        },
+        "return_type": {"type": "string", "minLength": 1},
+        "inline_assertions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/inline_assertion"}
+        },
+        "behavioral_summary": {"type": "string", "minLength": 1},
+        "state_updates": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/state_update"}
+        },
+        "messages_sent": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/message_send"}
+        }
+      },
+      "required": ["name", "kind", "line", "parameters", "priority", "state_writes"]
+    }
+  },
   "properties": {
     "schema_version": {
       "const": "1.0"
+    },
+    "extraction_mode": {
+      "enum": ["deterministic", "hybrid_agentic"]
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "line_count": {
-          "type": "integer",
-          "minimum": 1
-        }
+        "path": {"type": "string", "minLength": 1},
+        "line_count": {"type": "integer", "minimum": 1}
       },
-      "required": [
-        "path",
-        "line_count"
-      ]
+      "required": ["path", "line_count"]
     },
     "environment_constants": {
       "type": "array",
@@ -32,29 +161,15 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "type": {
-            "type": "string",
-            "minLength": 1
-          },
-          "expression": {
-            "type": "string",
-            "minLength": 1
-          },
-          "line": {
-            "type": "integer",
-            "minimum": 1
-          }
+          "name": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "minLength": 1},
+          "expression": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "source_comment": {"$ref": "#/$defs/source_comment"},
+          "semantic_description": {"type": "string", "minLength": 1},
+          "comment_unit_evidence": {"$ref": "#/$defs/comment_unit_evidence"}
         },
-        "required": [
-          "name",
-          "type",
-          "expression",
-          "line"
-        ]
+        "required": ["name", "type", "expression", "line"]
       }
     },
     "reactive_classes": {
@@ -64,54 +179,13 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "queue_size_expression": {
-            "type": "string",
-            "minLength": 1
-          },
-          "line": {
-            "type": "integer",
-            "minimum": 1
-          },
+          "name": {"type": "string", "minLength": 1},
+          "queue_size_expression": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "semantic_role": {"type": "string", "minLength": 1},
           "known_rebecs": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "type": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "array_dimensions": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "declaration_initializer": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "required": [
-                "name",
-                "type",
-                "array_dimensions"
-              ]
-            }
+            "items": {"$ref": "#/$defs/parameter"}
           },
           "state_variables": {
             "type": "array",
@@ -119,29 +193,14 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "type": {
-                  "type": "string",
-                  "minLength": 1
-                },
+                "name": {"type": "string", "minLength": 1},
+                "type": {"type": "string", "minLength": 1},
                 "array_dimensions": {
                   "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
+                  "items": {"type": "string", "minLength": 1}
                 },
-                "line": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "declaration_initializer": {
-                  "type": "string",
-                  "minLength": 1
-                },
+                "line": {"type": "integer", "minimum": 1},
+                "declaration_initializer": {"type": "string", "minLength": 1},
                 "unit_evidence": {
                   "type": "object",
                   "additionalProperties": false,
@@ -153,18 +212,20 @@
                     "quantity": {"type": ["string", "null"]}
                   }
                 },
+                "source_comment": {"$ref": "#/$defs/source_comment"},
+                "semantic_description": {"type": "string", "minLength": 1},
+                "comment_unit_evidence": {"$ref": "#/$defs/comment_unit_evidence"},
+                "behavioral_summary": {"type": "string", "minLength": 1},
+                "updated_by": {
+                  "type": "array",
+                  "items": {"$ref": "#/$defs/variable_update_site"}
+                },
                 "constructor_initialization": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
-                    "expression": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "line": {
-                      "type": "integer",
-                      "minimum": 1
-                    },
+                    "expression": {"type": "string", "minLength": 1},
+                    "line": {"type": "integer", "minimum": 1},
                     "per_instance": {
                       "type": "object",
                       "additionalProperties": {
@@ -173,365 +234,39 @@
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
-                              "resolved": {
-                                "const": true
-                              },
-                              "value": {
-                                "type": [
-                                  "string",
-                                  "number",
-                                  "boolean"
-                                ]
-                              }
+                              "resolved": {"const": true},
+                              "value": {"type": ["string", "number", "boolean"]}
                             },
-                            "required": [
-                              "resolved",
-                              "value"
-                            ]
+                            "required": ["resolved", "value"]
                           },
                           {
                             "type": "object",
                             "additionalProperties": false,
                             "properties": {
-                              "resolved": {
-                                "const": false
-                              },
-                              "expression": {
-                                "type": "string",
-                                "minLength": 1
-                              }
+                              "resolved": {"const": false},
+                              "expression": {"type": "string", "minLength": 1}
                             },
-                            "required": [
-                              "resolved",
-                              "expression"
-                            ]
+                            "required": ["resolved", "expression"]
                           }
                         ]
                       }
                     }
                   },
-                  "required": [
-                    "expression",
-                    "line",
-                    "per_instance"
-                  ]
+                  "required": ["expression", "line", "per_instance"]
                 }
               },
-              "required": [
-                "name",
-                "type",
-                "array_dimensions",
-                "line"
-              ]
+              "required": ["name", "type", "array_dimensions", "line"]
             }
           },
           "constructor": {
             "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "kind": {
-                    "enum": [
-                      "constructor",
-                      "message_server",
-                      "helper_method"
-                    ]
-                  },
-                  "line": {
-                    "type": "integer",
-                    "minimum": 1
-                  },
-                  "parameters": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "name": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "type": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "array_dimensions": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "minLength": 1
-                          }
-                        },
-                        "line": {
-                          "type": "integer",
-                          "minimum": 1
-                        },
-                        "declaration_initializer": {
-                          "type": "string",
-                          "minLength": 1
-                        }
-                      },
-                      "required": [
-                        "name",
-                        "type",
-                        "array_dimensions"
-                      ]
-                    }
-                  },
-                  "priority": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
-                  },
-                  "state_writes": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "variable": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "count": {
-                          "type": "integer",
-                          "minimum": 1
-                        },
-                        "lines": {
-                          "type": "array",
-                          "items": {
-                            "type": "integer",
-                            "minimum": 1
-                          }
-                        },
-                        "operators": {
-                          "type": "array",
-                          "items": {
-                            "enum": [
-                              "=",
-                              "+=",
-                              "-=",
-                              "*=",
-                              "/=",
-                              "%=",
-                              "++",
-                              "--"
-                            ]
-                          }
-                        }
-                      },
-                      "required": [
-                        "variable",
-                        "count",
-                        "lines",
-                        "operators"
-                      ]
-                    }
-                  },
-                  "return_type": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "inline_assertions": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "additionalProperties": false,
-                      "properties": {
-                        "line": {
-                          "type": "integer",
-                          "minimum": 1
-                        },
-                        "condition": {
-                          "type": "string",
-                          "minLength": 1
-                        },
-                        "message": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "line",
-                        "condition",
-                        "message"
-                      ]
-                    }
-                  }
-                },
-                "required": [
-                  "name",
-                  "kind",
-                  "line",
-                  "parameters",
-                  "priority",
-                  "state_writes"
-                ]
-              }
+              {"type": "null"},
+              {"$ref": "#/$defs/method_record"}
             ]
           },
           "message_servers": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "kind": {
-                  "enum": [
-                    "constructor",
-                    "message_server",
-                    "helper_method"
-                  ]
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "parameters": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "name": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "type": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "array_dimensions": {
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "minLength": 1
-                        }
-                      },
-                      "line": {
-                        "type": "integer",
-                        "minimum": 1
-                      },
-                      "declaration_initializer": {
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    },
-                    "required": [
-                      "name",
-                      "type",
-                      "array_dimensions"
-                    ]
-                  }
-                },
-                "priority": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ]
-                },
-                "state_writes": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "variable": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "count": {
-                        "type": "integer",
-                        "minimum": 1
-                      },
-                      "lines": {
-                        "type": "array",
-                        "items": {
-                          "type": "integer",
-                          "minimum": 1
-                        }
-                      },
-                      "operators": {
-                        "type": "array",
-                        "items": {
-                          "enum": [
-                            "=",
-                            "+=",
-                            "-=",
-                            "*=",
-                            "/=",
-                            "%=",
-                            "++",
-                            "--"
-                          ]
-                        }
-                      }
-                    },
-                    "required": [
-                      "variable",
-                      "count",
-                      "lines",
-                      "operators"
-                    ]
-                  }
-                },
-                "return_type": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "inline_assertions": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "line": {
-                        "type": "integer",
-                        "minimum": 1
-                      },
-                      "condition": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "message": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "line",
-                      "condition",
-                      "message"
-                    ]
-                  }
-                }
-              },
-              "required": [
-                "name",
-                "kind",
-                "line",
-                "parameters",
-                "priority",
-                "state_writes"
-              ]
-            }
+            "items": {"$ref": "#/$defs/method_record"}
           },
           "helper_methods": {
             "type": "array",
@@ -539,55 +274,19 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "name": {
-                  "type": "string",
-                  "minLength": 1
-                },
-                "line": {
-                  "type": "integer",
-                  "minimum": 1
-                },
+                "name": {"type": "string", "minLength": 1},
+                "line": {"type": "integer", "minimum": 1},
                 "state_writes": {
                   "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1
-                  }
+                  "items": {"type": "string", "minLength": 1}
                 },
                 "inline_assertions": {
                   "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "line": {
-                        "type": "integer",
-                        "minimum": 1
-                      },
-                      "condition": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "message": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
-                      }
-                    },
-                    "required": [
-                      "line",
-                      "condition",
-                      "message"
-                    ]
-                  }
-                }
+                  "items": {"$ref": "#/$defs/inline_assertion"}
+                },
+                "behavioral_summary": {"type": "string", "minLength": 1}
               },
-              "required": [
-                "name",
-                "line",
-                "state_writes"
-              ]
+              "required": ["name", "line", "state_writes"]
             }
           }
         },
@@ -609,37 +308,19 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "class": {
-            "type": "string",
-            "minLength": 1
-          },
-          "priority": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
+          "name": {"type": "string", "minLength": 1},
+          "class": {"type": "string", "minLength": 1},
+          "priority": {"type": ["integer", "null"]},
           "known_rebec_bindings": {
             "type": "object",
-            "additionalProperties": {
-              "type": "string",
-              "minLength": 1
-            }
+            "additionalProperties": {"type": "string", "minLength": 1}
           },
           "constructor_arguments": {
             "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "additionalProperties": {"type": "string"}
           },
-          "line": {
-            "type": "integer",
-            "minimum": 1
-          }
+          "line": {"type": "integer", "minimum": 1},
+          "semantic_role": {"type": "string", "minLength": 1}
         },
         "required": [
           "name",
@@ -651,34 +332,38 @@
         ]
       }
     },
+    "actor_interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from_class", "to_class", "via_known_rebec", "message_server", "method", "line", "description"],
+        "properties": {
+          "from_class": {"type": "string", "minLength": 1},
+          "to_class": {"type": "string", "minLength": 1},
+          "via_known_rebec": {"type": "string", "minLength": 1},
+          "message_server": {"type": "string", "minLength": 1},
+          "method": {"type": "string", "minLength": 1},
+          "line": {"type": "integer", "minimum": 1},
+          "timing": {"type": ["string", "null"]},
+          "description": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "behavioral_assumptions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
     "summary": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "reactive_classes": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "instances": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "state_variables": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "message_servers": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "helper_methods": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "env_constants": {
-          "type": "integer",
-          "minimum": 0
-        }
+        "reactive_classes": {"type": "integer", "minimum": 0},
+        "instances": {"type": "integer", "minimum": 0},
+        "state_variables": {"type": "integer", "minimum": 0},
+        "message_servers": {"type": "integer", "minimum": 0},
+        "helper_methods": {"type": "integer", "minimum": 0},
+        "env_constants": {"type": "integer", "minimum": 0}
       },
       "required": [
         "reactive_classes",
@@ -691,9 +376,7 @@
     },
     "limitations": {
       "type": "array",
-      "items": {
-        "type": "string"
-      }
+      "items": {"type": "string"}
     }
   },
   "required": [

@@ -26,6 +26,7 @@ from verification import verify_gate
 
 LLM = {
     'colreg_extraction': ('colreg_extractor', 'colreg-extractor.schema.json'),
+    'rebeca_extraction': ('rebeca_extractor', 'rebeca_extraction.schema.json'),
     'binding': ('semantic_binding_agent', 'semantic-binding.schema.json'),
     'synthesis': ('synthesis_agent', 'synthesis.schema.json'),
 }
@@ -122,15 +123,14 @@ class Coordinator:
         if stage == 'verification' and self.scenario:
             return (ROOT / 'verification/scenario_coverage.py', ROOT / 'verification/verify_gate.py')
         unit_rules = ROOT / 'scripts/binding/units.py'
-        if stage == 'rebeca_extraction':
-            return (ROOT / 'scripts/extraction/rebeca_extractor.py', ROOT / 'schemas/rebeca_extraction.schema.json',
-                    unit_rules)
         if stage in LLM:
             agent, contract = LLM[stage]
             paths = (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
-            if stage == 'binding':
+            if stage == 'rebeca_extraction':
+                paths += (ROOT / 'scripts/extraction/rebeca_extractor.py', unit_rules)
+            elif stage == 'binding':
                 paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules)
-            if stage == 'synthesis':
+            elif stage == 'synthesis':
                 paths += (unit_rules,)
                 paths += tuple(ROOT / 'scripts/synthesis' / name for name in
                                ('synthesis.py', 'refinement.py', 'atomic_property.py'))
@@ -205,6 +205,10 @@ class Coordinator:
         response.unlink(missing_ok=True)
         if stage == 'colreg_extraction':
             data = {'rule_id': self.agent_id, 'colreg_input': str(self.colreg), 'output_file': str(response)}
+        elif stage == 'rebeca_extraction':
+            prepared = self.managed('rebeca_extraction', rebeca_extractor._main,
+                                    ['--input', str(self.model), '--prepare-only'], expected=tracked)
+            data = read(prepared['request'])
         elif stage == 'binding':
             colreg, rebeca = map(read, paths)
             binding.validate_inputs(colreg, rebeca)
@@ -246,6 +250,9 @@ class Coordinator:
                     raise ValueError('Extraction inputs changed after the LLM request')
                 self.validate_colreg(read(response))
                 attempt.publish({'colreg_extraction.json': response}, transient_inputs=[response])
+        elif stage == 'rebeca_extraction':
+            self.managed(stage, rebeca_extractor._main,
+                         ['--input', str(self.model), '--response', str(response)], expected=expected)
         elif stage == 'binding':
             self.managed(stage, binding._main, ['--response', str(response)], expected=expected)
         else:
@@ -266,7 +273,16 @@ class Coordinator:
         if stage == 'colreg_extraction':
             return self.validate_colreg(read(folder / 'colreg_extraction.json'))
         if stage == 'rebeca_extraction':
-            return validate(read(folder / 'rebeca_extraction.json'), schema('rebeca_extraction.schema.json'))
+            payload = read(folder / 'rebeca_extraction.json')
+            rebeca_schema = schema('rebeca_extraction.schema.json')
+            validate(payload, rebeca_schema)
+            if not scratch:
+                text = self.model.read_text(encoding='utf-8-sig')
+                if payload.get('extraction_mode') == 'hybrid_agentic':
+                    rebeca_extractor.validate_agent_response(payload, text, self.model.as_posix(), rebeca_schema)
+                else:
+                    rebeca_extractor.structural_core_matches(payload, rebeca_extractor.parse_model(text, self.model.as_posix()))
+            return
         if stage == 'binding':
             # The binding runner already validates responses before writing.
             if not scratch:
@@ -278,10 +294,10 @@ class Coordinator:
             response = read(output / 'response.json')
             report = read(output / 'report.json')
             if not scratch:
-                colreg, bound = map(read, self.stage_inputs(stage)[:2])
+                colreg, bound, rebeca_model = map(read, self.stage_inputs(stage)[:3])
                 source = self.model.read_bytes()
                 options = {'scenario_spec': read(self.scenario), 'regulation': self.colreg.read_bytes()} if self.scenario else {}
-                request, model = synthesis.prepare(colreg, bound, source, **options)
+                request, model = synthesis.prepare(colreg, bound, source, rebeca=rebeca_model, **options)
                 generated = synthesis.validate_response(response, request, model)
                 result, patches, introduced = synthesis.materialize_model(source, request, response, generated)
                 if (result != (output / 'model.rebeca').read_bytes() or patches != read(output / 'patches.json')
@@ -441,9 +457,6 @@ class Coordinator:
                     self.validate_output(stage, self.exp.folder)
                 elif stage in LLM:
                     return self.request(stage)
-                elif stage == 'rebeca_extraction':
-                    self.managed(stage, rebeca_extractor._main, ['--input', str(self.model)])
-                    status = 'executed'
                 else:
                     scenario_options = (['--scenario-plan', str(self.exp.folder / 'synthesis/scenario.json')]
                                         if self.scenario else [])

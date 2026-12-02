@@ -9,6 +9,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import argparse
+import copy
 import difflib
 import json
 import os
@@ -31,10 +32,10 @@ from scripts.utilities import token_usage
 
 try:
     from .apply_model_patches import apply_patches, digest
-    from scripts.extraction.rebeca_extractor import mask_source, matching, parse_model
+    from scripts.extraction.rebeca_extractor import mask_source, matching, parse_model, structural_core_matches
 except ImportError:
     from apply_model_patches import apply_patches, digest
-    from scripts.extraction.rebeca_extractor import mask_source, matching, parse_model
+    from scripts.extraction.rebeca_extractor import mask_source, matching, parse_model, structural_core_matches
 
 ROOT = Path(__file__).resolve().parents[2]
 ID = r'[A-Za-z_][A-Za-z_0-9]*'
@@ -425,8 +426,13 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
     return warning + 'property {\n' + defines + '  Assertion {\n' + '\n'.join(assertions) + '\n  }\n}\n'
 
 
-def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None):
-    model = parse_model(source.decode('utf-8'), '<input>')
+def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None, rebeca=None):
+    parsed = parse_model(source.decode('utf-8'), '<input>')
+    if rebeca is not None:
+        structural_core_matches(rebeca, parsed)
+        model = copy.deepcopy(rebeca)
+    else:
+        model = parsed
     if any(r.get('refinement') is not None for r in binding['unresolved_concepts']):
         validate_binding(binding, colreg, model)
     candidates, rejected = plan_refinements(colreg, binding, model, source)
@@ -720,14 +726,13 @@ def _main(argv=None):
         if colreg['status'] != 'ok':
             raise ValueError('COLREG extraction is not successful')
         source = args.model.read_bytes()
-        request, model = prepare(colreg, binding, source, scenario_spec=load(args.scenario) if args.scenario else None,
-                                 regulation=args.regulation.read_bytes() if args.regulation else None)
+        saved_model = None
         if args.rebeca:
             saved_model = load(args.rebeca)
             jsonschema.validate(saved_model, load(ROOT / 'schemas/rebeca_extraction.schema.json'))
-            for key in ('schema_version', 'reactive_classes', 'instances', 'environment_constants'):
-                if saved_model[key] != model[key]:
-                    raise ValueError(f'Saved Rebeca extraction differs from original model: {key}')
+        request, model = prepare(colreg, binding, source, scenario_spec=load(args.scenario) if args.scenario else None,
+                                 regulation=args.regulation.read_bytes() if args.regulation else None,
+                                 rebeca=saved_model)
         request['input_provenance'] = {str(path): digest(path.read_bytes()) for path in
                                        [args.colreg, args.binding, args.model] + ([args.rebeca] if args.rebeca else [])}
         # All preflight checks precede provider invocation and artifact creation.

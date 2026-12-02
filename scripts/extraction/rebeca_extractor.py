@@ -13,6 +13,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -20,6 +21,9 @@ from pathlib import Path
 from typing import Any
 
 from scripts.binding.units import NUMERIC, evidence_from_line
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_PATH = ROOT / "schemas" / "rebeca_extraction.schema.json"
 
 ID = r"[A-Za-z_]\w*"
 DECL = re.compile(rf"^\s*(?P<type>{ID})(?P<dims>(?:\s*\[[^\]]*\])*)\s+(?P<names>.+?)\s*$", re.S)
@@ -464,24 +468,352 @@ def parse_model(text: str, input_path: str) -> dict[str, Any]:
     }
 
 
+def _line_comment_fragment(raw_line: str, clean_line: str) -> str | None:
+    """Extract comment characters from a single source line using mask_source diff."""
+    if raw_line == clean_line:
+        return None
+    spans: list[str] = []
+    start: int | None = None
+    for idx, (raw_ch, clean_ch) in enumerate(zip(raw_line, clean_line)):
+        if raw_ch != clean_ch:
+            if start is None:
+                start = idx
+        elif start is not None:
+            piece = raw_line[start:idx].strip()
+            if piece:
+                spans.append(piece)
+            start = None
+    if start is not None:
+        piece = raw_line[start:].strip()
+        if piece:
+            spans.append(piece)
+    return " ".join(spans) if spans else None
+
+
+def _comments_for_line(source_lines: list[str], clean_lines: list[str], line_num: int) -> dict[str, Any]:
+    """Collect inline and immediately preceding pure-comment lines for a 1-based line."""
+    inline = None
+    if 1 <= line_num <= len(source_lines):
+        frag = _line_comment_fragment(source_lines[line_num - 1], clean_lines[line_num - 1])
+        if frag:
+            inline = {"line": line_num, "quote": frag}
+    preceding: list[dict[str, Any]] = []
+    idx = line_num - 1
+    while idx >= 1:
+        if clean_lines[idx - 1].strip():
+            break
+        frag = _line_comment_fragment(source_lines[idx - 1], clean_lines[idx - 1])
+        if not frag:
+            break
+        preceding.append({"line": idx, "quote": frag})
+        idx -= 1
+    preceding.reverse()
+    return {"preceding_comments": preceding, "inline_comment": inline}
+
+
+def _numbered_lines(source_lines: list[str], start_line: int, end_line: int) -> list[str]:
+    return [
+        f"L{line_no}: {source_lines[line_no - 1]}"
+        for line_no in range(max(1, start_line), min(len(source_lines), end_line) + 1)
+        if source_lines[line_no - 1].strip()
+    ]
+
+
+def extract_source_context(text: str, skeleton: dict[str, Any]) -> dict[str, Any]:
+    """Extract raw comments and line-numbered method/main slices for hybrid agentic analysis."""
+    clean, structure = mask_source(text)
+    source_lines = text.splitlines()
+    clean_lines = clean.splitlines()
+
+    env_contexts = []
+    for env_item in skeleton["environment_constants"]:
+        line_no = env_item["line"]
+        comments = _comments_for_line(source_lines, clean_lines, line_no)
+        env_contexts.append({
+            "name": env_item["name"],
+            "line": line_no,
+            "raw_line": source_lines[line_no - 1].strip() if 1 <= line_no <= len(source_lines) else "",
+            **comments,
+        })
+
+    class_blocks: dict[str, tuple[int, int, list[dict[str, Any]]]] = {}
+    last_end = 0
+    for cm in re.finditer(rf"\breactiveclass\s+({ID})\s*\(\s*([^)]*)\s*\)\s*\{{", structure):
+        if cm.start() < last_end:
+            continue
+        copen = structure.find("{", cm.start(), cm.end())
+        cend = matching(structure, copen, "{", "}")
+        last_end = cend + 1
+        children = find_top_level_blocks(clean, structure, copen + 1, cend)
+        class_blocks[cm.group(1)] = (copen, cend, children)
+
+    class_contexts = []
+    for cls in skeleton["reactive_classes"]:
+        cls_comments = _comments_for_line(source_lines, clean_lines, cls["line"])
+        statevar_contexts = []
+        for var in cls["state_variables"]:
+            line_no = var["line"]
+            comments = _comments_for_line(source_lines, clean_lines, line_no)
+            statevar_contexts.append({
+                "name": var["name"],
+                "line": line_no,
+                "raw_line": source_lines[line_no - 1].strip() if 1 <= line_no <= len(source_lines) else "",
+                **comments,
+            })
+        method_sources = []
+        _, _, children = class_blocks[cls["name"]]
+        for member in children:
+            head = simplified(member["header"])
+            if head in ("knownrebecs", "statevars"):
+                continue
+            h = HEADER.fullmatch(head)
+            if not h:
+                continue
+            mname = h.group("name")
+            mkind = "message_server" if h.group("msgsrv") else "constructor" if mname == cls["name"] else "helper_method"
+            s_line = at_line(text, member["header_start"])
+            e_line = at_line(text, member["end"])
+            method_sources.append({
+                "name": mname,
+                "kind": mkind,
+                "start_line": s_line,
+                "end_line": e_line,
+                "lines": _numbered_lines(source_lines, s_line, e_line),
+            })
+        class_contexts.append({
+            "name": cls["name"],
+            "line": cls["line"],
+            "preceding_comments": cls_comments["preceding_comments"],
+            "statevar_contexts": statevar_contexts,
+            "method_sources": method_sources,
+        })
+
+    mains = list(re.finditer(r"\bmain\s*\{", structure))
+    main_start = structure.find("{", mains[0].start(), mains[0].end())
+    main_end = matching(structure, main_start, "{", "}")
+    main_start_line = at_line(text, mains[0].start())
+    main_end_line = at_line(text, main_end)
+    return {
+        "env_contexts": env_contexts,
+        "class_contexts": class_contexts,
+        "main_context": {
+            "start_line": main_start_line,
+            "end_line": main_end_line,
+            "lines": _numbered_lines(source_lines, main_start_line, main_end_line),
+        },
+    }
+
+
+def prepare(text: str, input_path: str, *, model_sha256: str | None = None) -> dict[str, Any]:
+    """Build a bounded hybrid-extraction request containing skeleton + source context."""
+    skeleton = parse_model(text, input_path)
+    return {
+        "schema_version": "1.0",
+        "model_path": input_path,
+        "model_sha256": model_sha256 or hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        "structural_skeleton": skeleton,
+        "source_context": extract_source_context(text, skeleton),
+    }
+
+
+def _subset(record: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    return {k: record[k] for k in keys if k in record}
+
+
+def structural_core_matches(candidate: dict[str, Any], expected: dict[str, Any]) -> None:
+    """Verify candidate preserves every deterministic structural fact from parse_model."""
+    if candidate.get("schema_version") != expected["schema_version"]:
+        raise ExtractionError("Rebeca extraction schema_version mismatch")
+    if candidate.get("source", {}).get("line_count") != expected["source"]["line_count"]:
+        raise ExtractionError("Rebeca extraction source.line_count differs from model")
+    if candidate.get("summary") != expected["summary"]:
+        raise ExtractionError("Rebeca extraction summary differs from model")
+
+    env_keys = ("name", "type", "expression", "line")
+    cand_env = candidate.get("environment_constants", [])
+    exp_env = expected["environment_constants"]
+    if len(cand_env) != len(exp_env) or any(_subset(c, env_keys) != _subset(e, env_keys) for c, e in zip(cand_env, exp_env)):
+        raise ExtractionError("Rebeca extraction environment_constants differ from model")
+
+    inst_keys = ("name", "class", "priority", "known_rebec_bindings", "constructor_arguments", "line")
+    cand_inst = candidate.get("instances", [])
+    exp_inst = expected["instances"]
+    if len(cand_inst) != len(exp_inst) or any(_subset(c, inst_keys) != _subset(e, inst_keys) for c, e in zip(cand_inst, exp_inst)):
+        raise ExtractionError("Rebeca extraction instances differ from model")
+
+    cand_classes = candidate.get("reactive_classes", [])
+    exp_classes = expected["reactive_classes"]
+    if len(cand_classes) != len(exp_classes):
+        raise ExtractionError("Rebeca extraction reactive_classes count differs from model")
+    var_keys = ("name", "type", "array_dimensions", "line", "declaration_initializer", "unit_evidence", "constructor_initialization")
+    method_keys = ("name", "kind", "line", "parameters", "priority", "state_writes", "return_type", "inline_assertions")
+    helper_keys = ("name", "line", "state_writes", "inline_assertions")
+    for cc, ec in zip(cand_classes, exp_classes):
+        for k in ("name", "queue_size_expression", "line", "known_rebecs"):
+            if cc.get(k) != ec[k]:
+                raise ExtractionError(f"Rebeca extraction class {ec['name']} disagrees on {k}")
+        if len(cc.get("state_variables", [])) != len(ec["state_variables"]) or any(
+            _subset(cv, var_keys) != _subset(ev, var_keys)
+            for cv, ev in zip(cc["state_variables"], ec["state_variables"])
+        ):
+            raise ExtractionError(f"Rebeca extraction state_variables differ in {ec['name']}")
+        if (cc.get("constructor") is None) != (ec["constructor"] is None):
+            raise ExtractionError(f"Rebeca extraction constructor presence differs in {ec['name']}")
+        if ec["constructor"] is not None and _subset(cc["constructor"], method_keys) != _subset(ec["constructor"], method_keys):
+            raise ExtractionError(f"Rebeca extraction constructor differs in {ec['name']}")
+        if len(cc.get("message_servers", [])) != len(ec["message_servers"]) or any(
+            _subset(cm, method_keys) != _subset(em, method_keys)
+            for cm, em in zip(cc["message_servers"], ec["message_servers"])
+        ):
+            raise ExtractionError(f"Rebeca extraction message_servers differ in {ec['name']}")
+        if len(cc.get("helper_methods", [])) != len(ec["helper_methods"]) or any(
+            _subset(ch, helper_keys) != _subset(eh, helper_keys)
+            for ch, eh in zip(cc["helper_methods"], ec["helper_methods"])
+        ):
+            raise ExtractionError(f"Rebeca extraction helper_methods differ in {ec['name']}")
+
+
+def validate_agent_response(
+    response: dict[str, Any],
+    text: str,
+    input_path: str,
+    schema: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Validate an agentic Rebeca extraction against schema, parse_model, and source lines."""
+    from jsonschema import Draft202012Validator, ValidationError
+
+    loaded_schema = schema if schema is not None else json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        Draft202012Validator(loaded_schema).validate(response)
+    except ValidationError as exc:
+        raise ExtractionError(f"Rebeca extraction schema mismatch: {exc.message}") from exc
+
+    if response.get("extraction_mode") != "hybrid_agentic":
+        raise ExtractionError("Agentic Rebeca extraction must set extraction_mode='hybrid_agentic'")
+
+    expected = parse_model(text, input_path)
+    structural_core_matches(response, expected)
+
+    source_lines = text.splitlines()
+    total_lines = len(source_lines)
+
+    def check_line(line_no: int, label: str) -> None:
+        if not (1 <= line_no <= total_lines):
+            raise ExtractionError(f"Out-of-range line {line_no} in {label}")
+
+    def check_quote(record: dict[str, Any], label: str) -> None:
+        line_no = record["line"]
+        check_line(line_no, label)
+        if record["quote"] not in source_lines[line_no - 1]:
+            raise ExtractionError(f"Unverified source quote at line {line_no} in {label}")
+
+    for env_item in response["environment_constants"]:
+        if "source_comment" in env_item:
+            check_quote(env_item["source_comment"], f"env:{env_item['name']}.source_comment")
+        if "comment_unit_evidence" in env_item:
+            check_quote(env_item["comment_unit_evidence"], f"env:{env_item['name']}.comment_unit_evidence")
+
+    class_map: dict[str, dict[str, Any]] = {}
+    for cls in response["reactive_classes"]:
+        class_map[cls["name"]] = cls
+        state_names = {v["name"] for v in cls["state_variables"]}
+        known_names = {k["name"]: k["type"] for k in cls["known_rebecs"]}
+        methods: dict[tuple[str, str], dict[str, Any]] = {}
+        if cls["constructor"] is not None:
+            methods[(cls["constructor"]["name"], "constructor")] = cls["constructor"]
+        for ms in cls["message_servers"]:
+            methods[(ms["name"], "message_server")] = ms
+        for hm in cls["helper_methods"]:
+            methods[(hm["name"], "helper_method")] = hm
+
+        for var in cls["state_variables"]:
+            if "source_comment" in var:
+                check_quote(var["source_comment"], f"{cls['name']}.{var['name']}.source_comment")
+            if "comment_unit_evidence" in var:
+                check_quote(var["comment_unit_evidence"], f"{cls['name']}.{var['name']}.comment_unit_evidence")
+            for upd in var.get("updated_by", []):
+                check_line(upd["line"], f"{cls['name']}.{var['name']}.updated_by")
+                if (upd["method"], upd["kind"]) not in methods:
+                    raise ExtractionError(
+                        f"Unknown method {upd['method']} ({upd['kind']}) in {cls['name']}.{var['name']}.updated_by"
+                    )
+
+        for method in [*( [cls["constructor"]] if cls["constructor"] else [] ), *cls["message_servers"]]:
+            for su in method.get("state_updates", []):
+                check_line(su["line"], f"{cls['name']}.{method['name']}.state_updates")
+                if su["variable"] not in state_names:
+                    raise ExtractionError(
+                        f"Unknown state variable '{su['variable']}' in {cls['name']}.{method['name']}.state_updates"
+                    )
+            for msg in method.get("messages_sent", []):
+                check_line(msg["line"], f"{cls['name']}.{method['name']}.messages_sent")
+                target = msg["target"]
+                if target != "self" and target not in known_names:
+                    raise ExtractionError(
+                        f"Unknown message target '{target}' in {cls['name']}.{method['name']}.messages_sent"
+                    )
+
+    for inter in response.get("actor_interactions", []):
+        check_line(inter["line"], "actor_interactions")
+        if inter["from_class"] not in class_map or inter["to_class"] not in class_map:
+            raise ExtractionError("Unknown class in actor_interactions")
+        from_cls = class_map[inter["from_class"]]
+        to_cls = class_map[inter["to_class"]]
+        via = inter["via_known_rebec"]
+        if via == "self":
+            if inter["from_class"] != inter["to_class"]:
+                raise ExtractionError("Self actor_interaction must target the same class")
+        else:
+            known = {k["name"]: k["type"] for k in from_cls["known_rebecs"]}
+            if known.get(via) != inter["to_class"]:
+                raise ExtractionError(f"Invalid knownrebec '{via}' for {inter['from_class']} -> {inter['to_class']}")
+        caller_names = {
+            *( [from_cls["constructor"]["name"]] if from_cls["constructor"] else [] ),
+            *( m["name"] for m in from_cls["message_servers"] ),
+            *( h["name"] for h in from_cls["helper_methods"] ),
+        }
+        if inter["method"] not in caller_names:
+            raise ExtractionError(f"Unknown caller method '{inter['method']}' in actor_interactions")
+        if inter["message_server"] not in {m["name"] for m in to_cls["message_servers"]}:
+            raise ExtractionError(f"Unknown target message_server '{inter['message_server']}' in actor_interactions")
+
+    return response
+
+
 def _main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Extract a compact structural JSON snapshot from a Rebeca model (no LLM or dependencies).")
+    ap = argparse.ArgumentParser(description="Extract a structural and behavioral JSON snapshot from a Rebeca model.")
     ap.add_argument("--input", required=True, type=Path, help="Path to the source .rebeca file")
     ap.add_argument("--output", required=True, type=Path, help="JSON output path")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--prepare-only", action="store_true", help="Write a bounded hybrid-extraction request without running an LLM")
+    mode.add_argument("--response", type=Path, help="Validate and emit an agentic Rebeca extraction response")
     args = ap.parse_args(argv)
     try:
         if not args.input.is_file():
             raise ExtractionError(f"Input file does not exist: {args.input}")
-        text = args.input.read_text(encoding="utf-8-sig")
-        data = parse_model(text, args.input.as_posix())
+        raw_bytes = args.input.read_bytes()
+        text = raw_bytes.decode("utf-8-sig")
         if (args.output.resolve() == args.input.resolve()
                 or (args.output.exists() and args.output.samefile(args.input))):
             raise ExtractionError("Output would overwrite the source model")
+        if args.prepare_only:
+            request = prepare(text, args.input.as_posix(), model_sha256=hashlib.sha256(raw_bytes).hexdigest())
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(request, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(json.dumps({"status": "prepared", "request": str(args.output), **request["structural_skeleton"]["summary"]}))
+            return 0
+        if args.response is not None:
+            if not args.response.is_file():
+                raise ExtractionError(f"Response file does not exist: {args.response}")
+            response_data = json.loads(args.response.read_text(encoding="utf-8"))
+            data = validate_agent_response(response_data, text, args.input.as_posix())
+        else:
+            data = parse_model(text, args.input.as_posix())
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({"status": "ok", "output": str(args.output), **data["summary"]}))
         return 0
-    except (OSError, ExtractionError) as exc:
+    except (OSError, json.JSONDecodeError, ExtractionError) as exc:
         print(json.dumps({"status": "error", "message": str(exc)}), file=sys.stderr)
         return 1
 

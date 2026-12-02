@@ -62,18 +62,36 @@ def validate_inputs(colreg, rebeca):
 
 def compact_inventory(rebeca):
     # Preserve array indexes for JSON-pointer evidence; omit redundant method,
-    # environment, source-path, line-count, and summary data, not candidate fields.
-    return {
+    # environment, source-path, line-count, and summary data, while passing
+    # agent-extracted variable semantics, comments, unit clues, and behavior.
+    var_fields = (
+        'name', 'type', 'array_dimensions', 'constructor_initialization',
+        'unit_evidence', 'source_comment', 'semantic_description',
+        'comment_unit_evidence', 'behavioral_summary', 'updated_by',
+    )
+    payload = {
         'reactive_classes': [
-            {'name': c['name'], 'state_variables': [
-                {k: v[k] for k in ('name', 'type', 'array_dimensions',
-                                   'constructor_initialization', 'unit_evidence') if k in v}
-                for v in c['state_variables']]}
-            for c in rebeca['reactive_classes']],
-        'instances': [{k: i[k] for k in ('name', 'class', 'known_rebec_bindings',
-                                        'constructor_arguments')} for i in rebeca['instances']],
+            {
+                'name': c['name'],
+                **({'semantic_role': c['semantic_role']} if 'semantic_role' in c else {}),
+                'state_variables': [
+                    {k: v[k] for k in var_fields if k in v}
+                    for v in c['state_variables']
+                ],
+            }
+            for c in rebeca['reactive_classes']
+        ],
+        'instances': [
+            {k: i[k] for k in ('name', 'class', 'known_rebec_bindings',
+                               'constructor_arguments', 'semantic_role') if k in i}
+            for i in rebeca['instances']
+        ],
         'limitations': rebeca['limitations'],
     }
+    for key in ('actor_interactions', 'behavioral_assumptions'):
+        if rebeca.get(key):
+            payload[key] = rebeca[key]
+    return payload
 
 
 def expected_keys(colreg):
