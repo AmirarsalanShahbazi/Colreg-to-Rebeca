@@ -21,6 +21,7 @@ from time import perf_counter
 from jsonschema import Draft202012Validator
 
 from scripts.binding.units import binding_assessments
+from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
 from scripts.utilities import token_usage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,9 +32,8 @@ def read_json(path):
 
 
 def validate_inputs(colreg, rebeca):
-    for value, filename in [(colreg, 'colreg-extractor.schema.json'),
-                            (rebeca, 'rebeca_extraction.schema.json')]:
-        Draft202012Validator(read_json(ROOT / 'schemas' / filename)).validate(value)
+    Draft202012Validator(read_json(ROOT / 'schemas/colreg-extractor.schema.json')).validate(colreg)
+    validate_inventory(rebeca)
     if colreg['status'] != 'ok':
         raise ValueError('COLREG extraction is not a success artifact')
     entities = [e['id'] for e in colreg['extraction']['entities']]
@@ -63,7 +63,7 @@ def validate_inputs(colreg, rebeca):
 def compact_inventory(rebeca):
     # Preserve array indexes for JSON-pointer evidence; omit redundant method,
     # environment, source-path, line-count, and summary data, not candidate fields.
-    return {
+    result = {
         'reactive_classes': [
             {'name': c['name'], 'state_variables': [
                 {k: v[k] for k in ('name', 'type', 'array_dimensions',
@@ -74,6 +74,11 @@ def compact_inventory(rebeca):
                                         'constructor_arguments')} for i in rebeca['instances']],
         'limitations': rebeca['limitations'],
     }
+    if ANNOTATIONS in rebeca:
+        # Keep evidence paths stable while excluding repeated provenance fields.
+        result[ANNOTATIONS] = {key: value for key, value in rebeca[ANNOTATIONS].items()
+                               if key in {'annotations', 'behavioral_assumptions', 'limitations'}}
+    return result
 
 
 def expected_keys(colreg):

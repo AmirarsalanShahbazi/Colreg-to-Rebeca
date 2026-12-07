@@ -15,7 +15,7 @@ TOKEN_FIELDS = ('input_tokens', 'cached_input_tokens', 'output_tokens',
                 'reasoning_tokens', 'total_tokens')
 COUNTS = (*TOKEN_FIELDS, 'model_invocations')
 DIRECTIONS = ('input', 'output')
-ZERO_SOURCES = {'deterministic', 'reused', 'skipped', 'not_run'}
+ZERO_SOURCES = {'deterministic', 'reused', 'skipped', 'not_run', 'fallback'}
 ENCODING = 'o200k_base'
 VOCAB_URL = 'https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken'
 VOCAB_SHA256 = '446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d'
@@ -225,7 +225,7 @@ def context_parts(path):
 def estimate(parts, model=None):
     """Count each observed text segment once. This is not billed usage."""
     report = {'source': 'tokenizer_observable_text', 'status': 'unavailable',
-              'input_tokens': None, 'output_tokens': None, 'tokenizer': ENCODING,
+              'input_tokens': None, 'output_tokens': None, 'total_tokens': None, 'tokenizer': ENCODING,
               'tokenizer_package_version': None, 'tokenizer_vocab_sha256': VOCAB_SHA256,
               'model_encoding': None,
               'model_compatibility': 'unknown_model', 'parts': [],
@@ -252,6 +252,8 @@ def estimate(parts, model=None):
     for direction in DIRECTIONS:
         known = [part['tokens'] for part in report['parts'] if part['direction'] == direction]
         report[direction + '_tokens'] = sum(known) if known else None
+    if report['input_tokens'] is not None and report['output_tokens'] is not None:
+        report['total_tokens'] = report['input_tokens'] + report['output_tokens']
     return {**report, 'status': 'estimated', 'tokenizer_package_version': release}
 
 

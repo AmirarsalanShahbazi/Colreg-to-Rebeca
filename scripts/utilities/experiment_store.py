@@ -8,7 +8,7 @@ it rather than interpreting mere file existence as success.
 from __future__ import annotations
 
 from contextlib import contextmanager
-from typing import Any, Iterable, Iterator
+from typing import Any, Iterable, Iterator, Mapping
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -20,14 +20,20 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 STAGES = ('colreg_extraction', 'rebeca_extraction', 'binding', 'synthesis', 'verification')
+UNDERSTANDING = 'rebeca_understanding'
+ENRICHED_REBECA = 'rebeca_understanding/enriched.json'
+ENRICHMENT_PATCH = 'rebeca_understanding/patch.json'
+ENRICHMENT_DIAGNOSTICS = 'rebeca_understanding/diagnostics.json'
+ENRICHED_STAGES = (*STAGES[:2], UNDERSTANDING, *STAGES[2:])
 DEPENDENCIES = {'colreg_extraction': (), 'rebeca_extraction': (),
                 'binding': ('colreg_extraction', 'rebeca_extraction'),
                 'synthesis': ('colreg_extraction', 'rebeca_extraction', 'binding'),
-                'verification': ('synthesis',)}
+                'verification': ('synthesis',), UNDERSTANDING: ('rebeca_extraction',)}
 REQUIRED = {'colreg_extraction': {'colreg_extraction.json'},
             'rebeca_extraction': {'rebeca_extraction.json'}, 'binding': {'semantic_binding.json'},
             'synthesis': {'synthesis/model.rebeca', 'synthesis/report.json'},
-            'verification': {'verification/result.json'}}
+            'verification': {'verification/result.json'},
+            UNDERSTANDING: {ENRICHED_REBECA, ENRICHMENT_PATCH, ENRICHMENT_DIAGNOSTICS}}
 
 
 def digest(path: str | Path) -> str | None:
@@ -44,12 +50,15 @@ def snapshot(paths: Iterable[str | Path]) -> dict[str, str | None]:
     return {path_key(p): digest(p) for p in paths}
 
 
-def atomic_json(path: Path, value: dict[str, Any]) -> None:
+def atomic_json(path: Path, value: dict[str, Any], *, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent, prefix='.publish-', suffix='.tmp')
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as handle:
-            json.dump(value, handle, indent=2, ensure_ascii=False)
+            if compact:
+                json.dump(value, handle, ensure_ascii=False, separators=(',', ':'))
+            else:
+                json.dump(value, handle, indent=2, ensure_ascii=False)
             handle.write('\n')
         os.replace(name, path)
     finally:
@@ -65,10 +74,18 @@ class Experiment:
         self.work_root = (Path(work_root) if work_root is not None else self.folder.parent.parent / 'output/work') / rule
         self.manifest = self.folder / 'run.json'
 
+    def dependencies(self, stage: str, inputs: Mapping[str, str | None]) -> tuple[str, ...]:
+        baseline = DEPENDENCIES[stage]
+        if stage == 'binding' and path_key(self.folder / ENRICHED_REBECA) in inputs:
+            return (*baseline, UNDERSTANDING)
+        return baseline
+
     def inspect(self) -> dict[str, Any]:
         data: dict[str, Any] = json.loads(self.manifest.read_text()) if self.manifest.exists() else {
             'schema_version': '1.0', 'rule': self.rule, 'stages': {}}
-        for stage in STAGES:
+        for stage in ENRICHED_STAGES:
+            if stage == UNDERSTANDING and stage not in data['stages']:
+                continue
             record = data['stages'].setdefault(stage, {})
             success = record.get('last_success')
             record['status'] = 'missing'
@@ -78,13 +95,13 @@ class Experiment:
                           for p, sha in success['inputs'].items())
             current &= all(digest(self.folder / p) == sha for p, sha in success['artifacts'].items())
             current &= all(data['stages'].get(dep, {}).get('status') == 'current'
-                           for dep in DEPENDENCIES[stage])
+                           for dep in self.dependencies(stage, success['inputs']))
             record['status'] = 'current' if current else 'stale'
         return data
 
     @contextmanager
     def attempt(self, stage: str, inputs: Iterable[str | Path], *, provenance: dict[str, Any] | None = None) -> Iterator[Attempt]:
-        if stage not in STAGES:
+        if stage not in ENRICHED_STAGES:
             raise ValueError('Unknown stage')
         self.folder.mkdir(parents=True, exist_ok=True)
         self.work_root.mkdir(parents=True, exist_ok=True)
@@ -96,13 +113,13 @@ class Experiment:
             with tempfile.TemporaryDirectory(prefix='stage-', dir=self.work_root) as temp:
                 attempt = Attempt(self, stage, list(map(Path, inputs)), Path(temp), provenance or {})
                 data = self.inspect()
-                data['stages'][stage]['last_attempt'] = {'status': 'running', 'inputs': attempt.inputs,
+                data['stages'].setdefault(stage, {})['last_attempt'] = {'status': 'running', 'inputs': attempt.inputs,
                                                        'started_at': datetime.now(timezone.utc).isoformat()}
                 atomic_json(self.manifest, data)
                 try:
                     if any(sha is None for sha in attempt.inputs.values()):
                         raise ValueError('Required stage input is missing')
-                    for dep in DEPENDENCIES[stage]:
+                    for dep in self.dependencies(stage, attempt.inputs):
                         if data['stages'][dep]['status'] != 'current':
                             raise ValueError(f'Required upstream stage is not current: {dep}')
                     yield attempt

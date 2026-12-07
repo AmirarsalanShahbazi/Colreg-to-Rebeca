@@ -16,16 +16,19 @@ from jsonschema import ValidationError, validate
 
 from scripts.binding import semantic_binding as binding
 from scripts.coordinator import usage
-from scripts.extraction import rebeca_extractor
+from scripts.extraction import rebeca_extractor, rebeca_understanding as understanding
+from scripts.extraction import rebeca_enrichment_merge as enrichment
 from scripts.synthesis import synthesis
 from scripts.utilities.experiment_store import (
-    REQUIRED, ROOT, STAGES, Experiment, atomic_json, digest, path_key, snapshot,
+    ENRICHED_REBECA, ENRICHED_STAGES, ENRICHMENT_DIAGNOSTICS, ENRICHMENT_PATCH, REQUIRED, ROOT, STAGES, UNDERSTANDING,
+    Experiment, atomic_json, digest, path_key, snapshot,
 )
 from scripts.utilities.stage_cli import managed_main
 from verification import verify_gate
 
 LLM = {
     'colreg_extraction': ('colreg_extractor', 'colreg-extractor.schema.json'),
+    UNDERSTANDING: (understanding.PROMPT.stem, understanding.PATCH_SCHEMA.name),
     'binding': ('semantic_binding_agent', 'semantic-binding.schema.json'),
     'synthesis': ('synthesis_agent', 'synthesis.schema.json'),
 }
@@ -98,21 +101,32 @@ class Coordinator:
         if self.scenario and not self.scenario.is_file():
             raise ValueError(f'Missing scenario specification: {self.scenario}')
         self.mode = 'full_rerun' if args.full_rerun else 'reuse'
+        self.understanding_mode = getattr(args, 'rebeca_understanding', 'off')
+        self.input_budget = getattr(args, 'rebeca_input_budget', understanding.DEFAULT_INPUT_TOKENS)
+        self.output_budget = getattr(args, 'rebeca_output_budget', understanding.DEFAULT_OUTPUT_TOKENS)
+        self.stages = STAGES if self.understanding_mode == 'off' else ENRICHED_STAGES
         self.work = self.exp.work_root / 'coordinator'
         self.state_path = self.work / 'state.json'
         self.report_path = self.exp.folder / 'coordinator_report.json'
         self.state = {}
 
+    def rebeca_inventory(self):
+        status = self.state.get('stages', {}).get(UNDERSTANDING, {}).get('status')
+        if self.understanding_mode != 'off' and status in {'executed', 'reused'}:
+            return self.exp.folder / ENRICHED_REBECA
+        return self.exp.folder / 'rebeca_extraction.json'
+
     def stage_inputs(self, stage):
         folder = self.exp.folder
         colreg = folder / 'colreg_extraction.json'
-        rebeca = folder / 'rebeca_extraction.json'
+        rebeca = self.rebeca_inventory()
         bound = folder / 'semantic_binding.json'
         options = (self.scenario, self.colreg) if self.scenario else ()
         proof = (folder / 'synthesis/scenario.json',) if self.scenario else ()
         return {
             'colreg_extraction': (self.colreg,),
             'rebeca_extraction': (self.model,),
+            UNDERSTANDING: (self.model, folder / 'rebeca_extraction.json'),
             'binding': (colreg, rebeca),
             'synthesis': (colreg, bound, rebeca, self.model, *options),
             'verification': (folder / 'synthesis/model.rebeca', folder / 'synthesis/model.property', self.jar, *proof),
@@ -128,6 +142,8 @@ class Coordinator:
         if stage in LLM:
             agent, contract = LLM[stage]
             paths = (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
+            if stage == UNDERSTANDING:
+                paths += (Path(understanding.__file__), Path(enrichment.__file__), enrichment.STRUCTURAL_SCHEMA)
             if stage == 'binding':
                 paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules)
             if stage == 'synthesis':
@@ -169,8 +185,8 @@ class Coordinator:
     def check_reuse(self, stage):
         if self.mode != 'reuse':
             return False
-        current = self.exp.inspect()['stages'][stage]
-        if current['status'] != 'current':
+        current = self.exp.inspect()['stages'].get(stage, {})
+        if current.get('status') != 'current':
             return False
         success = current['last_success']
         if not REQUIRED[stage] <= success['artifacts'].keys():
@@ -205,13 +221,16 @@ class Coordinator:
         response.unlink(missing_ok=True)
         if stage == 'colreg_extraction':
             data = {'rule_id': self.agent_id, 'colreg_input': str(self.colreg), 'output_file': str(response)}
+        elif stage == UNDERSTANDING:
+            data = None  # Prepare inside the managed attempt to retain validation diagnostics.
         elif stage == 'binding':
             colreg, rebeca = map(read, paths)
             binding.validate_inputs(colreg, rebeca)
             data = {'colreg_extraction': colreg, 'rebeca_extraction': binding.compact_inventory(rebeca)}
         else:
             prepared = self.managed('synthesis', synthesis._main,
-                                    ['--model', str(self.model), '--prepare-only', *self.synthesis_options()], expected=tracked)
+                                    ['--model', str(self.model), '--rebeca', str(self.rebeca_inventory()),
+                                     '--prepare-only', *self.synthesis_options()], expected=tracked)
             data = read(prepared['request'])
         request = {
             'request_id': uuid4().hex, 'stage': stage, 'agent': agent,
@@ -224,13 +243,32 @@ class Coordinator:
             'then use its canonical instructions, schema, and bounded input. Follow only this specialist '
             'workflow and return its response to the Coordinator.'
         )
+        if stage == UNDERSTANDING:
+            delegate_prompt += f' Keep the JSON response within {self.output_budget} observable tokens.'
         handoff = {
             'status': 'awaiting_agent', 'rule': self.exp.rule, 'stage': stage,
             'agent': agent, 'request_id': request['request_id'], 'request': str(request_path),
             'response_path': str(response), 'run_id': self.state['usage']['run_id'],
             'delegation_prompt': delegate_prompt,
         }
-        atomic_json(request_path, request)
+        if stage == UNDERSTANDING:
+            handoff['token_budget'] = {'input': self.input_budget, 'output': self.output_budget,
+                                       'scope': 'observable_text'}
+            with self.exp.attempt(stage, (*paths, *self.contracts(stage))) as attempt:
+                if attempt.inputs != tracked:
+                    raise ValueError('Enrichment inputs changed during request preparation')
+                model, skeleton = paths
+                request['input'] = understanding.prepare(model.read_bytes(), read(skeleton))
+                packet = attempt.workspace / 'request.json'
+                atomic_json(packet, request, compact=True)
+                input_text = packet.read_text(encoding='utf-8')
+                measure = understanding.enforce_budget(
+                    understanding.input_parts(input_text, delegate=delegate_prompt), 'input', self.input_budget)
+                handoff['estimated_input_tokens'] = measure['input_tokens']
+                attempt.prepared()
+                atomic_json(request_path, request, compact=True)
+        else:
+            atomic_json(request_path, request)
         usage.measure_handoff(self.state, request_path, handoff)
         self.state['pending'] = {'request_id': request['request_id'], 'stage': stage, 'inputs': tracked,
                                  'delegation_prompt': delegate_prompt, 'dispatched_epoch': time(),
@@ -246,11 +284,31 @@ class Coordinator:
                     raise ValueError('Extraction inputs changed after the LLM request')
                 self.validate_colreg(read(response))
                 attempt.publish({'colreg_extraction.json': response}, transient_inputs=[response])
+        elif stage == UNDERSTANDING:
+            model, skeleton = self.stage_inputs(stage)
+            with self.exp.attempt(stage, (model, skeleton, *self.contracts(stage), response),
+                                  provenance={'execution': 'validated_enrichment_patch',
+                                              'token_budget': {'input': self.input_budget,
+                                                               'output': self.output_budget}}) as attempt:
+                if any(attempt.inputs.get(key) != value for key, value in expected.items()):
+                    raise ValueError('Enrichment inputs changed after the LLM request')
+                patch_path = attempt.workspace / 'patch.json'
+                patch_path.write_bytes(response.read_bytes())
+                enriched, diagnostics, _ = understanding.import_patch(
+                    model.read_bytes(), read(skeleton), patch_path.read_bytes().decode('utf-8'), self.output_budget)
+                enriched_path = attempt.workspace / 'enriched.json'
+                diagnostics_path = attempt.workspace / 'diagnostics.json'
+                atomic_json(enriched_path, enriched, compact=True)
+                atomic_json(diagnostics_path, diagnostics)
+                attempt.publish({ENRICHMENT_PATCH: patch_path, ENRICHED_REBECA: enriched_path,
+                                 ENRICHMENT_DIAGNOSTICS: diagnostics_path}, transient_inputs=[response])
         elif stage == 'binding':
-            self.managed(stage, binding._main, ['--response', str(response)], expected=expected)
+            self.managed(stage, binding._main, ['--rebeca', str(self.rebeca_inventory()),
+                                                  '--response', str(response)], expected=expected)
         else:
             self.managed(stage, synthesis._main,
-                         ['--model', str(self.model), '--response', str(response), *self.synthesis_options()], expected=expected)
+                         ['--model', str(self.model), '--rebeca', str(self.rebeca_inventory()),
+                          '--response', str(response), *self.synthesis_options()], expected=expected)
 
     def record(self, stage, status):
         record = self.exp.inspect()['stages'][stage]
@@ -267,6 +325,13 @@ class Coordinator:
             return self.validate_colreg(read(folder / 'colreg_extraction.json'))
         if stage == 'rebeca_extraction':
             return validate(read(folder / 'rebeca_extraction.json'), schema('rebeca_extraction.schema.json'))
+        if stage == UNDERSTANDING:
+            model, skeleton = self.stage_inputs(stage)
+            expected, diagnostics = enrichment.merge(model.read_bytes(), read(skeleton), read(folder / ENRICHMENT_PATCH))
+            if (read(folder / ENRICHED_REBECA) != expected
+                    or read(folder / ENRICHMENT_DIAGNOSTICS) != diagnostics):
+                raise ValueError('Cached enriched inventory differs from its validated patch')
+            return
         if stage == 'binding':
             # The binding runner already validates responses before writing.
             if not scratch:
@@ -278,10 +343,11 @@ class Coordinator:
             response = read(output / 'response.json')
             report = read(output / 'report.json')
             if not scratch:
-                colreg, bound = map(read, self.stage_inputs(stage)[:2])
+                colreg, bound, inventory = map(read, self.stage_inputs(stage)[:3])
                 source = self.model.read_bytes()
                 options = {'scenario_spec': read(self.scenario), 'regulation': self.colreg.read_bytes()} if self.scenario else {}
-                request, model = synthesis.prepare(colreg, bound, source, **options)
+                request, model = synthesis.prepare(
+                    colreg, bound, source, understanding=inventory.get(enrichment.ANNOTATIONS), **options)
                 generated = synthesis.validate_response(response, request, model)
                 result, patches, introduced = synthesis.materialize_model(source, request, response, generated)
                 if (result != (output / 'model.rebeca').read_bytes() or patches != read(output / 'patches.json')
@@ -328,12 +394,14 @@ class Coordinator:
         }
         report = {
             'rule': self.exp.rule, 'rule_id': self.agent_id, 'status': status, 'mode': self.mode,
-            'stages': {**{stage: stages.get(stage, {'status': 'not_run'}) for stage in STAGES},
+            'stages': {**{stage: stages.get(stage, {'status': 'not_run'}) for stage in self.stages},
                        'reporting': {'status': 'executed'}},
             'model': path_key(folder / 'synthesis/model.rebeca') if synthesis_report else None,
             'property': path_key(folder / 'synthesis/model.property') if synthesis_report.get('property_generated') else None,
             'verification': verification,
             'freshness_manifest': path_key(self.exp.manifest),
+            **({'rebeca_inventory': path_key(self.rebeca_inventory())}
+               if self.understanding_mode != 'off' and 'rebeca_extraction' in processed else {}),
             'incomplete_checks': [
                 name for name, value in (verification or {}).get('optional_checks', {}).items()
                 if value in {'disabled', 'not_run', 'unknown'}
@@ -411,7 +479,7 @@ class Coordinator:
                           'usage': usage.start()}
             usage.update_coordinator(self.state, args, ROOT)
 
-        for stage in STAGES:
+        for stage in self.stages:
             if stage in self.state['stages']:
                 continue
             prior_verification_attempt = (self.exp.inspect()['stages'][stage].get('last_attempt')
@@ -458,6 +526,11 @@ class Coordinator:
                 self.stages_current()
                 atomic_json(self.state_path, self.state)
             except Exception as exc:
+                if stage == UNDERSTANDING and self.understanding_mode == 'optional':
+                    self.state['stages'][stage] = {'status': 'fallback', 'reason': str(exc)}
+                    self.state['pending'] = None
+                    atomic_json(self.state_path, self.state)
+                    continue
                 self.state['stages'][stage] = {'status': 'failed'}
                 if stage in usage.DETERMINISTIC:
                     self.state['usage']['deterministic_seconds'][stage] = round(perf_counter() - started, 6)
@@ -476,6 +549,9 @@ class Coordinator:
     def selection(self):
         selection = {'rule': self.exp.rule, 'rule_id': self.agent_id, 'mode': self.mode,
                      'colreg': path_key(self.colreg), 'model': path_key(self.model), 'jar': path_key(self.jar)}
+        if self.understanding_mode != 'off':
+            selection['rebeca_understanding'] = {'mode': self.understanding_mode, 'input_budget': self.input_budget,
+                                                'output_budget': self.output_budget}
         if self.scenario:
             selection['scenario'] = path_key(self.scenario)
         return selection
@@ -520,6 +596,12 @@ def main(argv=None):
     parser.add_argument('--jar', type=Path)
     parser.add_argument('--scenario', type=Path, help='Opt in to a reviewed scenario refinement')
     parser.add_argument('--experiments-dir', type=Path)
+    parser.add_argument('--rebeca-understanding', choices=['off', 'optional', 'required'], default='off',
+                        help='Opt in to one model enrichment call, with optional deterministic fallback')
+    parser.add_argument('--rebeca-input-budget', type=understanding.positive_tokens,
+                        default=understanding.DEFAULT_INPUT_TOKENS)
+    parser.add_argument('--rebeca-output-budget', type=understanding.positive_tokens,
+                        default=understanding.DEFAULT_OUTPUT_TOKENS)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--reuse', action='store_true', help='Reuse current matching outputs (default)')
     mode.add_argument('--full-rerun', action='store_true', help='Execute every stage again')

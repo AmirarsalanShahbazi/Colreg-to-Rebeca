@@ -6,13 +6,13 @@ Rule 22(a) pipeline completed with a corrected RMC timing compiler; its satisfie
 result has unresolved vacuity and regulatory-semantics limitations.
 
 ```text
-agents/                       Coordinator and three specialist prompts
+agents/                       Coordinator and specialist prompts
 .opencode/agents/             Byte-identical portable copies
 inputs/{colreg,rebeca}/       Original research inputs (never rewritten by runners)
-schemas/                      Unchanged stage contracts
+schemas/                      Stage contracts and optional enrichment patch
 scripts/
   coordinator/                Stage ordering, host handoffs, final report
-  extraction/                 Deterministic Rebeca extractor
+  extraction/                 Deterministic Rebeca extraction and optional enrichment
   binding/                    Semantic Binding runner/response validation
   synthesis/                  Compact request, response validation, exact patches
   utilities/                  Agent sync, syntax/lint checks, experiment lifecycle
@@ -67,6 +67,8 @@ The Coordinator Agent handles those checkpoints through native delegation or
 same-session execution, depending on the host. See the execution modes, input
 overrides, full-rerun option, and live Codex Synthesis test in
 [Coordinator usage](scripts/coordinator/README.md).
+See [Rebeca Understanding](docs/rebeca-understanding.md) to opt in to a
+single source-grounded enrichment pass before Semantic Binding.
 
 ### Individual stage commands
 

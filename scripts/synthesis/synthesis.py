@@ -23,6 +23,7 @@ from time import perf_counter
 
 import jsonschema
 from scripts.binding.semantic_binding import validate_boolean_predicates
+from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
 from scripts.binding.units import assess, binding_assessments, literal, numeric_statement
 from scripts.synthesis.atomic_property import AtomicPredicates
 from scripts.synthesis import scenario
@@ -425,8 +426,13 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
     return warning + 'property {\n' + defines + '  Assertion {\n' + '\n'.join(assertions) + '\n  }\n}\n'
 
 
-def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None):
+def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None, understanding=None):
     model = parse_model(source.decode('utf-8'), '<input>')
+    if understanding is not None:
+        if understanding['source_sha256'] != digest(source):
+            raise ValueError('Enrichment source hash mismatch')
+        # Expose evidence paths for validation, without changing structural facts.
+        model[ANNOTATIONS] = understanding
     if any(r.get('refinement') is not None for r in binding['unresolved_concepts']):
         validate_binding(binding, colreg, model)
     candidates, rejected = plan_refinements(colreg, binding, model, source)
@@ -720,11 +726,13 @@ def _main(argv=None):
         if colreg['status'] != 'ok':
             raise ValueError('COLREG extraction is not successful')
         source = args.model.read_bytes()
+        saved_model = load(args.rebeca) if args.rebeca else None
+        if saved_model is not None:
+            validate_inventory(saved_model)
         request, model = prepare(colreg, binding, source, scenario_spec=load(args.scenario) if args.scenario else None,
-                                 regulation=args.regulation.read_bytes() if args.regulation else None)
-        if args.rebeca:
-            saved_model = load(args.rebeca)
-            jsonschema.validate(saved_model, load(ROOT / 'schemas/rebeca_extraction.schema.json'))
+                                 regulation=args.regulation.read_bytes() if args.regulation else None,
+                                 understanding=saved_model.get(ANNOTATIONS) if saved_model else None)
+        if saved_model is not None:
             for key in ('schema_version', 'reactive_classes', 'instances', 'environment_constants'):
                 if saved_model[key] != model[key]:
                     raise ValueError(f'Saved Rebeca extraction differs from original model: {key}')

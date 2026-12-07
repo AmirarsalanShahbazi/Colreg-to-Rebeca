@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rebeca understanding enrichment patch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_sha256", "skeleton_sha256", "annotations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source_sha256": {"$ref": "#/$defs/hash"},
+    "skeleton_sha256": {"$ref": "#/$defs/hash"},
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state_variables": {"type": "array", "items": {"$ref": "#/$defs/state_variable"}},
+        "environment_constants": {"type": "array", "items": {"$ref": "#/$defs/environment_constant"}},
+        "methods": {"type": "array", "items": {"$ref": "#/$defs/method"}},
+        "actor_interactions": {"type": "array", "items": {"$ref": "#/$defs/actor_interaction"}}
+      }
+    },
+    "behavioral_assumptions": {"type": "array", "items": {"$ref": "#/$defs/assumption"}},
+    "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}}
+  },
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 240},
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["line", "quote"],
+      "properties": {
+        "line": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[^\\r\\n]+$"}
+      }
+    },
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/quote"}, "minItems": 1, "maxItems": 4},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "basis", "evidence"],
+      "properties": {
+        "unit": {"$ref": "#/$defs/text"},
+        "quantity": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["comment", "inferred_from_operations"]},
+        "evidence": {"$ref": "#/$defs/quote"}
+      }
+    },
+    "variable_update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "kind", "evidence", "assignment", "control", "effect"],
+      "properties": {
+        "method": {"$ref": "#/$defs/name"},
+        "kind": {"enum": ["constructor", "message_server", "helper_method"]},
+        "evidence": {"$ref": "#/$defs/quote"},
+        "assignment": {"$ref": "#/$defs/text"},
+        "depends_on": {"type": "array", "items": {"$ref": "#/$defs/name"}},
+        "effect": {"$ref": "#/$defs/text"},
+        "control": {"enum": ["conditional", "unconditional", "unresolved"]},
+        "guard": {"$ref": "#/$defs/quote"}
+      }
+    },
+    "state_variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "name", "description", "basis", "role", "evidence"],
+      "properties": {
+        "class": {"$ref": "#/$defs/name"},
+        "name": {"$ref": "#/$defs/name"},
+        "description": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["documented", "inferred"]},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "role": {"enum": ["configuration", "measurement", "calculated", "operational_state", "unknown"]},
+        "unit": {"$ref": "#/$defs/unit"},
+        "updates": {"type": "array", "items": {"$ref": "#/$defs/variable_update"}}
+      }
+    },
+    "environment_constant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "basis", "role", "evidence"],
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "description": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["documented", "inferred"]},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "role": {"enum": ["configuration", "measurement", "calculated", "operational_state", "unknown"]},
+        "unit": {"$ref": "#/$defs/unit"}
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "method", "kind", "description", "basis", "evidence"],
+      "properties": {
+        "class": {"$ref": "#/$defs/name"},
+        "method": {"$ref": "#/$defs/name"},
+        "kind": {"enum": ["constructor", "message_server", "helper_method"]},
+        "description": {"$ref": "#/$defs/text"},
+        "basis": {"enum": ["documented", "inferred"]},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "actor_interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "method", "kind", "target", "server", "evidence", "control"],
+      "properties": {
+        "class": {"$ref": "#/$defs/name"},
+        "method": {"$ref": "#/$defs/name"},
+        "kind": {"enum": ["constructor", "message_server", "helper_method"]},
+        "target": {"$ref": "#/$defs/name"},
+        "server": {"$ref": "#/$defs/name"},
+        "evidence": {"$ref": "#/$defs/quote"},
+        "control": {"enum": ["conditional", "unconditional", "unresolved"]},
+        "guard": {"$ref": "#/$defs/quote"},
+        "after": {"$ref": "#/$defs/text"},
+        "deadline": {"$ref": "#/$defs/text"}
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "evidence"],
+      "properties": {"description": {"$ref": "#/$defs/text"}, "evidence": {"$ref": "#/$defs/evidence"}}
+    }
+  }
+}

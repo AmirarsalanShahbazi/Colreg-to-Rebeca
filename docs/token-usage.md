@@ -85,6 +85,9 @@ disjoint coverage and labels known partial figures as subtotals. Rebeca
 Extraction, RMC, and Python reporting have zero LLM consumption. A
 checkpoint duration is host wall time between dispatch and resume.
 Deterministic timings measure execution inside the Python runner.
+When enabled, [Rebeca Understanding](rebeca-understanding.md) has its own
+specialist entry and observable input/output budgets. Preflight rejection adds
+no specialist call. A failed or rejected response can still incur usage.
 
 ## Observable text estimates
 

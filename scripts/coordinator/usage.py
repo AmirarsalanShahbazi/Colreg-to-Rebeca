@@ -7,10 +7,11 @@ from time import time
 from uuid import uuid4
 
 from scripts.utilities import token_usage as meter
-from scripts.utilities.experiment_store import path_key
+from scripts.utilities.experiment_store import UNDERSTANDING, path_key
 
 AGENTS = {'coordinator': 'colreg_to_rebeca', 'colreg_extraction': 'colreg_extractor',
-          'binding': 'semantic_binding_agent', 'synthesis': 'synthesis_agent'}
+          UNDERSTANDING: 'rebeca_understanding_agent', 'binding': 'semantic_binding_agent',
+          'synthesis': 'synthesis_agent'}
 DETERMINISTIC = ('rebeca_extraction', 'verification', 'reporting')
 
 
@@ -39,12 +40,14 @@ def update_coordinator(state, args, root):
 
 
 def measure_handoff(state, request_path, handoff):
-    # The canonical workflow surfaces both the checkpoint and the tool response.
+    # The optional enrichment payload is read by the specialist during native
+    # dispatch. Its source text is already measured on the specialist checkpoint.
     parts = [
         meter.text_part('input', 'checkpoint_result', json.dumps(handoff, indent=2)),
-        meter.text_part('input', 'checkpoint_read', request_path.read_bytes().decode('utf-8')),
         meter.text_part('output', 'delegate_prompt', handoff['delegation_prompt']),
     ]
+    if handoff['stage'] != UNDERSTANDING:
+        parts.insert(1, meter.text_part('input', 'checkpoint_read', request_path.read_bytes().decode('utf-8')))
     state['usage']['coordinator_handoffs'].append(meter.estimate(parts))
 
 
@@ -104,10 +107,12 @@ def measure_specialist(state, pending, args, request_path):
 
 
 def estimate_totals(reports):
-    return {direction + '_tokens': (
+    totals = {direction + '_tokens': (
         sum(known) if (known := [row[direction + '_tokens'] for row in reports
                                  if row[direction + '_tokens'] is not None]) else None)
         for direction in meter.DIRECTIONS}
+    totals['total_tokens'] = (sum(totals.values()) if all(value is not None for value in totals.values()) else None)
+    return totals
 
 
 def summarize(state, stages, root):
@@ -133,7 +138,7 @@ def summarize(state, stages, root):
     all_actual = [coordinator]
     all_specialist_estimates = []
     for stage, agent in AGENTS.items():
-        if stage == 'coordinator':
+        if stage == 'coordinator' or (stage == UNDERSTANDING and stage not in stages):
             continue
         passes = [call for call in state['llm'] if call['stage'] == stage]
         rows = [call.get('actual', meter.actual({'input_tokens': call['input_tokens'],
@@ -172,6 +177,6 @@ def summarize(state, stages, root):
 def zero_for_status(status):
     # A specialist attempt may have failed before inference. Only zero the
     # stages known to have been reused, skipped or never reached.
-    if status in {'reused', 'skipped', 'not_run'}:
+    if status in {'reused', 'skipped', 'not_run', 'fallback'}:
         return meter.zero(status)
     return meter.actual()

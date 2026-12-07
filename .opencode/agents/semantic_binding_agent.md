@@ -21,6 +21,11 @@ state declarations and actor instances. The runner sends a compact projection of
 that inventory, preserving its identifiers and original array indexes for evidence.
 It never regenerates either input or supplies external domain knowledge.
 
+When `rebeca_extraction.understanding` is provided, use its source-grounded
+annotations as additional evidence for existing symbols. Keep the required
+declaration citation. A comment-unit clue, inferred role, or behavior summary
+does not establish a formal unit or override the deterministic inventory.
+
 ## Tasks (in order)
 
 1. Read both supplied JSON objects.
