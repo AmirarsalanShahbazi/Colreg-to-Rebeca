@@ -3,11 +3,13 @@ import copy
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from scripts.synthesis.synthesis import ROOT, main, prepare, validate_response
 from scripts.synthesis.apply_model_patches import apply_patches, digest
+from scripts.extraction.colreg_contract import validate_extraction
 from tests.fixtures import RULE22A_HANDOFF, rule22a_synthesis_response
 
 SOURCE = b'''reactiveclass Ship(5) {
@@ -269,13 +271,22 @@ def test_prescribed_light_assumption_preserves_ten_scoped_checks(rule22a_inputs)
         validate_response(result, request, model)
 
 
-@pytest.mark.parametrize('case', ['different_rule', 'unknown_qualifier', 'missing_length', 'nested_qualifier'])
+def test_prescribed_scope_assumption_is_independent_of_rule_and_threshold(rule22a_inputs):
+    colreg, binding, source = rule22a_inputs
+    colreg['rule_id'] = binding['rule_id'] = 'OtherRule'
+    colreg['extraction']['statements'][2].update(operator='<', value=12)
+    request, model = prepare(colreg, binding, source)
+    result = rule22a_synthesis_response(request)
+    assert len(validate_response(result, request, model)) == 5
+    assert len(expanded_assertions(result['property_content'])) == 10
+    assert all('.ship_length < 12)' in line for line in expanded_assertions(result['property_content']))
+
+
+@pytest.mark.parametrize('case', ['unknown_qualifier', 'missing_length', 'nested_qualifier'])
 def test_prescribed_light_exception_cannot_erase_other_guards(rule22a_inputs, case):
     colreg, binding, source = rule22a_inputs
     qualifier, _, length, *ranges = colreg['extraction']['statements']
-    if case == 'different_rule':
-        colreg['rule_id'] = binding['rule_id'] = 'OtherRule'
-    elif case == 'unknown_qualifier':
+    if case == 'unknown_qualifier':
         qualifier['source_text'] = 'A different unmodeled condition'
     elif case == 'nested_qualifier':
         qualifier['applies_when'] = [length['id']]
@@ -287,6 +298,262 @@ def test_prescribed_light_exception_cannot_erase_other_guards(rule22a_inputs, ca
     assert not request['eligible_statements']
     assert all('Unresolved prerequisite stmt01' in request['blocked'][s['id']] for s in ranges)
     assert request['canonical_supported_property'] == ''
+
+
+@pytest.fixture
+def masthead_exception():
+    colreg, binding = fixture()
+    scope, base = colreg['extraction']['statements']
+    scope['value'] = 12
+    base['value'] = 5
+    upper = {**scope, 'id': 'stmt03', 'operator': '<', 'value': 50}
+    narrow = {**upper, 'id': 'stmt04', 'role': 'condition', 'value': 20}
+    base['applies_when'] = ['stmt01', 'stmt03']
+    exception = {**base, 'id': 'stmt05', 'role': 'exception', 'value': 3,
+                 'applies_when': ['stmt01', 'stmt03', 'stmt04']}
+    colreg['extraction']['statements'] += [upper, narrow, exception]
+    for record, ids in zip(binding['bindings'], [['stmt03', 'stmt04', 'stmt05'],
+                                                   ['stmt03', 'stmt04'], ['stmt05']]):
+        record['statement_ids'] += ids
+    return colreg, binding
+
+
+def test_masthead_shorter_vessel_exception_keeps_both_thresholds(masthead_exception):
+    request, model = prepare(*masthead_exception, SOURCE)
+    assert request['exception_overrides'] == {'stmt02': 'stmt05'}
+    result = response(request)
+    for record in result['requirements']:
+        if record['statement_id'] in ('stmt04', 'stmt05'):
+            record['disposition'] = 'context'
+    assert validate_response(result, request, model) == {'stmt02'}
+    for actor, assertion in zip(('s1', 's2'), expanded_assertions(result['property_content'])):
+        # Evaluate the generated invariant at every boundary, including the
+        # transition from the 3-mile exception back to the 5-mile requirement.
+        expression = assertion.split(': ', 1)[1].rstrip(';')
+        expression = re.sub(r'!(?!=)', 'not ', expression.replace('&&', 'and').replace('||', 'or'))
+        for length in (11, 12, 19, 20, 49, 50):
+            for distance in (2, 3, 4, 5):
+                expected = length < 12 or length >= 50 or distance >= (3 if length < 20 else 5)
+                assert eval(expression, {'__builtins__': {}},
+                            {actor: SimpleNamespace(length=length, range=distance)}) == expected
+    altered = {**result, 'property_content': result['property_content'].replace('.range >= 3', '.range >= 5')}
+    with pytest.raises(ValueError, match='Property differs'):
+        validate_response(altered, request, model)
+    result['requirements'][-1]['disposition'] = 'unresolved'
+    with pytest.raises(ValueError, match='requires context disposition for its exception'):
+        validate_response(result, request, model)
+
+
+@pytest.mark.parametrize('change', [
+    {'applies_when': ['stmt01', 'stmt03']},
+    {'unit': 'kilometres'},
+])
+def test_unsupported_numeric_exception_blocks_base(masthead_exception, change):
+    colreg, binding = masthead_exception
+    colreg['extraction']['statements'][-1].update(change)
+    request, _ = prepare(colreg, binding, SOURCE)
+    assert 'Unresolved exception applicability: stmt05' in request['blocked']['stmt02']
+    assert not request['canonical_supported_property']
+
+
+@pytest.fixture
+def cooling_limits():
+    source = b'''reactiveclass CoolingLoop(3) {
+statevars { int pressure; int thermal_index; double flow; }
+CoolingLoop() { pressure = 42; thermal_index = -3; flow = 2.0; }
+}
+main { CoolingLoop loop():(); }
+'''
+    specs = [
+        ('stmt01', 'scope', 'pressure', '>', 40, [], 'For pressure above 40'),
+        ('stmt02', 'obligation', 'flow', '<', 7.25, ['stmt01'], 'Flow must be below 7.25'),
+        ('stmt03', 'condition', 'thermal_index', '<=', -2, [], 'When the thermal index is at most -2'),
+        ('stmt04', 'exception', 'flow', '<', 2.5, ['stmt01', 'stmt03'], 'Use a flow limit below 2.5 instead'),
+        ('stmt05', 'obligation', 'pressure', '<=', 90, [], 'Pressure must not exceed 90'),
+    ]
+    colreg = {
+        'status': 'ok', 'rule_id': 'CoolingLimits',
+        'extraction': {
+            'entities': [dict(id='loop', name='cooling loop', type='participant', source_text='cooling loop')],
+            'statements': [dict(id=sid, role=role, subjects=['loop'], concept=concept, source_text=quote,
+                                predicate=quote, operator=op, value=value, unit=None, applies_when=deps)
+                           for sid, role, concept, op, value, deps, quote in specs],
+            'references': [],
+        },
+        'open_assumptions': [],
+    }
+    bindings = [
+        dict(kind='entity' if concept is None else 'concept', entity='loop', concept=concept,
+             statement_ids=[sid for sid, _, field, *_ in specs if concept is None or field == concept],
+             target={'class': 'CoolingLoop', 'instances': ['loop'], 'variable': concept},
+             match_type='exact', reason='Synthetic scalar correspondence',
+             evidence=[{'input': 'colreg', 'pointer': '/extraction/entities/0'},
+                       {'input': 'rebeca', 'pointer': '/reactive_classes/0'}], limitations=[])
+        for concept in (None, 'pressure', 'thermal_index', 'flow')
+    ]
+    return colreg, dict(status='ok', rule_id=colreg['rule_id'], bindings=bindings, unresolved_concepts=[]), source
+
+
+def test_exception_preserves_strict_fractional_upper_limits(cooling_limits):
+    request, model = prepare(*cooling_limits)
+    assert request['exception_overrides'] == {'stmt02': 'stmt04'}
+    result = response(request)
+    for record in result['requirements']:
+        if record['statement_id'] in ('stmt03', 'stmt04'):
+            record['disposition'] = 'context'
+    assert validate_response(result, request, model) == {'stmt02', 'stmt05'}
+    flow_assertion, pressure_assertion = expanded_assertions(result['property_content'])
+    assert pressure_assertion == 'stmt05_loop_loop: (loop.pressure <= 90);'
+    expression = flow_assertion.split(': ', 1)[1].rstrip(';')
+    expression = expression.replace('!', 'not ').replace('&&', 'and').replace('||', 'or')
+    for pressure in (40, 41):
+        for thermal_index in (-3, -2, -1):
+            for flow in (2.49, 2.5, 7.24, 7.25):
+                expected = pressure <= 40 or flow < (2.5 if thermal_index <= -2 else 7.25)
+                loop = SimpleNamespace(pressure=pressure, thermal_index=thermal_index, flow=flow)
+                assert eval(expression, {'__builtins__': {}}, {'loop': loop}) == expected
+
+
+def test_competing_numeric_exceptions_block_only_the_affected_obligation(cooling_limits):
+    colreg, binding, source = cooling_limits
+    statements = colreg['extraction']['statements']
+    statements.extend([
+        dict(statements[2], id='stmt06', operator='>=', value=-5,
+             source_text='When the thermal index is at least -5', predicate='Thermal index is at least -5'),
+        dict(statements[3], id='stmt07', value=1.5, applies_when=['stmt01', 'stmt06'],
+             source_text='Use a flow limit below 1.5 instead', predicate='Flow is below 1.5'),
+    ])
+    for record in binding['bindings']:
+        record['statement_ids'].extend({None: ['stmt06', 'stmt07'], 'thermal_index': ['stmt06'],
+                                        'flow': ['stmt07']}.get(record['concept'], []))
+    request, model = prepare(colreg, binding, source)
+    assert request['exception_overrides'] == {}
+    assert request['blocked'] == {
+        'stmt02': ['Unresolved exception applicability: stmt04, stmt07'],
+        'stmt04': ['Exception overrides require explicit precedence'],
+        'stmt07': ['Exception overrides require explicit precedence'],
+    }
+    result = response(request)
+    for record in result['requirements']:
+        if record['statement_id'] in ('stmt03', 'stmt06'):
+            record['disposition'] = 'context'
+    assert validate_response(result, request, model) == {'stmt05'}
+    assert expanded_assertions(result['property_content']) == ['stmt05_loop_loop: (loop.pressure <= 90);']
+
+
+@pytest.fixture
+def external_scope():
+    colreg, binding = fixture()
+    scope, obligation = colreg['extraction']['statements']
+    qualifier = {**scope, 'id': 'stmt03', 'concept': 'external_scope',
+                 'source_text': 'Equipment in the designated area', 'operator': None, 'value': None}
+    colreg['extraction']['statements'].append(qualifier)
+    obligation['applies_when'].append('stmt03')
+    binding['bindings'][0]['statement_ids'].append('stmt03')
+    binding.update(status='partial', unresolved_concepts=[{
+        'kind': 'concept', 'entity': 'vessel', 'concept': 'external_scope',
+        'statement_ids': ['stmt03'], 'reason': 'External designation not represented',
+    }])
+    colreg['open_assumptions'] = [{'scope_statement_id': 'stmt03',
+                                  'source_text': qualifier['source_text'], 'reason': 'External designation'}]
+    return colreg, binding
+
+
+def test_explicit_external_scope_with_matching_subject(external_scope):
+    colreg, binding = external_scope
+    qualifier = colreg['extraction']['statements'][2]
+    request, model = prepare(colreg, binding, SOURCE)
+    assert request['assumed_prerequisites'] == {'stmt02': 'stmt03'}
+    result = response(request)
+    with pytest.raises(ValueError, match='Missing external applicability assumption'):
+        validate_response(result, request, model)
+    result['unresolved'].extend(request['semantic_uncertainties']['stmt02'])
+    assert validate_response(result, request, model) == {'stmt02'}
+    assert qualifier['source_text'] in result['property_content']
+    assert all('.length >= 50)' in line for line in expanded_assertions(result['property_content']))
+
+
+@pytest.mark.parametrize('linked', [True, False])
+def test_subjectless_assumption_is_local_to_explicit_dependents(external_scope, linked):
+    colreg, binding = external_scope
+    _, obligation, qualifier = colreg['extraction']['statements']
+    qualifier['subjects'] = []
+    binding['bindings'][0]['statement_ids'].remove('stmt03')
+    binding.update(status='ok', unresolved_concepts=[])
+    if not linked:
+        obligation['applies_when'].remove('stmt03')
+    colreg['extraction']['statements'].append(dict(obligation, id='stmt04', value=4, applies_when=[]))
+    for record in (binding['bindings'][0], binding['bindings'][2]):
+        record['statement_ids'].append('stmt04')
+    validate_extraction(colreg)
+    original = copy.deepcopy(colreg)
+    request, model = prepare(colreg, binding, SOURCE)
+    assert colreg == request['colreg'] == original
+    assert request['blocked']['stmt03'] == ['No participant scope', 'No supported scalar comparison']
+    assert request['assumed_prerequisites'] == ({'stmt02': 'stmt03'} if linked else {})
+    assert 'stmt04' not in request['semantic_uncertainties']
+    result = response(request)
+    if linked:
+        with pytest.raises(ValueError, match='Missing external applicability assumption'):
+            validate_response(result, request, model)
+        result['unresolved'].extend(request['semantic_uncertainties']['stmt02'])
+        assert '// Assumed prerequisite stmt03 for statements: stmt02.' in result['property_content']
+    else:
+        assert qualifier['source_text'] not in result['property_content']
+        assert 'stmt02' not in request['semantic_uncertainties']
+    assert validate_response(result, request, model) == {'stmt02', 'stmt04'}
+    assert expanded_assertions(result['property_content']) == [
+        *(f'stmt02_vessel_{actor}: !(({actor}.length >= 50)) || ({actor}.range >= 6);' for actor in ('s1', 's2')),
+        *(f'stmt04_vessel_{actor}: ({actor}.range >= 4);' for actor in ('s1', 's2')),
+    ]
+
+
+def test_linked_assumption_does_not_cross_mismatched_subjects(external_scope):
+    colreg, binding = external_scope
+    qualifier = colreg['extraction']['statements'][2]
+    qualifier['subjects'] = ['inspector']
+    colreg['extraction']['entities'].append(dict(id='inspector', name='inspector', type='participant',
+                                                 source_text='inspector'))
+    binding['bindings'][0]['statement_ids'].remove('stmt03')
+    concept = binding['unresolved_concepts'][0]
+    concept['entity'] = 'inspector'
+    binding['unresolved_concepts'].append(dict(concept, kind='entity', concept=None))
+    validate_extraction(colreg)
+    with pytest.raises(ValueError, match='Cross-participant scope requires explicit semantics'):
+        prepare(colreg, binding, SOURCE)
+
+
+@pytest.mark.parametrize('reference', [
+    {'scope_statement_id': 'stmt99'},
+    {'source_text': 'A different designation'},
+])
+def test_external_assumption_requires_known_scope_and_exact_quote(external_scope, reference):
+    colreg, _ = external_scope
+    colreg['open_assumptions'][0].update(reference)
+    with pytest.raises(ValueError, match='Applicability assumption must cite its exact scope statement'):
+        validate_extraction(colreg)
+
+
+@pytest.mark.parametrize('declare_second_assumption', [False, True])
+def test_independent_unresolved_prerequisites_block_conditional_check(external_scope, declare_second_assumption):
+    colreg, binding = external_scope
+    _, obligation, qualifier = colreg['extraction']['statements']
+    quote = 'Equipment in an active inspection period'
+    colreg['extraction']['statements'].append(dict(qualifier, id='stmt04', concept='inspection_period',
+                                                  source_text=quote, predicate=quote))
+    obligation['applies_when'].append('stmt04')
+    binding['bindings'][0]['statement_ids'].append('stmt04')
+    binding['unresolved_concepts'].append(dict(binding['unresolved_concepts'][0],
+        concept='inspection_period', statement_ids=['stmt04'], reason='Inspection period is unrepresented'))
+    if declare_second_assumption:
+        colreg['open_assumptions'].append(dict(scope_statement_id='stmt04', source_text=quote,
+                                               reason='Inspection period specified externally'))
+    validate_extraction(colreg)
+    request, model = prepare(colreg, binding, SOURCE)
+    assert request['blocked']['stmt02'] == ['Unresolved prerequisite stmt03', 'Unresolved prerequisite stmt04']
+    assert request['assumed_prerequisites'] == {}
+    assert not request['eligible_statements'] and not request['canonical_supported_property']
+    assert validate_response(response(request), request, model) == set()
 
 
 @pytest.mark.parametrize('mutation', ['threshold', 'actor', 'scope', 'tautology'])

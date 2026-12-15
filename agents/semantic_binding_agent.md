@@ -36,6 +36,8 @@ does not establish a formal unit or override the deterministic inventory.
 3. For every distinct (subject entity, statement concept), consider existing state
    variables. A concept shared by several statements has one entry citing all of
    their statement IDs. Include scope and condition concepts, not just obligations.
+   A statement with an empty `subjects` array has no entity or concept binding
+   key. Leave it unbound for Synthesis and do not assign it a participant.
 4. Return supported correspondences in `bindings`. Put every missing, uncertain,
    or ambiguous correspondence in `unresolved_concepts`. Do not omit a concept.
 5. Give brief reasoning and JSON-pointer evidence into the original input objects.

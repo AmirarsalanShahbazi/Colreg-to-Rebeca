@@ -6,7 +6,8 @@ import sys
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from scripts.utilities.experiment_store import Experiment, ROOT
+from scripts.extraction.colreg_contract import validate_extraction
+from scripts.utilities.experiment_store import Experiment
 
 
 def main(argv=None):
@@ -23,14 +24,11 @@ def main(argv=None):
         return 0
     if not args.source:
         parser.error('publish-colreg requires --source')
-    import jsonschema
     inputs = [args.source] + ([args.colreg_input] if args.colreg_input else [])
     with experiment.attempt('colreg_extraction', inputs, provenance={
             'execution': 'import_existing_agent_response', 'raw_source_available': bool(args.colreg_input)}) as attempt:
         data = json.loads(args.source.read_text())
-        jsonschema.validate(data, json.loads((ROOT / 'schemas/colreg-extractor.schema.json').read_text()))
-        if data['status'] != 'ok':
-            raise ValueError('Extraction is not successful')
+        validate_extraction(data)
         attempt.publish({'colreg_extraction.json': args.source})
     return 0
 

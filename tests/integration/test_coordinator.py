@@ -9,15 +9,15 @@ from scripts.utilities.experiment_store import ROOT, Experiment
 from tests.fixtures import RULE22A_HANDOFF, rule22a_synthesis_response
 
 
-def invoke(capsys, *args):
-    code = pipeline.main(['--rule-id', 'Rule22a', *map(str, args)])
+def invoke(capsys, *args, rule_id='Rule22a'):
+    code = pipeline.main(['--rule-id', rule_id, *map(str, args)])
     captured = capsys.readouterr()
     return code, json.loads(captured.out)
 
 
-def resume(capsys, common, checkpoint, response, *extra):
+def resume(capsys, common, checkpoint, response, *extra, rule_id='Rule22a'):
     return invoke(capsys, *common, '--resume', checkpoint['request_id'],
-                  '--response', response, *extra)
+                  '--response', response, *extra, rule_id=rule_id)
 
 
 def test_discovery():
@@ -92,6 +92,85 @@ def to_synthesis(capsys, common):
     assert Path(request['schema']).name == 'synthesis.schema.json'
     assert request['input']['source_sha256'] == pipeline.digest(ROOT / 'inputs/rebeca/original_model.rebeca')
     return third
+
+
+@pytest.mark.parametrize('change,error', [
+    ({'subjects': []}, None),
+    ({'subjects': ['invented_vessel']}, 'Unknown statement subjects'),
+    ({'applies_when': ['stmt99']}, 'Dangling COLREG statement dependency'),
+    ({'applies_when': ['stmt02']}, 'Dependency must be scope or condition'),
+])
+def test_extraction_subject_and_dependency_contract(capsys, run_setup, tmp_path, change, error):
+    common, exp, *_ = run_setup
+    _, first = invoke(capsys, *common)
+    colreg = pipeline.read(RULE22A_HANDOFF / 'colreg_extraction.json')
+    colreg['extraction']['statements'][1].update(change)
+    saved = tmp_path / 'extraction.json'
+    saved.write_text(json.dumps(colreg))
+    code, result = resume(capsys, common, first, saved)
+    if error:
+        assert code == 1
+        assert result['error'] == {'stage': 'colreg_extraction', 'message': error}
+        assert not (exp.folder / 'colreg_extraction.json').exists()
+    else:
+        assert code == 0 and result['stage'] == 'binding'
+        packet = pipeline.read(result['request'])['input']['colreg_extraction']
+        assert packet == colreg
+        assert all('stmt02' not in ids for ids in pipeline.binding.expected_keys(packet).values())
+
+
+def test_entirely_subjectless_extraction_reports_unsupported_requirements(capsys, run_setup, tmp_path):
+    common, exp, calls, *_ = run_setup
+    rule_id = 'ExternalApproval'
+    folder = Experiment(rule_id, exp.folder.parent).folder
+    source = tmp_path / 'external-approval.txt'
+    scope, obligation = 'During a declared inspection period', 'Approval shall be recorded.'
+    source.write_text(f'{scope}, {obligation}\n')
+    common = [*common, '--colreg', source]
+    code, extraction = invoke(capsys, *common, rule_id=rule_id)
+    assert code == 0 and extraction['stage'] == 'colreg_extraction'
+    extracted = dict(status='ok', rule_id=rule_id, open_assumptions=[], extraction={
+        'entities': [], 'references': [], 'statements': [
+            dict(id='stmt01', role='scope', concept='declared_inspection_period', source_text=scope,
+                 predicate=scope, subjects=[], operator=None, value=None, unit=None, applies_when=[]),
+            dict(id='stmt02', role='obligation', concept='approval_record', source_text=obligation,
+                 predicate=obligation, subjects=[], operator=None, value=None, unit=None, applies_when=['stmt01']),
+        ],
+    })
+    response = Path(extraction['response_path'])
+    response.write_text(json.dumps(extracted))
+    code, binding = resume(capsys, common, extraction, response, rule_id=rule_id)
+    assert code == 0 and binding['stage'] == 'binding'
+    binding_input = pipeline.read(binding['request'])['input']['colreg_extraction']
+    assert binding_input == extracted
+    assert pipeline.binding.expected_keys(binding_input) == {}
+
+    bound = dict(status='ok', rule_id=rule_id, bindings=[], unresolved_concepts=[])
+    response = Path(binding['response_path'])
+    response.write_text(json.dumps(bound))
+    code, synthesis = resume(capsys, common, binding, response, rule_id=rule_id)
+    assert code == 0 and synthesis['stage'] == 'synthesis'
+    plan = pipeline.read(synthesis['request'])['input']
+    assert plan['colreg'] == extracted and plan['binding'] == bound
+    assert plan['eligible_statements'] == [] and plan['canonical_supported_property'] == ''
+    assert all('No participant scope' in plan['blocked'][sid] for sid in ('stmt01', 'stmt02'))
+    assert 'Unresolved prerequisite stmt01' in plan['blocked']['stmt02']
+
+    requirements = [dict(statement_id=sid, disposition='unresolved', reason='; '.join(reasons))
+                    for sid, reasons in plan['blocked'].items()]
+    unresolved = [f"{record['statement_id']}: {record['reason']}" for record in requirements]
+    response = Path(synthesis['response_path'])
+    response.write_text(json.dumps(dict(property_content='', patches=[], requirements=requirements,
+                                        unresolved=unresolved)))
+    code, terminal = resume(capsys, common, synthesis, response, rule_id=rule_id)
+    assert code == 0 and terminal['status'] == 'partial'
+    assert pipeline.read(folder / 'colreg_extraction.json') == extracted
+    assert pipeline.read(folder / 'semantic_binding.json') == bound
+    report = pipeline.read(terminal['report'])
+    assert report['synthesis_status'] == 'partial' and report['unresolved'] == unresolved
+    assert report['property'] is None and report['verification'] is None
+    assert report['stages']['verification']['status'] == 'skipped'
+    assert not (folder / 'synthesis/model.property').exists() and not calls
 
 
 def mock_synthesis_response(checkpoint, *, with_property=True):

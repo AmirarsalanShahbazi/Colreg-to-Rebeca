@@ -82,6 +82,7 @@
         },
         "subjects": {
           "type": "array",
+          "description": "Explicit or unambiguously inherited participant IDs. Empty when the source provides no grounded participant. Such statements remain unbound.",
           "items": {
             "$ref": "#/$defs/entityId"
           },
@@ -143,6 +144,10 @@
         "reason"
       ],
       "properties": {
+        "scope_statement_id": {
+          "$ref": "#/$defs/statementId",
+          "description": "Optional request for a symbolic check conditioned on an external scope. The source_text must quote that exact scope."
+        },
         "source_text": {
           "type": "string",
           "minLength": 1

@@ -31,10 +31,10 @@ as scalar-only candidates in requirement reasons and retain all caveats in the
 unresolved list. Do not claim an unrepresented qualifier has been formalized.
 An unresolved intensity requirement does not block unrelated light-range
 candidates. A vessel-length guard must remain attached to each range obligation.
-The runner may declare a Rule 22(a) prerequisite in `assumed_prerequisites`
+The runner may declare an external scope in `assumed_prerequisites`
 (obligation ID to qualifier ID). Leave the qualifier `unresolved`. Use the
-canonical Property, which retains the scalar length guard and states the
-prescribed-light assumption. For each generated check with this prerequisite,
+canonical Property, which retains the executable guards and states the
+external applicability assumption. For each generated check with this prerequisite,
 explain that applicability is assumed and copy the assumption from
 `semantic_uncertainties` verbatim into `unresolved`. Treat all other blocked
 prerequisites as before. A light-presence flag cannot establish legal prescription.
@@ -42,8 +42,11 @@ prerequisites as before. A light-presence flag cannot establish legal prescripti
 The request's blocked map is authoritative. Include its reasons in your report.
 `boolean_predicates` records validated statement-specific comparisons to Boolean
 fields. Use only the comparisons already rendered in the canonical Property.
-Keep applicability guards in place, and report the listed exception clauses
-when their unresolved applicability blocks an obligation.
+Keep applicability guards in place. `exception_overrides` maps each supported
+base obligation to its validated replacement branch. Mark the exception and
+its executable guards as `context` when generating the base obligation, and
+keep both branches exactly as rendered. Report unresolved exceptions when
+they block an obligation.
 Preserve unresolved binding concepts, assumptions, and external references in
 unresolved explanations. Never mark a blocked statement generated or context.
 When no scalar obligation is eligible return property_content="", not a tautology or

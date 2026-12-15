@@ -16,6 +16,7 @@ from jsonschema import ValidationError, validate
 
 from scripts.binding import semantic_binding as binding
 from scripts.coordinator import usage
+from scripts.extraction import colreg_contract
 from scripts.extraction import rebeca_extractor, rebeca_understanding as understanding
 from scripts.extraction import rebeca_enrichment_merge as enrichment
 from scripts.synthesis import synthesis
@@ -145,7 +146,9 @@ class Coordinator:
             if stage == UNDERSTANDING:
                 paths += (Path(understanding.__file__), Path(enrichment.__file__), enrichment.STRUCTURAL_SCHEMA)
             if stage == 'binding':
-                paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules)
+                paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules, colreg_contract.SCHEMA)
+            if stage in ('colreg_extraction', 'binding'):
+                paths += (Path(colreg_contract.__file__),)
             if stage == 'synthesis':
                 paths += (unit_rules,)
                 paths += tuple(ROOT / 'scripts/synthesis' / name for name in
@@ -168,9 +171,7 @@ class Coordinator:
                 raise ValueError(f'{stage} changed since this Coordinator invocation began')
 
     def validate_colreg(self, value):
-        validate(value, schema('colreg-extractor.schema.json'))
-        if value['status'] != 'ok':
-            raise ValueError(value['message'])
+        colreg_contract.validate_extraction(value)
         if value['rule_id'] != self.agent_id:
             raise ValueError(f'Expected extraction rule_id {self.agent_id}, got {value["rule_id"]}')
         source = self.colreg.read_text(encoding='utf-8-sig')

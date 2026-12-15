@@ -1,0 +1,48 @@
+"""Shared validation for COLREG extraction artifacts and their statement graph."""
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+SCHEMA = Path(__file__).resolve().parents[2] / 'schemas/colreg-extractor.schema.json'
+
+
+def validate_extraction(value):
+    Draft202012Validator(json.loads(SCHEMA.read_text())).validate(value)
+    if value['status'] != 'ok':
+        raise ValueError(value['message'])
+    extraction = value['extraction']
+    entities = {e['id'] for e in extraction['entities']}
+    statements = {s['id']: s for s in extraction['statements']}
+    if len(entities) != len(extraction['entities']) or len(statements) != len(extraction['statements']):
+        raise ValueError('Duplicate COLREG identifiers')
+    used = set()
+    for statement in statements.values():
+        used.update(statement['subjects'])
+        for parent in statement['applies_when']:
+            if parent not in statements:
+                raise ValueError('Dangling COLREG statement dependency')
+            if statements[parent]['role'] not in ('scope', 'condition'):
+                raise ValueError('Dependency must be scope or condition')
+    if used - entities:
+        raise ValueError('Unknown statement subjects')
+    if entities - used:
+        raise ValueError('Entity has no statement evidence')
+
+    visited = set()
+
+    def visit(sid, active):
+        if sid in active:
+            raise ValueError('Cyclic statement scope')
+        if sid not in visited:
+            for parent in statements[sid]['applies_when']:
+                visit(parent, active | {sid})
+            visited.add(sid)
+
+    for sid in statements:
+        visit(sid, set())
+    for assumption in value['open_assumptions']:
+        sid = assumption.get('scope_statement_id')
+        if sid is not None and (sid not in statements or statements[sid]['role'] != 'scope'
+                                or assumption['source_text'] != statements[sid]['source_text']):
+            raise ValueError('Applicability assumption must cite its exact scope statement')

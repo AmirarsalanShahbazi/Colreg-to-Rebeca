@@ -21,6 +21,7 @@ from time import perf_counter
 from jsonschema import Draft202012Validator
 
 from scripts.binding.units import binding_assessments
+from scripts.extraction.colreg_contract import validate_extraction
 from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
 from scripts.utilities import token_usage
 
@@ -32,22 +33,8 @@ def read_json(path):
 
 
 def validate_inputs(colreg, rebeca):
-    Draft202012Validator(read_json(ROOT / 'schemas/colreg-extractor.schema.json')).validate(colreg)
+    validate_extraction(colreg)
     validate_inventory(rebeca)
-    if colreg['status'] != 'ok':
-        raise ValueError('COLREG extraction is not a success artifact')
-    entities = [e['id'] for e in colreg['extraction']['entities']]
-    statements = colreg['extraction']['statements']
-    ids = [s['id'] for s in statements]
-    if len(set(entities)) != len(entities) or len(set(ids)) != len(ids):
-        raise ValueError('Duplicate COLREG identifiers')
-    for s in statements:
-        if not s['subjects'] or not set(s['subjects']) <= set(entities):
-            raise ValueError('Missing or unknown statement subjects')
-        if not set(s['applies_when']) <= set(ids):
-            raise ValueError('Dangling COLREG statement dependency')
-    if any(not any(e in s['subjects'] for s in statements) for e in entities):
-        raise ValueError('Entity has no statement evidence')
     classes = [c['name'] for c in rebeca['reactive_classes']]
     instances = [i['name'] for i in rebeca['instances']]
     if len(set(classes)) != len(classes) or len(set(instances)) != len(instances):

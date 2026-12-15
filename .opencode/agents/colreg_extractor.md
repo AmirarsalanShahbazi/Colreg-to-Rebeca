@@ -87,6 +87,19 @@ Use `applies_when` to connect a statement to the IDs of scope/condition statemen
 `applies_when` contains statement IDs only.
 
 Do not put natural-language conditions or expressions directly inside `applies_when`.
+Extract governing introductory scope as its own statement and link it to each
+affected obligation, including when that scope has no numerical comparison.
+
+List declared participants in `subjects`, including a participant inherited
+unambiguously from the source's governing clause. Use an empty list when the
+source supplies no grounded participant. Do not invent a participant or copy
+one from an unrelated clause to fill the list. Keep dependencies even for such
+statements. All dependencies must refer to scope or condition statements and
+must be acyclic.
+
+Extract a numerical replacement as an `exception` with the same subject and
+concept as the obligation it modifies. Preserve its own operator, value and
+unit, and link both the shared scope and the narrower exception conditions.
 
 ### 5. Concepts and predicates
 
@@ -124,6 +137,11 @@ If the rule contains a subjective, context-dependent, underspecified, or externa
 Examples include concepts whose exact threshold is not supplied by the current rule text.
 
 An explicit cross-reference by itself is not an ambiguity; record the reference under `references`.
+
+An open assumption may include `scope_statement_id` only when the exact
+`source_text` quotes a separately extracted external scope and a check
+conditioned on that scope could be useful. This requests a hypothetical check
+under stated applicability. Leave the external facts unresolved.
 
 ### 8. References
 
