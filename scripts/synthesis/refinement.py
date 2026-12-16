@@ -17,14 +17,20 @@ OPERATIONS = {
 }
 
 
-def insertion_sites(source):
+def actor_blocks(source):
     text = source.decode('utf-8')
     clean, structure = mask_source(text)
-    sites = {}
+    actors = {}
     for match in re.finditer(r'\breactiveclass\s+(\w+)\s*\([^)]*\)\s*\{', structure):
-        name = match[1]
         end = matching(structure, match.end() - 1, '{', '}')
-        blocks = find_top_level_blocks(clean, structure, match.end(), end)
+        actors[match[1]] = find_top_level_blocks(clean, structure, match.end(), end)
+    return structure, actors
+
+
+def insertion_sites(source):
+    structure, actors = actor_blocks(source)
+    sites = {}
+    for name, blocks in actors.items():
         state = next((b for b in blocks if b['header'].strip() == 'statevars'), None)
         constructor = next((b for b in blocks if (header := HEADER.fullmatch(b['header']))
                             and header['name'] == name and not header['msgsrv'] and not header['rtype']), None)

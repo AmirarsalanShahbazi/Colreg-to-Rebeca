@@ -12,10 +12,10 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if __package__ or TYPE_CHECKING:
     from .rmc_result_parser import parse_rmc_result_file
-    from .utils import safe_path
+    from .utils import requires_verification_inputs, safe_path
 else:  # Direct script execution and legacy sibling imports.
     from rmc_result_parser import parse_rmc_result_file
-    from utils import safe_path
+    from utils import requires_verification_inputs, safe_path
 
 
 def _write_json_artifact(output_file: Path, payload: Dict[str, Any]) -> None:
@@ -184,6 +184,16 @@ def run_rmc_detailed(
         return details
     if not property_path.exists():
         print(f"Error: Property not found: {property_file}", file=sys.stderr)
+        return details
+    try:
+        pending_inputs = requires_verification_inputs(model_path.read_bytes())
+    except OSError as exc:
+        print(f"Error reading model: {exc}", file=sys.stderr)
+        return details
+    if pending_inputs:
+        details["rmc_outcome"] = "verification_inputs_required"
+        details["model_out"]["error"] = "External model state has no Verification inputs"
+        print(details["model_out"]["error"], file=sys.stderr)
         return details
 
     output_path.mkdir(parents=True, exist_ok=True)

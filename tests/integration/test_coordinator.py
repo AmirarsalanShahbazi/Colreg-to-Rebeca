@@ -69,7 +69,7 @@ def run_setup(tmp_path, monkeypatch):
         return result
 
     monkeypatch.setattr(pipeline.verify_gate, 'run_verification_gate', gate)
-    return ['--experiments-dir', str(exp.folder.parent)], exp, calls, outcome, jar
+    return ['--experiments-dir', str(exp.folder.parent), '--no-model-refinement'], exp, calls, outcome, jar
 
 
 def to_synthesis(capsys, common):
@@ -383,13 +383,13 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
         assert report['components']['coordinator']['estimated_observable']['input_tokens'] == 3
     assert len(calls) == 1
     historical = exp.folder.joinpath('token_usage.json').read_bytes()
-    code, result = invoke(capsys, '--experiments-dir', exp.folder.parent, '--reuse')
+    code, result = invoke(capsys, '--experiments-dir', exp.folder.parent, '--reuse', '--no-model-refinement')
     assert code == 0 and Path(result['token_usage']).name == 'last-token-usage.json'
     assert exp.folder.joinpath('token_usage.json').read_bytes() == historical
 
     durable = exp.folder / 'token_usage.json'
     durable.unlink()  # Simulate cached stage artifacts from before usage was published.
-    reuse = ['--experiments-dir', exp.folder.parent, '--reuse']
+    reuse = ['--experiments-dir', exp.folder.parent, '--reuse', '--no-model-refinement']
     code, reused = invoke(capsys, *reuse)
     assert code == 0 and Path(reused['token_usage']) == durable
     code, finalized = invoke(capsys, *reuse, '--finalize-usage', reused['run_id'],

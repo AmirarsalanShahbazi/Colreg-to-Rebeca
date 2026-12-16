@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import difflib
 import io
 import json
 import os
@@ -19,18 +20,23 @@ from scripts.coordinator import usage
 from scripts.extraction import colreg_contract
 from scripts.extraction import rebeca_extractor, rebeca_understanding as understanding
 from scripts.extraction import rebeca_enrichment_merge as enrichment
-from scripts.synthesis import synthesis
+from scripts.extraction import shared_definitions
+from scripts.synthesis import observation_refinement, synthesis
 from scripts.utilities.experiment_store import (
     ENRICHED_REBECA, ENRICHED_STAGES, ENRICHMENT_DIAGNOSTICS, ENRICHMENT_PATCH, REQUIRED, ROOT, STAGES, UNDERSTANDING,
+    REBINDING, REFINEMENT, REFINEMENT_REPORT, REFINED_BINDING, REFINED_INVENTORY, REFINED_MODEL,
     Experiment, atomic_json, digest, path_key, snapshot,
 )
 from scripts.utilities.stage_cli import managed_main
 from verification import verify_gate
+from verification.utils import requires_verification_inputs
 
 LLM = {
     'colreg_extraction': ('colreg_extractor', 'colreg-extractor.schema.json'),
     UNDERSTANDING: (understanding.PROMPT.stem, understanding.PATCH_SCHEMA.name),
     'binding': ('semantic_binding_agent', 'semantic-binding.schema.json'),
+    REFINEMENT: ('synthesis_agent', 'model-refinement.schema.json'),
+    REBINDING: ('semantic_binding_agent', 'semantic-binding.schema.json'),
     'synthesis': ('synthesis_agent', 'synthesis.schema.json'),
 }
 RULES = {
@@ -106,6 +112,9 @@ class Coordinator:
         self.input_budget = getattr(args, 'rebeca_input_budget', understanding.DEFAULT_INPUT_TOKENS)
         self.output_budget = getattr(args, 'rebeca_output_budget', understanding.DEFAULT_OUTPUT_TOKENS)
         self.stages = STAGES if self.understanding_mode == 'off' else ENRICHED_STAGES
+        self.observation_refinement = not self.scenario and getattr(args, 'model_refinement', True)
+        if self.observation_refinement:
+            self.stages = (*self.stages[:-2], REFINEMENT, REBINDING, *self.stages[-2:])
         self.work = self.exp.work_root / 'coordinator'
         self.state_path = self.work / 'state.json'
         self.report_path = self.exp.folder / 'coordinator_report.json'
@@ -117,19 +126,32 @@ class Coordinator:
             return self.exp.folder / ENRICHED_REBECA
         return self.exp.folder / 'rebeca_extraction.json'
 
+    def synthesis_sources(self):
+        folder = self.exp.folder
+        rebound = self.state.get('stages', {}).get(REBINDING, {}).get('status') in {'executed', 'reused'}
+        if rebound:
+            return folder / REFINED_BINDING, folder / REFINED_INVENTORY, folder / REFINED_MODEL
+        return folder / 'semantic_binding.json', self.rebeca_inventory(), self.model
+
     def stage_inputs(self, stage):
+        if stage == 'colreg_extraction':
+            return (self.colreg, *shared_definitions.definition_paths(self.colreg))
         folder = self.exp.folder
         colreg = folder / 'colreg_extraction.json'
         rebeca = self.rebeca_inventory()
         bound = folder / 'semantic_binding.json'
         options = (self.scenario, self.colreg) if self.scenario else ()
+        observation_report = self.synthesis_observation_report()
+        if observation_report is not None:
+            options += (observation_report,)
         proof = (folder / 'synthesis/scenario.json',) if self.scenario else ()
         return {
-            'colreg_extraction': (self.colreg,),
             'rebeca_extraction': (self.model,),
             UNDERSTANDING: (self.model, folder / 'rebeca_extraction.json'),
             'binding': (colreg, rebeca),
-            'synthesis': (colreg, bound, rebeca, self.model, *options),
+            REFINEMENT: (colreg, bound, rebeca, self.model),
+            REBINDING: (colreg, folder / REFINED_INVENTORY, folder / REFINEMENT_REPORT, bound),
+            'synthesis': (colreg, *self.synthesis_sources(), *options),
             'verification': (folder / 'synthesis/model.rebeca', folder / 'synthesis/model.property', self.jar, *proof),
         }[stage]
 
@@ -145,21 +167,44 @@ class Coordinator:
             paths = (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
             if stage == UNDERSTANDING:
                 paths += (Path(understanding.__file__), Path(enrichment.__file__), enrichment.STRUCTURAL_SCHEMA)
-            if stage == 'binding':
+            if stage in ('binding', REBINDING):
                 paths += (ROOT / 'scripts/binding/semantic_binding.py', unit_rules, colreg_contract.SCHEMA)
-            if stage in ('colreg_extraction', 'binding'):
+            if stage in ('colreg_extraction', 'binding', REBINDING):
                 paths += (Path(colreg_contract.__file__),)
+            if stage in ('colreg_extraction', 'binding', 'synthesis', REFINEMENT, REBINDING):
+                paths += (Path(shared_definitions.__file__),)
             if stage == 'synthesis':
-                paths += (unit_rules,)
+                paths += (unit_rules, Path(binding.__file__), Path(colreg_contract.__file__), colreg_contract.SCHEMA,
+                          Path(observation_refinement.__file__), ROOT / 'verification/utils.py')
                 paths += tuple(ROOT / 'scripts/synthesis' / name for name in
                                ('synthesis.py', 'refinement.py', 'atomic_property.py'))
                 if self.scenario:
                     paths += (ROOT / 'scripts/synthesis/scenario.py', ROOT / 'schemas/scenario-refinement.schema.json')
+            if stage in (REFINEMENT, REBINDING):
+                paths += (Path(observation_refinement.__file__), Path(rebeca_extractor.__file__),
+                          ROOT / 'schemas/rebeca_extraction.schema.json', ROOT / 'verification/utils.py')
+            if stage == REFINEMENT:
+                paths += (Path(binding.__file__), ROOT / 'scripts/synthesis/refinement.py',
+                          ROOT / 'scripts/synthesis/apply_model_patches.py')
             return paths
         return ()
 
     def synthesis_options(self):
-        return ['--scenario', str(self.scenario), '--regulation', str(self.colreg)] if self.scenario else []
+        bound, inventory, model = self.synthesis_sources()
+        args = ['--binding', str(bound), '--rebeca', str(inventory), '--model', str(model)]
+        observation_report = self.synthesis_observation_report()
+        if observation_report is not None:
+            args += ['--observation-report', str(observation_report)]
+        return args + (['--scenario', str(self.scenario), '--regulation', str(self.colreg)] if self.scenario else [])
+
+    def synthesis_observation_report(self):
+        if self.synthesis_sources()[0] == self.exp.folder / REFINED_BINDING:
+            return self.exp.folder / REFINEMENT_REPORT
+        return None
+
+    def refinement_request(self):
+        colreg, bound, inventory, model = self.stage_inputs(REFINEMENT)
+        return observation_refinement.prepare(read(colreg), read(bound), read(inventory), model.read_bytes())
 
     def stages_current(self):
         records = self.exp.inspect()['stages']
@@ -171,7 +216,7 @@ class Coordinator:
                 raise ValueError(f'{stage} changed since this Coordinator invocation began')
 
     def validate_colreg(self, value):
-        colreg_contract.validate_extraction(value)
+        colreg_contract.validate_extraction(value, regulation=self.colreg)
         if value['rule_id'] != self.agent_id:
             raise ValueError(f'Expected extraction rule_id {self.agent_id}, got {value["rule_id"]}')
         source = self.colreg.read_text(encoding='utf-8-sig')
@@ -222,16 +267,23 @@ class Coordinator:
         response.unlink(missing_ok=True)
         if stage == 'colreg_extraction':
             data = {'rule_id': self.agent_id, 'colreg_input': str(self.colreg), 'output_file': str(response)}
+            definitions = shared_definitions.linked_definitions(self.colreg)
+            if definitions:
+                data['referenced_definitions'] = definitions
         elif stage == UNDERSTANDING:
             data = None  # Prepare inside the managed attempt to retain validation diagnostics.
-        elif stage == 'binding':
-            colreg, rebeca = map(read, paths)
+        elif stage in ('binding', REBINDING):
+            colreg, rebeca = map(read, paths[:2])
             binding.validate_inputs(colreg, rebeca)
             data = {'colreg_extraction': colreg, 'rebeca_extraction': binding.compact_inventory(rebeca)}
+            if stage == REBINDING:
+                data['validated_observations'] = read(paths[2])['accepted']
+                data['prior_binding'] = read(paths[3])
+        elif stage == REFINEMENT:
+            data = self.refinement_request()
         else:
             prepared = self.managed('synthesis', synthesis._main,
-                                    ['--model', str(self.model), '--rebeca', str(self.rebeca_inventory()),
-                                     '--prepare-only', *self.synthesis_options()], expected=tracked)
+                                    ['--prepare-only', *self.synthesis_options()], expected=tracked)
             data = read(prepared['request'])
         request = {
             'request_id': uuid4().hex, 'stage': stage, 'agent': agent,
@@ -269,7 +321,7 @@ class Coordinator:
                 attempt.prepared()
                 atomic_json(request_path, request, compact=True)
         else:
-            atomic_json(request_path, request)
+            atomic_json(request_path, request, compact=True)
         usage.measure_handoff(self.state, request_path, handoff)
         self.state['pending'] = {'request_id': request['request_id'], 'stage': stage, 'inputs': tracked,
                                  'delegation_prompt': delegate_prompt, 'dispatched_epoch': time(),
@@ -306,10 +358,44 @@ class Coordinator:
         elif stage == 'binding':
             self.managed(stage, binding._main, ['--rebeca', str(self.rebeca_inventory()),
                                                   '--response', str(response)], expected=expected)
+        elif stage in (REFINEMENT, REBINDING):
+            inputs = self.stage_inputs(stage)
+            with self.exp.attempt(stage, (*inputs, *self.contracts(stage), response),
+                                  provenance={'execution': 'validated_observation_refinement'}) as attempt:
+                if any(attempt.inputs.get(key) != value for key, value in expected.items()):
+                    raise ValueError('Refinement or rebinding inputs changed after dispatch')
+                if stage == REFINEMENT:
+                    files = self.materialize_refinement(response, attempt.workspace)
+                else:
+                    self.validate_rebinding(read(response))
+                    files = {REFINED_BINDING: response}
+                attempt.publish(files, transient_inputs=[response])
         else:
             self.managed(stage, synthesis._main,
-                         ['--model', str(self.model), '--rebeca', str(self.rebeca_inventory()),
-                          '--response', str(response), *self.synthesis_options()], expected=expected)
+                         ['--response', str(response), *self.synthesis_options()], expected=expected)
+
+    def materialize_refinement(self, response, work):
+        source = self.model.read_bytes()
+        refined, report = observation_refinement.apply_response(
+            self.refinement_request(), read(response), source, read(self.rebeca_inventory()))
+        atomic_json(work / 'report.json', report)
+        files = {REFINEMENT_REPORT: work / 'report.json', 'model_refinement/response.json': response}
+        if report['accepted']:
+            inventory = observation_refinement.refined_inventory(refined)
+            binding.validate_inputs(read(self.exp.folder / 'colreg_extraction.json'), inventory)
+            atomic_json(work / 'rebeca_extraction.json', inventory)
+            (work / 'model.rebeca').write_bytes(refined)
+            (work / 'model.diff').write_text(''.join(difflib.unified_diff(
+                source.decode('utf-8').splitlines(keepends=True), refined.decode('utf-8').splitlines(keepends=True),
+                fromfile='original.rebeca', tofile='refined.rebeca')))
+            files.update({REFINED_MODEL: work / 'model.rebeca', REFINED_INVENTORY: work / 'rebeca_extraction.json',
+                          'model_refinement/model.diff': work / 'model.diff'})
+        return files
+
+    def validate_rebinding(self, result):
+        colreg, inventory, report = map(read, self.stage_inputs(REBINDING)[:3])
+        binding.validate_result(result, colreg, inventory, schema('semantic-binding.schema.json'))
+        observation_refinement.validate_rebinding(result, report)
 
     def record(self, stage, status):
         record = self.exp.inspect()['stages'][stage]
@@ -339,14 +425,29 @@ class Coordinator:
                 colreg, rebeca = map(read, self.stage_inputs(stage))
                 binding.validate_result(read(folder / 'semantic_binding.json'), colreg, rebeca,
                                         schema('semantic-binding.schema.json'))
+        elif stage == REFINEMENT:
+            source = self.model.read_bytes()
+            refined, report = observation_refinement.apply_response(
+                self.refinement_request(), read(folder / 'model_refinement/response.json'),
+                source, read(self.rebeca_inventory()))
+            if report != read(folder / REFINEMENT_REPORT):
+                raise ValueError('Cached refinement disagrees with validated plan')
+            if report['accepted'] and (refined != (folder / REFINED_MODEL).read_bytes()
+                    or observation_refinement.refined_inventory(refined) != read(folder / REFINED_INVENTORY)):
+                raise ValueError('Cached observation model or inventory disagrees with validated plan')
+        elif stage == REBINDING:
+            self.validate_rebinding(read(folder / REFINED_BINDING))
         elif stage == 'synthesis':
             output = folder / ('result' if scratch else 'synthesis')
             response = read(output / 'response.json')
             report = read(output / 'report.json')
             if not scratch:
                 colreg, bound, inventory = map(read, self.stage_inputs(stage)[:3])
-                source = self.model.read_bytes()
+                source = self.synthesis_sources()[2].read_bytes()
                 options = {'scenario_spec': read(self.scenario), 'regulation': self.colreg.read_bytes()} if self.scenario else {}
+                observation_report = self.synthesis_observation_report()
+                if observation_report is not None:
+                    options['observation_report'] = read(observation_report)
                 request, model = synthesis.prepare(
                     colreg, bound, source, understanding=inventory.get(enrichment.ANNOTATIONS), **options)
                 generated = synthesis.validate_response(response, request, model)
@@ -383,7 +484,8 @@ class Coordinator:
                                  'artifacts': sorted(record['last_success']['artifacts'])}
         if 'verification' not in processed and stages.get('verification', {}).get('status') != 'failed':
             verification = None
-        bound = read(folder / 'semantic_binding.json') if 'binding' in processed else {}
+        bound_path = folder / (REFINED_BINDING if REBINDING in processed else 'semantic_binding.json')
+        bound = read(bound_path) if 'binding' in processed else {}
         synthesis_report = read(folder / 'synthesis/report.json') if 'synthesis' in processed else {}
         colreg = read(folder / 'colreg_extraction.json') if 'colreg_extraction' in processed else {}
         llm = self.state['llm']
@@ -410,8 +512,11 @@ class Coordinator:
             'binding_status': bound.get('status'),
             'synthesis_status': synthesis_report.get('status'),
             'scenario': synthesis_report.get('scenario'),
+            'model_refinement': read(folder / REFINEMENT_REPORT) if REFINEMENT in processed else
+                                self.state.get('refinement_unavailable'),
             'binding_unresolved': bound.get('unresolved_concepts', []),
             'introduced_variables': synthesis_report.get('introduced_variables', []),
+            'verification_inputs': synthesis_report.get('verification_inputs', []),
             'rejected_refinements': synthesis_report.get('rejected_refinements', []),
             'refinement_guard_status': synthesis_report.get('refinement_guard_status', {}),
             'unresolved': synthesis_report.get('unresolved', []),
@@ -488,8 +593,23 @@ class Coordinator:
             started = perf_counter()
             try:
                 self.stages_current()
+                if stage == REFINEMENT:
+                    request = self.refinement_request()
+                    if not request['targets']:
+                        self.state['refinement_unavailable'] = request['unavailable'] or None
+                        self.state['stages'][stage] = {'status': 'skipped', 'reason': 'No supported refinement targets'}
+                        continue
+                if stage == REBINDING and (self.state['stages'][REFINEMENT]['status'] == 'skipped'
+                                           or not read(self.exp.folder / REFINEMENT_REPORT)['accepted']):
+                    self.state['stages'][stage] = {'status': 'skipped', 'reason': 'No accepted model observations'}
+                    continue
                 if stage == 'verification' and not (self.exp.folder / 'synthesis/model.property').is_file():
                     self.state['stages'][stage] = {'status': 'skipped', 'reason': 'Synthesis produced no supported Property'}
+                    return self.report('partial')
+                if stage == 'verification' and requires_verification_inputs(
+                    (self.exp.folder / 'synthesis/model.rebeca').read_bytes()
+                ):
+                    self.state['stages'][stage] = {'status': 'skipped', 'reason': 'External state requires Verification inputs'}
                     return self.report('partial')
                 if stage == 'verification' and digest(self.jar) != read(RMC_CONFIG)['sha256']:
                     raise ValueError(f'Missing or incorrect timing-corrected RMC JAR at {self.jar}. '
@@ -555,6 +675,8 @@ class Coordinator:
                                                 'output_budget': self.output_budget}
         if self.scenario:
             selection['scenario'] = path_key(self.scenario)
+        if self.observation_refinement:
+            selection['model_refinement'] = 'observations'
         return selection
 
     def verification_result(self, *, failed=False):
@@ -596,6 +718,8 @@ def main(argv=None):
     parser.add_argument('--model', type=Path)
     parser.add_argument('--jar', type=Path)
     parser.add_argument('--scenario', type=Path, help='Opt in to a reviewed scenario refinement')
+    parser.add_argument('--no-model-refinement', dest='model_refinement', action='store_false',
+                        help='Skip the observation refinement and rebinding checkpoints')
     parser.add_argument('--experiments-dir', type=Path)
     parser.add_argument('--rebeca-understanding', choices=['off', 'optional', 'required'], default='off',
                         help='Opt in to one model enrichment call, with optional deterministic fallback')

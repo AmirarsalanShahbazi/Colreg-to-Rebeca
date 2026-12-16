@@ -23,6 +23,7 @@ from jsonschema import Draft202012Validator
 from scripts.binding.units import binding_assessments
 from scripts.extraction.colreg_contract import validate_extraction
 from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
+from scripts.extraction.shared_definitions import definition_dependencies
 from scripts.utilities import token_usage
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,6 +76,8 @@ def expected_keys(colreg):
         expected[('entity', name, None)] = {
             s['id'] for s in colreg['extraction']['statements'] if name in s['subjects']}
     for s in colreg['extraction']['statements']:
+        if 'definition_id' in s:
+            continue
         for entity in s['subjects']:
             expected.setdefault(('concept', entity, s['concept']), set()).add(s['id'])
     return expected
@@ -98,6 +101,58 @@ def pointer_value(value, pointer):
 
 def normalized(value):
     return value.replace('_', '').casefold()
+
+
+def definition_groundings(result, colreg, rebeca):
+    """Validate component evidence and return actor-scoped predicates or missing components."""
+    extraction = colreg['extraction']
+    dependencies = definition_dependencies(extraction)
+    scopes = {s['id']: s['subjects'] for s in extraction['statements']}
+    targets = {r['entity']: r['target'] for r in result['bindings'] if r['kind'] == 'entity'}
+    inventories = {c['name']: (i, c) for i, c in enumerate(rebeca['reactive_classes'])}
+    compact = compact_inventory(rebeca) if result.get('definition_bindings') else None
+    groundings = {sid: {} for sid in dependencies}
+    for record in result.get('definition_bindings', []):
+        sid, component = record['statement_id'], record['component_id']
+        if sid not in dependencies or component not in {c['id'] for c in dependencies[sid]['components']}:
+            raise ValueError('Unknown shared definition component binding')
+        if len(scopes[sid]) != 1 or scopes[sid][0] not in targets:
+            raise ValueError('Shared definition component requires one grounded participant')
+        target = targets[scopes[sid][0]]
+        ci, cls = inventories[target['class']]
+        variable = record['variable']
+        if component in groundings[sid] or any(r['variable'] == variable for r in groundings[sid].values()):
+            raise ValueError('Duplicate shared definition component or model field')
+        fields = {v['name']: (i, v) for i, v in enumerate(cls['state_variables'])}
+        if variable not in fields:
+            raise ValueError('Unknown shared definition model field')
+        vi, field = fields[variable]
+        if field['type'] != 'boolean' or field['array_dimensions']:
+            raise ValueError('Shared definition component requires a scalar Boolean field')
+        base = f'/reactive_classes/{ci}/state_variables/{vi}'
+        pointer = record['evidence']
+        if pointer != base and not pointer.startswith(base + '/'):
+            raise ValueError('Shared definition component requires evidence for the selected field')
+        try:
+            pointer_value(compact, pointer)
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            raise ValueError('Invalid shared definition evidence pointer') from exc
+        groundings[sid][component] = record
+
+    resolved, missing = {}, {}
+    for sid, definition in dependencies.items():
+        absent = [c['id'] for c in definition['components'] if c['id'] not in groundings[sid]]
+        if absent:
+            missing[sid] = absent
+            continue
+        resolved[sid] = {
+            'target': targets[scopes[sid][0]],
+            'combine': definition['combine'],
+            'atoms': [(groundings[sid][c['id']]['variable'],
+                       groundings[sid][c['id']]['value_when_true'] == c['required_value'])
+                      for c in definition['components']],
+        }
+    return resolved, missing
 
 
 def validate_boolean_predicates(record, colreg, rebeca):
@@ -230,7 +285,8 @@ def validate_result(result, colreg, rebeca, schema):
         if not declaration_cited or not statement_cited:
             raise ValueError('Evidence must cite a relevant statement and the selected declaration')
         validate_boolean_predicates(b, colreg, rebeca)
-    wanted_status = 'partial' if result['unresolved_concepts'] else 'ok'
+    _, missing = definition_groundings(result, colreg, rebeca)
+    wanted_status = 'partial' if result['unresolved_concepts'] or missing else 'ok'
     if result['status'] != wanted_status:
         raise ValueError('Status disagrees with unresolved coverage')
 
@@ -240,7 +296,7 @@ def transport_schema(value):
     # validation still enforces the unchanged complete output schema.
     if isinstance(value, dict):
         result = {k: transport_schema(v) for k, v in value.items() if k not in ('uniqueItems', '$schema')}
-        for optional in ('boolean_predicates', 'refinement'):
+        for optional in ('boolean_predicates', 'refinement', 'definition_bindings'):
             if optional in result.get('properties', {}) and optional not in result['required']:
                 result['required'].append(optional)  # Empty array or null in strict transport.
         return result

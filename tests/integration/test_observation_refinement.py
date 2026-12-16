@@ -1,0 +1,207 @@
+"""Regression coverage for refinement and rebinding using fixture responses."""
+import json
+from pathlib import Path
+
+import pytest
+
+from scripts.coordinator import pipeline
+from scripts.synthesis import observation_refinement as observations
+from scripts.utilities.experiment_store import REFINED_BINDING, REFINED_MODEL, REFINEMENT_REPORT
+from tests.integration.test_coordinator import invoke, resume, run_setup
+from tests.integration.test_shared_colreg_definitions import RULE, underway
+from tests.synthesis.test_synthesis import expanded_assertions, response as synthesis_response
+
+
+def unresolved_baseline(underway):
+    colreg, binding, source = underway
+    # Synthetic instrumentation fields supply grounded observations of both
+    # the lamp's active state and the position of its fitting.
+    source = source.replace(b'boolean display_on;', b'''
+boolean display_on; // True when the masthead light is actively exhibited.
+boolean mounted_forward; // True when that masthead light is mounted forward.
+''').replace(b'range = 2;', b'''
+range = 2;
+free_of_anchor = true;
+made_fast = false;
+aground = false;
+display_on = false;
+mounted_forward = true;
+''').replace(b'self.tick() after(1);', b'display_on = !display_on; self.tick() after(1);')
+    source = source.replace(b'boolean free_of_anchor; boolean made_fast;',
+                            b'boolean free_of_anchor; // True when the vessel is free of anchor.\nboolean made_fast;')
+    display = binding['bindings'].pop()
+    binding['unresolved_concepts'] = [
+        {**{k: display[k] for k in ('kind', 'entity', 'concept', 'statement_ids')},
+         'reason': 'The duty needs a relationship between two existing observations.'},
+    ]
+    binding['status'] = 'partial'
+    return colreg, binding, source, display
+
+
+def proposal(request):
+    target = request['targets']['stmt02']
+    operands = []
+    for field in ('display_on', 'mounted_forward'):
+        pointer, evidence = next((p, row) for p, row in request['evidence'].items() if row['field'] == field)
+        operands.append({'field': field, 'value': True, 'evidence': pointer,
+                         'support_quote': next(quote for quote in evidence['support'] if '//' in quote),
+                         'reason': 'The model comment identifies this observed component of the duty.'})
+    return {'target': 'stmt02', 'variable': 'obs_forward_masthead_exhibited',
+            'source_pointer': target['source_pointer'], 'combine': 'all', 'operands': operands,
+            'initialization': 'constructor_exit', 'updates': 'message_exit',
+            'justification': 'Active exhibition and forward placement must both be true.', 'assumptions': []}
+
+
+def reply(capsys, args, checkpoint, payload):
+    path = Path(checkpoint['response_path'])
+    path.write_text(json.dumps(payload))
+    return resume(capsys, args, checkpoint, path, rule_id='Test')
+
+
+def test_rule23_refines_rebinds_and_generates_property(capsys, run_setup, tmp_path, underway):
+    common, exp, gate_calls, *_ = run_setup
+    exp = type(exp)('Test', exp.folder.parent)
+    colreg, baseline, source, display = unresolved_baseline(underway)
+    model = tmp_path / 'synthetic.rebeca'
+    model.write_bytes(source)
+    args = [*(arg for arg in common if arg != '--no-model-refinement'), '--colreg', str(RULE), '--model', str(model)]
+    baseline['definition_bindings'].pop(0)
+    code, extraction = invoke(capsys, *args, rule_id='Test')
+    assert code == 0 and extraction['stage'] == 'colreg_extraction'
+    code, binding = reply(capsys, args, extraction, colreg)
+    assert code == 0 and binding['stage'] == 'binding'
+    code, refine = reply(capsys, args, binding, baseline)
+    assert code == 0 and refine['stage'] == 'model_refinement'
+    refinement_packet = pipeline.read(refine['request'])
+    assert refine['agent'] == refinement_packet['agent'] == 'synthesis_agent'
+    assert Path(refinement_packet['schema']).name == 'model-refinement.schema.json'
+    request = refinement_packet['input']
+    assert set(request['targets']) == {'stmt01.at_anchor', 'stmt02'}
+    assert request['colreg']['extraction']['definitions'][0]['id'] == 'rule_3_i'
+
+    pointer, evidence = next((p, row) for p, row in request['evidence'].items() if row['field'] == 'free_of_anchor')
+    anchor_target = 'stmt01.at_anchor'
+    anchor = {**proposal(request), 'target': anchor_target, 'variable': 'obs_anchored',
+              'source_pointer': request['targets'][anchor_target]['source_pointer'], 'updates': 'constructor_only',
+              'justification': 'The model records the inverse of the anchored component.',
+              'operands': [{'field': 'free_of_anchor', 'value': False, 'evidence': pointer,
+                            'support_quote': evidence['support'][0], 'reason': 'Negate the free-of-anchor observation.'}]}
+    code, rebind = reply(capsys, args, refine, {'proposals': [anchor, proposal(request)], 'unresolved': []})
+    assert code == 0 and rebind['stage'] == 'rebinding'
+    assert rebind['agent'] == 'semantic_binding_agent'
+    packet = pipeline.read(rebind['request'])['input']
+    assert len(packet['validated_observations']) == 2
+    refined = (exp.folder / REFINED_MODEL).read_bytes()
+    name = 'obs_forward_masthead_exhibited'
+    assert refined.count(f'{name} = (display_on == true) && (mounted_forward == true);'.encode()) == 2
+    assert b'display_on = !display_on;' in refined
+    assert refined.count(b'obs_anchored = (free_of_anchor == false);') == 1
+    assert model.read_bytes() == source
+
+    fields = packet['rebeca_extraction']['reactive_classes'][0]['state_variables']
+    field_index = next(i for i, field in enumerate(fields) if field['name'] == name)
+    display.update(match_type='semantic', reason='Validated observer captures the full duty.')
+    display['target']['variable'] = name
+    display['evidence'][1]['pointer'] = f'/reactive_classes/0/state_variables/{field_index}'
+    anchor_index = next(i for i, field in enumerate(fields) if field['name'] == 'obs_anchored')
+    component = {'statement_id': 'stmt01', 'component_id': 'at_anchor', 'variable': 'obs_anchored',
+                 'value_when_true': True, 'reason': 'Validated observation represents the positive component.',
+                 'evidence': f'/reactive_classes/0/state_variables/{anchor_index}'}
+    rebound = {**baseline, 'status': 'ok', 'bindings': [*baseline['bindings'], display], 'unresolved_concepts': [],
+               'definition_bindings': [*baseline['definition_bindings'], component]}
+    code, synthesis = reply(capsys, args, rebind, rebound)
+    assert code == 0 and synthesis['stage'] == 'synthesis'
+    synthesis_packet = pipeline.read(synthesis['request'])
+    assert synthesis['agent'] == synthesis_packet['agent'] == refinement_packet['agent']
+    assert synthesis_packet['instructions'] == refinement_packet['instructions']
+    assert Path(synthesis_packet['instructions']).name == 'synthesis_agent.md'
+    assert Path(synthesis_packet['schema']).name == 'synthesis.schema.json'
+    request = synthesis_packet['input']
+    assert request['binding'] == rebound
+    assert any(path.endswith(REFINED_BINDING) for path in request['input_provenance'])
+    result = synthesis_response(request)
+    assert len(expanded_assertions(result['property_content'])) == 2
+    assert f's1.{name} == true' in result['property_content']
+    assert 's1.aground == false' in result['property_content']
+    assert 's1.obs_anchored == false' in result['property_content']
+    code, complete = reply(capsys, args, synthesis, result)
+    assert code == 0 and complete['status'] == 'completed'
+    components = pipeline.read(complete['token_usage'])['components']
+    assert components['model_refinement']['agent'] == components['synthesis']['agent'] == 'synthesis_agent'
+    assert len(gate_calls) == 1  # Test fixture intercepts the verification gate.
+    assert (exp.folder / 'synthesis/model.rebeca').read_bytes() == refined
+    assert model.read_bytes() == source
+    stages = exp.inspect()['stages']
+    assert all(stages[s]['status'] == 'current' for s in ('model_refinement', 'rebinding', 'synthesis'))
+    # Reuse exercises deterministic reconstruction and revalidates the refined handoff.
+    code, complete = invoke(capsys, *args, rule_id='Test')
+    assert code == 0 and complete['status'] == 'completed'
+    assert pipeline.read(complete['report'])['stages']['rebinding']['status'] == 'reused'
+
+
+@pytest.mark.parametrize('problem', ['assumptions', 'quote', 'early_return', 'stale_runtime'])
+def test_rejects_invalid_observation_plans(underway, problem):
+    colreg, binding, source, _ = unresolved_baseline(underway)
+    if problem == 'early_return':
+        source = source.replace(b'display_on = !display_on;', b'if (display_on) return; display_on = !display_on;')
+    inventory = observations.refined_inventory(source)
+    request = observations.prepare(colreg, binding, inventory, source)
+    plan = proposal(request)
+    if problem == 'assumptions':
+        plan['assumptions'] = ['Assume the vessel always has a forward fitting.']
+    elif problem == 'quote':
+        plan['operands'][0]['support_quote'] = 'Invented lamp evidence.'
+    elif problem == 'stale_runtime':
+        plan['updates'] = 'constructor_only'
+    refined, report = observations.apply_response(request, {'proposals': [plan], 'unresolved': []}, source, inventory)
+    assert refined == source and not report['accepted']
+    expected = {'assumptions': 'Unreviewed assumptions', 'quote': 'exact supporting',
+                'early_return': 'early return', 'stale_runtime': 'unused by runtime code'}
+    assert expected[problem] in report['unresolved']['stmt02']
+
+
+def test_rebinding_cannot_invert_or_repurpose_a_definition_observation():
+    accepted = {'variable': 'obs_at_anchor',
+                'requirement': {'statement_id': 'stmt01', 'component_id': 'at_anchor'}}
+    mapped = {'statement_id': 'stmt01', 'component_id': 'at_anchor',
+              'variable': 'obs_at_anchor', 'value_when_true': False}
+    result = {'bindings': [], 'definition_bindings': [mapped], 'unresolved_concepts': []}
+    with pytest.raises(ValueError, match='outside its validated definition component'):
+        observations.validate_rebinding(result, {'accepted': [accepted]})
+    mapped.update(value_when_true=True, component_id='aground')
+    with pytest.raises(ValueError, match='outside its validated definition component'):
+        observations.validate_rebinding(result, {'accepted': [accepted]})
+
+
+def test_missing_underway_evidence_leaves_original_rule23_unresolved(capsys, tmp_path, underway):
+    colreg, baseline, _, _ = unresolved_baseline(underway)
+    # Use the actual model with a saved partial Binding rather than call an agent.
+    baseline['definition_bindings'] = []
+    args = ['--experiments-dir', str(tmp_path / 'experiments'), '--colreg', str(RULE)]
+    code, extraction = invoke(capsys, *args, rule_id='Test')
+    assert code == 0
+    code, binding = reply(capsys, args, extraction, colreg)
+    assert code == 0
+    classes = pipeline.read(binding['request'])['input']['rebeca_extraction']['reactive_classes']
+    ship = next(i for i, row in enumerate(classes) if row['name'] == 'Ship')
+    baseline['bindings'][0]['evidence'][1]['pointer'] = f'/reactive_classes/{ship}'
+    code, refine = reply(capsys, args, binding, baseline)
+    assert code == 0 and refine['stage'] == 'model_refinement'
+    request = pipeline.read(refine['request'])['input']
+    assert set(request['targets']) == {
+        'stmt01.at_anchor', 'stmt01.made_fast_to_shore', 'stmt01.aground', 'stmt02'}
+    unavailable = [{'target': key, 'reason': 'The existing model lacks evidence for this observation.'}
+                   for key in request['targets']]
+    code, synthesis = reply(capsys, args, refine, {'proposals': [], 'unresolved': unavailable})
+    assert code == 0 and synthesis['stage'] == 'synthesis'
+    request = pipeline.read(synthesis['request'])['input']
+    assert not request['canonical_supported_property']
+    code, terminal = reply(capsys, args, synthesis, synthesis_response(request))
+    assert code == 0 and terminal['status'] == 'partial'
+    folder = Path(terminal['report']).parent
+    assert not (folder / REFINED_MODEL).exists()
+    assert not (folder / 'synthesis/model.property').exists()
+    assert len(pipeline.read(folder / REFINEMENT_REPORT)['unresolved']) == 4
+    report = pipeline.read(terminal['report'])
+    assert report['stages']['rebinding']['status'] == 'skipped'
+    assert report['stages']['verification']['status'] == 'skipped'

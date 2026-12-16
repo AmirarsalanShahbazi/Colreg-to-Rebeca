@@ -8,6 +8,11 @@ from typing import IO
 from urllib.parse import urlparse
 
 ALLOWED_BASE = Path("/").resolve()
+EXTERNAL_STATE_MARKER = "// COLREG external state requires Verification inputs"
+
+
+def requires_verification_inputs(source: bytes) -> bool:
+    return EXTERNAL_STATE_MARKER.encode("ascii") in source
 
 
 def safe_path(p: str) -> Path:

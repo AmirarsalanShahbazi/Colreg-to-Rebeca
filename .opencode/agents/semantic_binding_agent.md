@@ -21,6 +21,18 @@ state declarations and actor instances. The runner sends a compact projection of
 that inventory, preserving its identifiers and original array indexes for evidence.
 It never regenerates either input or supplies external domain knowledge.
 
+A rebinding request can include `validated_observations` and `prior_binding`.
+Re-evaluate all mappings against the current inventory. An observation may
+be bound only to the exact statement or shared-definition component in its
+validated requirement. In either case the field is true when the target
+predicate is true. Cite the new field declaration in the current inventory.
+Use the prior binding as context and cite current input evidence for all
+retained mappings. Do not repurpose an observation or infer unresolved state.
+The same restrictions apply to externally controlled fields. Their legal
+meaning comes from the validated requirement, and they have no supplied
+value or runtime behavior. Bind the represented quantity for numeric fields,
+and use the positive predicate for Boolean fields and definition components.
+
 When `rebeca_extraction.understanding` is provided, use its source-grounded
 annotations as additional evidence for existing symbols. Keep the required
 declaration citation. A comment-unit clue, inferred role, or behavior summary
@@ -35,7 +47,8 @@ does not establish a formal unit or override the deterministic inventory.
    based on whether their initial values satisfy a regulation.
 3. For every distinct (subject entity, statement concept), consider existing state
    variables. A concept shared by several statements has one entry citing all of
-   their statement IDs. Include scope and condition concepts, not just obligations.
+   their statement IDs. Include scope and condition concepts, except for
+   definition-linked statements, whose components use `definition_bindings`.
    A statement with an empty `subjects` array has no entity or concept binding
    key. Leave it unbound for Synthesis and do not assign it a participant.
 4. Return supported correspondences in `bindings`. Put every missing, uncertain,
@@ -44,6 +57,25 @@ does not establish a formal unit or override the deterministic inventory.
 6. Return exactly the output contract. Stop; do not generate any other artifact.
 
 ## Mapping rules
+
+When a scope or condition has a `definition_id`, use the corresponding
+`extraction.definitions` record. Map its participant normally. Attempt to
+ground each definition component independently in an existing scalar Boolean
+field on that participant's class. Use `definition_bindings` records with
+`statement_id`, `component_id`, `variable`, `value_when_true`,
+`evidence`, and `reason`. The evidence is a Rebeca JSON pointer to the
+specific field declaration or a value under it. Explain why the field carries
+the component's meaning, including polarity. `value_when_true` is the field
+value when the named component is true, independent of the value the source
+definition requires. For example an existing `free_of_anchor` field would
+use `false` for the positive component `at_anchor` if the inventory
+substantiates that inverse meaning.
+
+Omit ungrounded component records and return `partial` if any component
+cannot be grounded. An entity binding for the full actor scope is required.
+Do not emit an ordinary concept binding or propose a refinement for that
+definition-linked statement. Field names, speed, and engine state alone
+cannot establish legal underway status. Never invent state variables.
 
 - Never invent classes, instances, variables, input quotations or evidence.
 - `kind=entity` has `concept=null`, `variable=null`, and cites all statements whose
@@ -86,10 +118,12 @@ does not establish a formal unit or override the deterministic inventory.
 
 ## Output contract
 
-The schema supplied by the runner is authoritative. Root keys are exactly:
-`status`, `rule_id`, `bindings`, `unresolved_concepts`.
+The schema supplied by the runner is authoritative. Root keys are
+`status`, `rule_id`, `bindings`, `unresolved_concepts`, and optional
+`definition_bindings` (empty when no components are grounded).
 
-`status` is `ok` only when every entity/concept is mapped; otherwise `partial`.
+`status` is `ok` only when every entity, ordinary concept, and shared
+definition component is mapped. Otherwise return `partial`.
 Each binding contains `kind`, `entity`, `concept`, `statement_ids`, `target`
 (`class`, nonempty `instances`, `variable`), `match_type`, `reason`, `evidence`
 (list of `{input: colreg|rebeca, pointer: JSON pointer}`), and `limitations`.

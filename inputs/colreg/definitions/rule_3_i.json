@@ -1,0 +1,15 @@
+{
+  "id": "rule_3_i",
+  "term": "underway",
+  "source": {
+    "reference": "COLREG Rule 3(i)",
+    "url": "https://www.samgongustofa.is/media/log-og-reglur/COLREG-Consolidated-2018.pdf"
+  },
+  "text": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground.",
+  "combine": "all",
+  "components": [
+    {"id": "at_anchor", "source_text": "at anchor", "required_value": false},
+    {"id": "made_fast_to_shore", "source_text": "made fast to the shore", "required_value": false},
+    {"id": "aground", "source_text": "aground", "required_value": false}
+  ]
+}

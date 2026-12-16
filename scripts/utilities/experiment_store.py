@@ -25,15 +25,25 @@ ENRICHED_REBECA = 'rebeca_understanding/enriched.json'
 ENRICHMENT_PATCH = 'rebeca_understanding/patch.json'
 ENRICHMENT_DIAGNOSTICS = 'rebeca_understanding/diagnostics.json'
 ENRICHED_STAGES = (*STAGES[:2], UNDERSTANDING, *STAGES[2:])
+REFINEMENT = 'model_refinement'
+REBINDING = 'rebinding'
+REFINEMENT_REPORT = 'model_refinement/report.json'
+REFINED_MODEL = 'model_refinement/model.rebeca'
+REFINED_INVENTORY = 'model_refinement/rebeca_extraction.json'
+REFINED_BINDING = 'model_refinement/semantic_binding.json'
+OPTIONAL_STAGES = (UNDERSTANDING, REFINEMENT, REBINDING)
+ALL_STAGES = (*ENRICHED_STAGES[:-2], REFINEMENT, REBINDING, *ENRICHED_STAGES[-2:])
 DEPENDENCIES = {'colreg_extraction': (), 'rebeca_extraction': (),
                 'binding': ('colreg_extraction', 'rebeca_extraction'),
                 'synthesis': ('colreg_extraction', 'rebeca_extraction', 'binding'),
-                'verification': ('synthesis',), UNDERSTANDING: ('rebeca_extraction',)}
+                'verification': ('synthesis',), UNDERSTANDING: ('rebeca_extraction',),
+                REFINEMENT: ('binding',), REBINDING: (REFINEMENT,)}
 REQUIRED = {'colreg_extraction': {'colreg_extraction.json'},
             'rebeca_extraction': {'rebeca_extraction.json'}, 'binding': {'semantic_binding.json'},
             'synthesis': {'synthesis/model.rebeca', 'synthesis/report.json'},
             'verification': {'verification/result.json'},
-            UNDERSTANDING: {ENRICHED_REBECA, ENRICHMENT_PATCH, ENRICHMENT_DIAGNOSTICS}}
+            UNDERSTANDING: {ENRICHED_REBECA, ENRICHMENT_PATCH, ENRICHMENT_DIAGNOSTICS},
+            REFINEMENT: {REFINEMENT_REPORT}, REBINDING: {REFINED_BINDING}}
 
 
 def digest(path: str | Path) -> str | None:
@@ -78,13 +88,15 @@ class Experiment:
         baseline = DEPENDENCIES[stage]
         if stage == 'binding' and path_key(self.folder / ENRICHED_REBECA) in inputs:
             return (*baseline, UNDERSTANDING)
+        if stage == 'synthesis' and path_key(self.folder / REFINED_BINDING) in inputs:
+            return (*baseline, REBINDING)
         return baseline
 
     def inspect(self) -> dict[str, Any]:
         data: dict[str, Any] = json.loads(self.manifest.read_text()) if self.manifest.exists() else {
             'schema_version': '1.0', 'rule': self.rule, 'stages': {}}
-        for stage in ENRICHED_STAGES:
-            if stage == UNDERSTANDING and stage not in data['stages']:
+        for stage in ALL_STAGES:
+            if stage in OPTIONAL_STAGES and stage not in data['stages']:
                 continue
             record = data['stages'].setdefault(stage, {})
             success = record.get('last_success')
@@ -101,7 +113,7 @@ class Experiment:
 
     @contextmanager
     def attempt(self, stage: str, inputs: Iterable[str | Path], *, provenance: dict[str, Any] | None = None) -> Iterator[Attempt]:
-        if stage not in ENRICHED_STAGES:
+        if stage not in ALL_STAGES:
             raise ValueError('Unknown stage')
         self.folder.mkdir(parents=True, exist_ok=True)
         self.work_root.mkdir(parents=True, exist_ok=True)
@@ -173,6 +185,8 @@ class Attempt:
         for name, source in files.items():
             path = Path(name)
             allowed = name in REQUIRED[self.stage]
+            allowed |= self.stage == REFINEMENT and name in {
+                REFINED_MODEL, REFINED_INVENTORY, 'model_refinement/response.json', 'model_refinement/model.diff'}
             allowed |= name.startswith({'colreg_extraction': 'extraction/', 'binding': 'semantic_binding.', 'synthesis': 'synthesis/',
                                        'verification': 'verification/'}.get(self.stage, '\0'))
             if (not allowed or not (folder / path).resolve().is_relative_to(folder.resolve())

@@ -27,6 +27,7 @@ Operates on one `colreg_input` per invocation.
 |----------------|--------|----------|-------------|
 | `rule_id`      | string | yes      | Rule identifier, e.g. `Rule-22a` |
 | `colreg_input` | string | yes      | Path to the natural-language COLREG rule text |
+| `referenced_definitions` | array | no | Source records and reviewed Boolean components supplied separately from the operative text |
 | `output_file`  | string | yes      | Path of the single JSON artifact to create |
 
 Schema: `schemas/colreg-extractor.schema.json`.
@@ -51,7 +52,7 @@ Do not search the repository, inspect tests, run shell/Python commands, look for
 
 ### 1. Source grounding
 
-- Extract only information supported by `colreg_input`.
+- Extract operative statements only from `colreg_input`. Use supplied definitions only to identify dependencies and explain the terms they define.
 - Preserve a short exact `source_text` for every entity and statement.
 - Do not invent actors, thresholds, meanings, exceptions, or causal relationships.
 - Do not use external maritime knowledge.
@@ -89,6 +90,16 @@ Use `applies_when` to connect a statement to the IDs of scope/condition statemen
 Do not put natural-language conditions or expressions directly inside `applies_when`.
 Extract governing introductory scope as its own statement and link it to each
 affected obligation, including when that scope has no numerical comparison.
+
+For each supplied shared definition, copy the entire record verbatim into
+`extraction.definitions`, including its source reference and components. Extract
+the term's occurrence as a separate qualitative `scope` or `condition` with
+`source_text` quoting just the term, `definition_id` matching the record,
+and null `operator`, `value`, and `unit`. Keep other applicability
+conditions separate. Link every affected operative statement to the condition
+through `applies_when`. The definition text and its components are context
+and must never become statements or new obligations. Do not request an
+external applicability assumption for a shared definition guard.
 
 List declared participants in `subjects`, including a participant inherited
 unambiguously from the source's governing clause. Use an empty list when the
@@ -145,7 +156,10 @@ under stated applicability. Leave the external facts unresolved.
 
 ### 8. References
 
-Record only explicit identifiable references to another Rule, Section, or Annex.
+Record explicit identifiable references to another Rule, Section, or Annex in
+`references`. Preserve supplied shared-definition dependencies separately via
+`definitions` and `definition_id`, even when the operative text uses the term
+without naming the rule that defines it.
 
 Do not add:
 

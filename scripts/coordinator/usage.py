@@ -7,11 +7,11 @@ from time import time
 from uuid import uuid4
 
 from scripts.utilities import token_usage as meter
-from scripts.utilities.experiment_store import UNDERSTANDING, path_key
+from scripts.utilities.experiment_store import OPTIONAL_STAGES, REBINDING, REFINEMENT, UNDERSTANDING, path_key
 
 AGENTS = {'coordinator': 'colreg_to_rebeca', 'colreg_extraction': 'colreg_extractor',
           UNDERSTANDING: 'rebeca_understanding_agent', 'binding': 'semantic_binding_agent',
-          'synthesis': 'synthesis_agent'}
+          'synthesis': 'synthesis_agent', REFINEMENT: 'synthesis_agent', REBINDING: 'semantic_binding_agent'}
 DETERMINISTIC = ('rebeca_extraction', 'verification', 'reporting')
 
 
@@ -138,7 +138,7 @@ def summarize(state, stages, root):
     all_actual = [coordinator]
     all_specialist_estimates = []
     for stage, agent in AGENTS.items():
-        if stage == 'coordinator' or (stage == UNDERSTANDING and stage not in stages):
+        if stage == 'coordinator' or (stage in OPTIONAL_STAGES and stage not in stages):
             continue
         passes = [call for call in state['llm'] if call['stage'] == stage]
         rows = [call.get('actual', meter.actual({'input_tokens': call['input_tokens'],

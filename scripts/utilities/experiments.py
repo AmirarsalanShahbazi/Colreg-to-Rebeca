@@ -7,6 +7,7 @@ import sys
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.extraction.colreg_contract import validate_extraction
+from scripts.extraction.shared_definitions import definition_paths
 from scripts.utilities.experiment_store import Experiment
 
 
@@ -24,11 +25,13 @@ def main(argv=None):
         return 0
     if not args.source:
         parser.error('publish-colreg requires --source')
-    inputs = [args.source] + ([args.colreg_input] if args.colreg_input else [])
+    inputs = [args.source]
+    if args.colreg_input:
+        inputs.extend((args.colreg_input, *definition_paths(args.colreg_input)))
     with experiment.attempt('colreg_extraction', inputs, provenance={
             'execution': 'import_existing_agent_response', 'raw_source_available': bool(args.colreg_input)}) as attempt:
         data = json.loads(args.source.read_text())
-        validate_extraction(data)
+        validate_extraction(data, regulation=args.colreg_input)
         attempt.publish({'colreg_extraction.json': args.source})
     return 0
 

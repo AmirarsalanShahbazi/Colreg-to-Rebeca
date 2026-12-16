@@ -225,6 +225,46 @@
           }
         }
       }
+    },
+    "definition_bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "statement_id",
+          "component_id",
+          "variable",
+          "value_when_true",
+          "evidence",
+          "reason"
+        ],
+        "properties": {
+          "statement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variable": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_when_true": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "^/reactive_classes/"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

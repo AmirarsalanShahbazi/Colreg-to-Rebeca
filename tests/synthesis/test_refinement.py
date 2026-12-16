@@ -134,6 +134,7 @@ def test_optional_refinement_contract_is_valid_in_local_and_strict_transport_sch
     for row in binding['bindings']:
         row['boolean_predicates'] = []
     binding['unresolved_concepts'][0]['refinement'] = None
+    binding['definition_bindings'] = []
     jsonschema.validate(binding, strict)
 
 

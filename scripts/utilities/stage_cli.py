@@ -62,7 +62,7 @@ def managed_main(
                       supplied('--binding', folder / 'semantic_binding.json'),
                       supplied('--rebeca', folder / 'rebeca_extraction.json'),
                       supplied('--model', ROOT / 'inputs/rebeca/original_model.rebeca')]
-            for flag in ('--scenario', '--regulation'):
+            for flag in ('--scenario', '--regulation', '--observation-report'):
                 if flag in args:
                     inputs.append(Path(args[args.index(flag) + 1]))
         elif stage == 'verification':
