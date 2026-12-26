@@ -149,6 +149,7 @@ def test_optional_enrichment_falls_back_without_losing_extraction(capsys, run_se
         code, result = invoke(capsys, *args, '--resume', result['request_id'],
                               '--agent-error', 'Specialist not available')
     assert code == 0 and result['stage'] == 'binding'
+    assert result.get('warnings') and any(w['stage'] == UNDERSTANDING for w in result['warnings'])
     assert 'understanding' not in pipeline.read(result['request'])['input']['rebeca_extraction']
     assert original.read_bytes() == prior
     assert not (exp.folder / ENRICHED_REBECA).exists()

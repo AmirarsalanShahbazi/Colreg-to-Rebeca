@@ -22,9 +22,13 @@ amend the inventory, built-in unit annotations, or constructor values.
 
 - Describe important constants and state variables using existing names and
   1-based exact source quotes. Mark their role and whether the description is
-  documented or inferred. Place natural-language unit clues in `unit` with
-  basis `comment` or `inferred_from_operations`. For a comment clue, copy the
-  exact unit phrase as written. Cite associated source.
+  `documented` or `inferred`. Use `documented` ONLY when citing an actual
+  source comment (`//` or `/* ... */`) on the same line or contiguously above
+  the declaration (or method header). For uncommented code or declarations,
+  always use `inferred`—a bare declaration without a comment is NOT documented
+  evidence and never proves runtime behavior. Place natural-language unit clues
+  in `unit` with basis `comment` or `inferred_from_operations`. For a comment
+  clue, copy the exact unit phrase as written. Cite associated source.
   Document scaling uncertainty. Knots in a comment alone do not establish a
   regulatory maximum speed.
 - Describe important constructor or runtime assignments inside each relevant

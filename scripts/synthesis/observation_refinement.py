@@ -46,6 +46,7 @@ def prepare(colreg, binding, inventory, source):
                   if row['kind'] == 'concept' for sid in row['statement_ids']}
     targets = {}
     unavailable = {}
+    concept_groups = defaultdict(list)
     for sid in sorted(needed):
         position, statement = statements[sid]
         subject, = statement['subjects'] if len(statement['subjects']) == 1 else (None,)
@@ -64,10 +65,36 @@ def prepare(colreg, binding, inventory, source):
             if subject not in actors or not (qualitative or numeric_statement(statement)):
                 unavailable[key] = 'Refinement requires one bound participant and a supported scalar target'
                 continue
-            targets[key] = {'statement_id': sid, 'component_id': component, 'entity': subject,
-                            'actor': actors[subject], 'source_pointer': pointer, 'reason': reason,
-                            'value_kind': 'boolean' if qualitative else 'numeric',
-                            'unit': statement['unit'] if not qualitative else None}
+            entry = {'statement_id': sid, 'component_id': component, 'entity': subject,
+                     'actor': actors[subject], 'source_pointer': pointer, 'reason': reason,
+                     'value_kind': 'boolean' if qualitative else 'numeric',
+                     'unit': statement['unit'] if not qualitative else None}
+            if component is None:
+                concept_groups[(subject, statement['concept'])].append((key, entry))
+            else:
+                targets[key] = entry
+    for (subject, concept), items in concept_groups.items():
+        if len(items) == 1:
+            key, entry = items[0]
+            entry['statement_ids'] = [entry['statement_id']]
+            targets[key] = entry
+            continue
+        kinds = {(entry['value_kind'], entry['unit']) for _, entry in items}
+        if len(kinds) != 1:
+            for key, _ in items:
+                unavailable[key] = (
+                    f'Conflicting value kinds or units share concept ({subject}, {concept})')
+            continue
+        primary_key, primary = items[0]
+        all_sids = [entry['statement_id'] for _, entry in items]
+        all_pointers = [entry['source_pointer'] for _, entry in items]
+        all_reasons = list(dict.fromkeys(entry['reason'] for _, entry in items))
+        targets[primary_key] = {
+            **primary,
+            'statement_ids': all_sids,
+            'source_pointers': all_pointers,
+            'reason': '; '.join(all_reasons),
+        }
 
     projection = compact_inventory(inventory)
     names = {entry['actor']['class'] for entry in targets.values()}
@@ -301,20 +328,34 @@ def verification_state(source, model, report):
 
 def validate_rebinding(result, report):
     # New fields may ground only the exact statements/components they were
-    # accepted for. Each observation expresses the positive target predicate.
-    additions = {row['variable']: row['requirement'] for row in report['accepted']}
+    # accepted for. Independent Boolean inputs support explicit true/false
+    # statement polarity (e.g. negated conditions or exceptions).
+    additions = {row['variable']: row for row in report['accepted']}
     for row in result['bindings']:
-        target = additions.get(row['target']['variable'])
-        if target and (target['component_id'] is not None or row['entity'] != target['entity']
-                       or row['target']['class'] != target['actor']['class']
-                       or set(row['target']['instances']) != set(target['actor']['instances'])
-                       or row['statement_ids'] != [target['statement_id']]
-                       or row.get('boolean_predicates', []) != (
-                           [{'statement_id': target['statement_id'], 'value': True}]
-                           if target.get('value_kind', 'boolean') == 'boolean' else [])):
+        accepted = additions.get(row['target']['variable'])
+        if not accepted:
+            continue
+        target = accepted['requirement']
+        expected_sids = target.get('statement_ids') or [target['statement_id']]
+        preds = row.get('boolean_predicates', [])
+        if target.get('value_kind', 'boolean') == 'boolean':
+            allow_negative = accepted.get('kind') == 'independent'
+            valid_preds = (
+                len(preds) == len(expected_sids)
+                and {p['statement_id'] for p in preds} == set(expected_sids)
+                and all(type(p['value']) is bool and (allow_negative or p['value'] is True) for p in preds)
+            )
+        else:
+            valid_preds = preds == []
+        if (target['component_id'] is not None or row['entity'] != target['entity']
+                or row['target']['class'] != target['actor']['class']
+                or set(row['target']['instances']) != set(target['actor']['instances'])
+                or set(row['statement_ids']) != set(expected_sids)
+                or not valid_preds):
             raise ValueError('Rebinding used an observation outside its validated meaning')
     for row in result.get('definition_bindings', []):
-        target = additions.get(row['variable'])
+        accepted = additions.get(row['variable'])
+        target = accepted['requirement'] if accepted else None
         if target and (row['statement_id'] != target['statement_id']
                        or row['component_id'] != target['component_id'] or not row['value_when_true']):
             raise ValueError('Rebinding used an observation outside its validated definition component')

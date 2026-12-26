@@ -323,6 +323,8 @@ class Coordinator:
         else:
             atomic_json(request_path, request, compact=True)
         usage.measure_handoff(self.state, request_path, handoff)
+        if self.state.get('warnings'):
+            handoff['warnings'] = list(self.state['warnings'])
         self.state['pending'] = {'request_id': request['request_id'], 'stage': stage, 'inputs': tracked,
                                  'delegation_prompt': delegate_prompt, 'dispatched_epoch': time(),
                                  'request_sha256': digest(request_path)}
@@ -525,6 +527,7 @@ class Coordinator:
             'interpretation': synthesis_report.get('interpretation'),
             'regulatory_compliance': 'not_established',
             'llm': {'passes_reported_this_invocation': len(llm), **totals, 'passes': llm},
+            **({'warnings': list(self.state['warnings'])} if self.state.get('warnings') else {}),
             'error': error,
         }
         self.state['usage']['finished_epoch'] = time()
@@ -541,8 +544,11 @@ class Coordinator:
             atomic_json(self.report_path, report)
             target = self.report_path
         atomic_json(self.state_path, self.state)
-        return {'status': status, 'rule': self.exp.rule, 'report': str(target), 'error': error,
-                'run_id': report['run_id'], 'token_usage': str(token_path)}
+        result = {'status': status, 'rule': self.exp.rule, 'report': str(target), 'error': error,
+                  'run_id': report['run_id'], 'token_usage': str(token_path)}
+        if self.state.get('warnings'):
+            result['warnings'] = list(self.state['warnings'])
+        return result
 
     def publish_usage(self):
         measured = self.state['usage']
@@ -648,7 +654,14 @@ class Coordinator:
                 atomic_json(self.state_path, self.state)
             except Exception as exc:
                 if stage == UNDERSTANDING and self.understanding_mode == 'optional':
-                    self.state['stages'][stage] = {'status': 'fallback', 'reason': str(exc)}
+                    warning = f'Optional stage {stage} fell back ({type(exc).__name__}): {exc}'
+                    print(f'WARNING: {warning}', file=sys.stderr)
+                    self.state['stages'][stage] = {
+                        'status': 'fallback',
+                        'error_type': type(exc).__name__,
+                        'reason': str(exc),
+                    }
+                    self.state.setdefault('warnings', []).append({'stage': stage, 'message': warning})
                     self.state['pending'] = None
                     atomic_json(self.state_path, self.state)
                     continue

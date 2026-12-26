@@ -118,7 +118,7 @@ def test_rule23_refines_rebinds_and_generates_property(capsys, run_setup, tmp_pa
     assert Path(synthesis_packet['schema']).name == 'synthesis.schema.json'
     request = synthesis_packet['input']
     assert request['binding'] == rebound
-    assert any(path.endswith(REFINED_BINDING) for path in request['input_provenance'])
+    assert any(Path(path).as_posix().endswith(REFINED_BINDING) for path in request['input_provenance'])
     result = synthesis_response(request)
     assert len(expanded_assertions(result['property_content'])) == 2
     assert f's1.{name} == true' in result['property_content']
@@ -171,6 +171,90 @@ def test_rebinding_cannot_invert_or_repurpose_a_definition_observation():
     mapped.update(value_when_true=True, component_id='aground')
     with pytest.raises(ValueError, match='outside its validated definition component'):
         observations.validate_rebinding(result, {'accepted': [accepted]})
+
+
+def test_rebinding_supports_negative_and_grouped_independent_boolean_inputs():
+    grouped = {
+        'variable': 'input_bell_provided',
+        'kind': 'independent',
+        'requirement': {
+            'statement_id': 'stmt04',
+            'statement_ids': ['stmt04', 'stmt11'],
+            'component_id': None,
+            'entity': 'vessel',
+            'actor': {'class': 'Ship', 'instances': ['s1', 's2']},
+            'value_kind': 'boolean',
+        },
+    }
+    valid_group = {
+        'bindings': [{
+            'kind': 'concept', 'entity': 'vessel', 'statement_ids': ['stmt04', 'stmt11'],
+            'target': {'class': 'Ship', 'instances': ['s1', 's2'], 'variable': 'input_bell_provided'},
+            'boolean_predicates': [
+                {'statement_id': 'stmt04', 'value': True},
+                {'statement_id': 'stmt11', 'value': False},
+            ],
+        }],
+        'definition_bindings': [],
+        'unresolved_concepts': [],
+    }
+    observations.validate_rebinding(valid_group, {'accepted': [grouped]})
+
+    single_negative = {
+        'variable': 'input_appliances_carried',
+        'kind': 'independent',
+        'requirement': {
+            'statement_id': 'stmt03',
+            'component_id': None,
+            'entity': 'vessel',
+            'actor': {'class': 'Ship', 'instances': ['s1', 's2']},
+            'value_kind': 'boolean',
+        },
+    }
+    observations.validate_rebinding({
+        'bindings': [{
+            'kind': 'concept', 'entity': 'vessel', 'statement_ids': ['stmt03'],
+            'target': {'class': 'Ship', 'instances': ['s1', 's2'], 'variable': 'input_appliances_carried'},
+            'boolean_predicates': [{'statement_id': 'stmt03', 'value': False}],
+        }],
+        'definition_bindings': [],
+        'unresolved_concepts': [],
+    }, {'accepted': [single_negative]})
+
+    derived = {**single_negative, 'variable': 'obs_appliances_carried', 'kind': 'derived'}
+    with pytest.raises(ValueError, match='outside its validated meaning'):
+        observations.validate_rebinding({
+            'bindings': [{
+                'kind': 'concept', 'entity': 'vessel', 'statement_ids': ['stmt03'],
+                'target': {'class': 'Ship', 'instances': ['s1', 's2'], 'variable': 'obs_appliances_carried'},
+                'boolean_predicates': [{'statement_id': 'stmt03', 'value': False}],
+            }],
+            'definition_bindings': [],
+            'unresolved_concepts': [],
+        }, {'accepted': [derived]})
+
+
+def test_prepare_groups_repeated_concept_across_obligation_and_exception(underway):
+    colreg, binding, source = underway
+    colreg['extraction']['definitions'] = []
+    colreg['extraction']['statements'] = [
+        {'id': 'stmt01', 'role': 'obligation', 'subjects': ['vessel'], 'concept': 'bell_provision',
+         'predicate': 'Bell provided', 'source_text': 'shall be provided with a bell',
+         'operator': None, 'value': None, 'unit': None, 'applies_when': []},
+        {'id': 'stmt02', 'role': 'exception', 'subjects': ['vessel'], 'concept': 'bell_provision',
+         'predicate': 'Bell replaced', 'source_text': 'bell may be replaced',
+         'operator': None, 'value': None, 'unit': None, 'applies_when': []},
+    ]
+    binding['bindings'] = [binding['bindings'][0]]
+    binding['definition_bindings'] = []
+    binding['unresolved_concepts'] = [
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'bell_provision',
+         'statement_ids': ['stmt01', 'stmt02'], 'reason': 'No bell state in model.'}
+    ]
+    request = observations.prepare(colreg, binding, observations.refined_inventory(source), source)
+    assert list(request['targets']) == ['stmt01']
+    assert request['targets']['stmt01']['statement_ids'] == ['stmt01', 'stmt02']
+    assert not request['unavailable']
 
 
 def test_missing_underway_evidence_leaves_original_rule23_unresolved(capsys, tmp_path, underway):

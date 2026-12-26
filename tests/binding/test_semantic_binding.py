@@ -171,6 +171,39 @@ def test_rejects_numeric_constraint_on_boolean(inputs, schema):
         module.validate_result(with_binding(colreg), colreg, rebeca, schema)
 
 
+def test_rejects_boolean_constraint_on_numeric(inputs, schema):
+    colreg, rebeca = inputs
+    colreg = copy.deepcopy(colreg)
+    rebeca = copy.deepcopy(rebeca)
+    sid = with_binding(colreg)['bindings'][1]['statement_ids'][0]
+    statement = next(s for s in colreg['extraction']['statements'] if s['id'] == sid)
+    statement.update(operator='==', value=True, unit=None)
+    rebeca['reactive_classes'][0]['state_variables'][0]['type'] = 'int'
+    with pytest.raises(ValueError, match='type is incompatible'):
+        module.validate_result(with_binding(colreg), colreg, rebeca, schema)
+
+
+def test_external_input_allows_limitations_and_negative_boolean_predicate(inputs, schema):
+    colreg, rebeca = inputs
+    colreg = copy.deepcopy(colreg)
+    rebeca = copy.deepcopy(rebeca)
+    result = with_binding(colreg)
+    record = result['bindings'][1]
+    sid, = record['statement_ids']
+    statement = next(s for s in colreg['extraction']['statements'] if s['id'] == sid)
+    statement.update(operator=None, value=None, unit=None)
+    var = rebeca['reactive_classes'][0]['state_variables'][0]
+    var.update(name='input_test_flag', type='boolean')
+    var.pop('constructor_initialization', None)
+    var.pop('declaration_initializer', None)
+    record['target']['variable'] = 'input_test_flag'
+    record['limitations'] = ['Externally controlled verification input with no initialization.']
+    record['boolean_predicates'] = [{'statement_id': sid, 'value': False}]
+    module.validate_result(result, colreg, rebeca, schema)
+    statement['role'] = 'exception'
+    module.validate_result(result, colreg, rebeca, schema)
+
+
 def test_entity_and_containing_declaration_list_are_valid_evidence(inputs, schema):
     result = with_binding(inputs[0])
     result['bindings'][0]['evidence'][0]['pointer'] = '/extraction/entities/0'

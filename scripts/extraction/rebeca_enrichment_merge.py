@@ -100,6 +100,65 @@ class SourceEvidence:
                     key = (name, kind, method)
                     self.methods[key] = {**block, 'parameters': parser.parse_parameters(head['params'])}
         self.context_lines = self.source_context()
+        self._param_flows = None
+
+    def _build_param_flows(self):
+        """Map (env_constant, method_key) to parameter names unambiguously supplied by that constant."""
+        by_name = {}
+        for key in self.methods:
+            by_name.setdefault(key[2], []).append(key)
+        # Collect argument expressions per method parameter index across all call sites.
+        call_args = {key: [set() for _ in block['parameters']] for key, block in self.methods.items()}
+        for caller_key, caller_block in self.methods.items():
+            caller_actor = caller_key[0]
+            body = self.code[caller_block['begin'] + 1:caller_block['end']]
+            for match in re.finditer(rf'(?<![\w.])(?:({parser.ID})\s*\.\s*)?({parser.ID})\s*\(', body):
+                receiver, callee = match[1], match[2]
+                candidates = by_name.get(callee)
+                if not candidates:
+                    continue
+                if receiver in (None, 'self'):
+                    target_keys = [k for k in candidates if k[0] == caller_actor]
+                else:
+                    target_keys = candidates if len(candidates) == 1 else []
+                if len(target_keys) != 1:
+                    continue
+                target_key = target_keys[0]
+                opening = match.end() - 1
+                try:
+                    closing = parser.matching(body, opening, '(', ')')
+                except ValueError:
+                    continue
+                raw_args = parser.split_top_level(body[opening + 1:closing]) if body[opening + 1:closing].strip() else []
+                params = self.methods[target_key]['parameters']
+                if len(raw_args) != len(params):
+                    continue
+                for idx, expr in enumerate(raw_args):
+                    stripped = expr.strip()
+                    is_self_forward = (caller_key == target_key and stripped == params[idx]['name'])
+                    if not is_self_forward:
+                        call_args[target_key][idx].add(stripped)
+        flows = {}
+        for key, per_param in call_args.items():
+            block = self.methods[key]
+            shadowed = set()
+            for decl in LOCAL_DECL.finditer(self.code, block['begin'] + 1, block['end']):
+                for name_expr in parser.split_top_level(decl['names']):
+                    local = re.match(parser.ID, name_expr.strip())
+                    if local:
+                        shadowed.add(local[0])
+            for idx, args in enumerate(per_param):
+                if len(args) == 1:
+                    only = next(iter(args))
+                    param = block['parameters'][idx]['name']
+                    if only in self.env and param not in shadowed:
+                        flows.setdefault((only, key), set()).add(param)
+        return flows
+
+    def _constant_params_for(self, env_name, method_key):
+        if self._param_flows is None:
+            self._param_flows = self._build_param_flows()
+        return self._param_flows.get((env_name, method_key), set())
 
     def source_context(self):
         """Retain source lines except for repetitive literal writes to local lookup arrays."""
@@ -356,7 +415,14 @@ class SourceEvidence:
             if self.declaration_comment(span, declaration):
                 return True
             if actor is None:
-                return name in names_in(self.code[start:end])
+                used = names_in(self.code[start:end])
+                if name in used:
+                    return True
+                for key, block in self.methods.items():
+                    if block['begin'] < start < end <= block['end']:
+                        if self._constant_params_for(name, key) & used:
+                            return True
+                return False
             if bisect_right(self.offsets, start) == declaration['line'] and name in names_in(self.code[start:end]):
                 return True
             for key, block in self.methods.items():

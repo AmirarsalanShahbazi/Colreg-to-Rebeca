@@ -155,6 +155,13 @@ def definition_groundings(result, colreg, rebeca):
     return resolved, missing
 
 
+def is_external_input_field(field):
+    """True for uninitialized external verification inputs created by observation refinement."""
+    return (field['name'].startswith('input_')
+            and 'constructor_initialization' not in field
+            and 'declaration_initializer' not in field)
+
+
 def validate_boolean_predicates(record, colreg, rebeca):
     """Check explicit, statement-specific Boolean groundings in either runner."""
     predicates = record.get('boolean_predicates', [])
@@ -162,11 +169,13 @@ def validate_boolean_predicates(record, colreg, rebeca):
         raise ValueError('Boolean predicates must be an array')
     if not predicates:
         return
-    if record['kind'] != 'concept' or record['limitations']:
+    if record['kind'] != 'concept':
         raise ValueError('Boolean predicates require a concept binding without semantic limitations')
     target = record['target']
     ci, cls = next((i, c) for i, c in enumerate(rebeca['reactive_classes']) if c['name'] == target['class'])
     vi, field = next((i, v) for i, v in enumerate(cls['state_variables']) if v['name'] == target['variable'])
+    if record['limitations'] and not is_external_input_field(field):
+        raise ValueError('Boolean predicates require a concept binding without semantic limitations')
     if field['type'] != 'boolean' or field['array_dimensions']:
         raise ValueError('Boolean predicates require a scalar Boolean field')
 
@@ -188,7 +197,7 @@ def validate_boolean_predicates(record, colreg, rebeca):
         seen.add(sid)
         i, statement = statements[sid]
         if (statement['subjects'] != [record['entity']]
-                or statement['role'] not in ('scope', 'condition', 'obligation', 'prohibition')
+                or statement['role'] not in ('scope', 'condition', 'obligation', 'prohibition', 'exception')
                 or any(statement[key] is not None for key in ('operator', 'value', 'unit'))):
             raise ValueError('Boolean predicates only ground qualitative statements with one participant')
         if not cites('colreg', f'/extraction/statements/{i}'):

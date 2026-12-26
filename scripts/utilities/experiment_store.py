@@ -64,7 +64,7 @@ def atomic_json(path: Path, value: dict[str, Any], *, compact: bool = False) -> 
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent, prefix='.publish-', suffix='.tmp')
     try:
-        with os.fdopen(fd, 'w', encoding='utf-8') as handle:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as handle:
             if compact:
                 json.dump(value, handle, ensure_ascii=False, separators=(',', ':'))
             else:

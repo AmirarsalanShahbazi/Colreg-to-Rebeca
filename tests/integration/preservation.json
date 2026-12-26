@@ -9,7 +9,7 @@
     "schemas/semantic-binding.schema.json": "0db08ad3c0fecb9ebabaab06a79a4f533bea0a42debb0bca121b4e94a11eab44",
     "agents/colreg_extractor.md": "ddf7d02595e938bacfc95d3254938047d1f4c95ce4f92a6c194b4b066d0c7c49",
     "agents/synthesis_agent.md": "5a0f26ad43f59de71429b3cf731fbb327f89ade7669f2cf25d8a0fb832fafa94",
-    "agents/semantic_binding_agent.md": "d7ef150867d5d7bb78a6e5e0214e0e5ad156dfcad51935ca54e85c4c9b994376",
+    "agents/semantic_binding_agent.md": "21d3848fd2c5cd3ce2a1e83155d69ff0aafa5cd15cd8f88918ca26b6180b0ae7",
     "inputs/colreg/Rule19_baseline_colreg.txt": "af5b5cdf8050230ed62213351cd7a813af5df09cd36cb63dbf1e51544f371b85",
     "inputs/colreg/Rule22_baseline_colreg.txt": "f9da270bc73c2a560fd478e1dbbbba6e697925aa2c26610324479990c1848e65"
   }
