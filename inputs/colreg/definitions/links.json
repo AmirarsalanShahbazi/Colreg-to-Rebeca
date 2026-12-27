@@ -2,5 +2,9 @@
   "G1/Rule23/23_a_i.txt": ["rule_3_i"],
   "G1/Rule23/23_a_ii.txt": ["rule_3_i"],
   "G1/Rule23/23_a_iii.txt": ["rule_3_i"],
-  "G1/Rule23/23_a_iv.txt": ["rule_3_i"]
+  "G1/Rule23/23_a_iv.txt": ["rule_3_i"],
+  "G1/Rule25/25_a_i.txt": ["rule_3_i"],
+  "G1/Rule25/25_a_ii.txt": ["rule_3_i"],
+  "G1/Rule25/25_c.txt": ["rule_3_i"],
+  "G1/Rule29/29_a_ii.txt": ["rule_3_i"]
 }
