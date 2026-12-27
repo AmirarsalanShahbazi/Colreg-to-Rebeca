@@ -6,8 +6,9 @@ import re
 
 from jsonschema import validate
 
-from scripts.binding.semantic_binding import compact_inventory, definition_groundings
+from scripts.binding.semantic_binding import compact_inventory, definition_groundings, evaluate_reuse
 from scripts.binding.units import numeric_statement
+from scripts.extraction.colreg_contract import expression_leaves, validate_compounds
 from scripts.extraction.rebeca_extractor import HEADER, ID, parse_model
 from scripts.extraction.shared_definitions import definition_dependencies
 from scripts.synthesis.apply_model_patches import apply_patches, digest
@@ -22,12 +23,31 @@ def prepare(colreg, binding, inventory, source):
     statements = {s['id']: (i, s) for i, s in enumerate(extraction['statements'])}
     definitions = definition_dependencies(extraction)
     index = {d['id']: i for i, d in enumerate(extraction.get('definitions', []))}
+    owners = validate_compounds({sid: statement for sid, (_, statement) in statements.items()})
+    slots = defaultdict(dict)
+    for row in binding['bindings']:
+        if row['kind'] == 'concept':
+            for sid in row['statement_ids']:
+                if sid in owners:
+                    slots[owners[sid]].update(row.get('object_slots', {}))
+    for sid in owners:
+        known = slots[owners[sid]]
+        for role in statements[sid][1].get('object_roles', []):
+            if role not in known:
+                slot = role
+                while slot in known.values():
+                    slot += '_external'
+                known[role] = slot
     needed = set()
 
     def visit(sid):
         if sid not in needed:
             needed.add(sid)
-            for parent in statements[sid][1]['applies_when']:
+            statement = statements[sid][1]
+            if 'expression' in statement:
+                for leaf in expression_leaves(statement['expression']):
+                    visit(leaf)
+            for parent in statement['applies_when']:
                 visit(parent)
 
     duties = [s for _, s in statements.values() if s['role'] in ('obligation', 'prohibition')]
@@ -35,10 +55,13 @@ def prepare(colreg, binding, inventory, source):
         visit(duty['id'])
     # An unresolved exception can also block a duty.
     for _, statement in statements.values():
-        if statement['role'] == 'exception' and any(s['concept'] == statement['concept'] for s in duties):
+        if statement['role'] == 'exemption' or (
+            statement['role'] == 'exception' and any(s['concept'] == statement['concept'] for s in duties)
+        ):
             visit(statement['id'])
 
     _, missing = definition_groundings(binding, colreg, inventory)
+    reviews, reuse_blockers = evaluate_reuse(binding, colreg, inventory)
     fixed, _ = plan_refinements(colreg, binding, inventory, source)
     fixed_ids = {sid for row in fixed for sid in row['statement_ids']}
     actors = {row['entity']: row['target'] for row in binding['bindings'] if row['kind'] == 'entity'}
@@ -48,6 +71,8 @@ def prepare(colreg, binding, inventory, source):
     unavailable = {}
     for sid in sorted(needed):
         position, statement = statements[sid]
+        if 'expression' in statement or statement['role'] == 'exemption':
+            continue
         subject, = statement['subjects'] if len(statement['subjects']) == 1 else (None,)
         if sid in missing:
             definition = definitions[sid]
@@ -68,6 +93,15 @@ def prepare(colreg, binding, inventory, source):
                             'actor': actors[subject], 'source_pointer': pointer, 'reason': reason,
                             'value_kind': 'boolean' if qualitative else 'numeric',
                             'unit': statement['unit'] if not qualitative else None}
+            review_key = sid, subject, component
+            if review_key in reviews:
+                targets[key]['reuse_review'] = reviews[review_key]
+            if review_key in reuse_blockers:
+                targets[key]['external_input_blocker'] = reuse_blockers[review_key]
+            if sid in owners:
+                targets[key]['compound_statement_id'] = owners[sid]
+                targets[key]['object_slots'] = {role: slots[owners[sid]][role]
+                                                for role in statement.get('object_roles', [])}
 
     projection = compact_inventory(inventory)
     names = {entry['actor']['class'] for entry in targets.values()}
@@ -139,6 +173,37 @@ def observation_sites(classname, classes, structure, fields, policy):
     return state['end'], [b['end'] for b in entries]
 
 
+def inconclusive_candidates(target):
+    return {row['field']: row['evidence'] for row in target.get('reuse_review', {}).get('candidates', [])
+            if row['disposition'] == 'inconclusive'}
+
+
+def validate_semantic_review(plan, target):
+    """Require a distinct, traceable observation before allowing an inconclusive match."""
+    expected = inconclusive_candidates(target)
+    review = plan.get('semantic_review')
+    if not expected:
+        if review is not None:
+            raise ValueError('Semantic review does not correspond to an inconclusive candidate')
+        return
+    if review is None:
+        raise ValueError('Semantic reuse remains unresolved for ' + ', '.join(sorted(expected))
+                         + '; a distinct observation and Verification requirement need evidence')
+    rows = review['candidates']
+    if len(rows) != len(expected) or {r['field']: r['evidence'] for r in rows} != expected:
+        raise ValueError('Semantic review must cite every inconclusive field and its reviewed evidence')
+    required = review['verification_requirement'].strip()
+    if not required:
+        raise ValueError('Semantic review requires a Verification requirement')
+    existing_reasons = {row['field']: row['reason'].strip().casefold()
+                        for row in target['reuse_review']['candidates']}
+    for row in rows:
+        fact = row['model_fact'].strip().casefold()
+        gap = row['observation_gap'].strip().casefold()
+        if not fact or not gap or gap in (fact, existing_reasons[row['field']]):
+            raise ValueError('Semantic review must explain what the evidence establishes and the distinct observation missing')
+
+
 def apply_response(request, response, source, inventory):
     validate(response, json.loads(SCHEMA.read_text()))
     targets = request['targets']
@@ -151,6 +216,12 @@ def apply_response(request, response, source, inventory):
     index = {c['name']: c for c in inventory['reactive_classes']}
     accepted = []
     unresolved = {**request['unavailable'], **{r['target']: r['reason'] for r in response['unresolved']}}
+    for row in response['unresolved']:
+        target = targets[row['target']]
+        if 'reuse_review' in target and 'external_input_blocker' in target:
+            unresolved[row['target']] += ' Reuse review: ' + target['external_input_blocker']
+        if candidates := inconclusive_candidates(target):
+            unresolved[row['target']] += ' Inconclusive candidates: ' + ', '.join(sorted(candidates))
     additions = defaultdict(list)
     reserved = set()
     external_targets = {}
@@ -167,7 +238,10 @@ def apply_response(request, response, source, inventory):
         key = plan['target']
         target = targets[key]
         try:
+            if 'external_input_blocker' in target or 'reuse_review' not in target:
+                raise ValueError(target.get('external_input_blocker', 'External input requires a validated reuse review'))
             validate_identity(plan, target, 'input_')
+            validate_semantic_review(plan, target)
             if (plan['type'] == 'boolean') != (target['value_kind'] == 'boolean'):
                 raise ValueError('Independent field type must match the regulatory target')
             state = classes[target['actor']['class']][0]
@@ -189,6 +263,8 @@ def apply_response(request, response, source, inventory):
         variable = plan['variable']
         actor_class = target['actor']['class']
         try:
+            if 'compound_statement_id' in target:
+                raise ValueError('Compound leaves require independent observations')
             if plan['assumptions']:
                 raise ValueError('Unreviewed assumptions are not executable refinement evidence')
             validate_identity(plan, target, 'obs_')
@@ -282,6 +358,7 @@ def verification_state(source, model, report):
                 or 'constructor_initialization' in field or 'declaration_initializer' in field):
             raise ValueError('Deferred field must be an uninitialized scalar of the declared type')
         if row['kind'] == 'independent':
+            validate_semantic_review(row, row['requirement'])
             continue
         for operand in row['operands']:
             base = fields.get((owner, operand['field']), {})
@@ -309,6 +386,7 @@ def validate_rebinding(result, report):
                        or row['target']['class'] != target['actor']['class']
                        or set(row['target']['instances']) != set(target['actor']['instances'])
                        or row['statement_ids'] != [target['statement_id']]
+                       or row.get('object_slots', {}) != target.get('object_slots', {})
                        or row.get('boolean_predicates', []) != (
                            [{'statement_id': target['statement_id'], 'value': True}]
                            if target.get('value_kind', 'boolean') == 'boolean' else [])):

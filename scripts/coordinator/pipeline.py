@@ -184,7 +184,8 @@ class Coordinator:
                 paths += (Path(observation_refinement.__file__), Path(rebeca_extractor.__file__),
                           ROOT / 'schemas/rebeca_extraction.schema.json', ROOT / 'verification/utils.py')
             if stage == REFINEMENT:
-                paths += (Path(binding.__file__), ROOT / 'scripts/synthesis/refinement.py',
+                paths += (Path(binding.__file__), Path(colreg_contract.__file__), colreg_contract.SCHEMA, unit_rules,
+                          ROOT / 'scripts/synthesis/refinement.py',
                           ROOT / 'scripts/synthesis/apply_model_patches.py')
             return paths
         return ()
@@ -394,7 +395,8 @@ class Coordinator:
 
     def validate_rebinding(self, result):
         colreg, inventory, report = map(read, self.stage_inputs(REBINDING)[:3])
-        binding.validate_result(result, colreg, inventory, schema('semantic-binding.schema.json'))
+        binding.validate_result(result, colreg, inventory, schema('semantic-binding.schema.json'),
+                                require_reuse_review=True)
         observation_refinement.validate_rebinding(result, report)
 
     def record(self, stage, status):

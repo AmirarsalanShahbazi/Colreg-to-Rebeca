@@ -22,8 +22,8 @@ from pathlib import Path
 from time import perf_counter
 
 import jsonschema
-from scripts.binding.semantic_binding import definition_groundings, expected_keys, validate_boolean_predicates
-from scripts.extraction.colreg_contract import validate_extraction
+from scripts.binding.semantic_binding import definition_groundings, expected_keys, validate_boolean_predicates, validate_compound_bindings
+from scripts.extraction.colreg_contract import expression_leaves, scope_dependencies, validate_extraction
 from scripts.extraction.shared_definitions import definition_dependencies
 from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
 from scripts.binding.units import assess, binding_assessments, literal, numeric_statement
@@ -82,15 +82,16 @@ def validate_binding(binding, colreg, model):
     def require(condition, message):
         if not condition:
             raise ValueError(message)
-    require(set(binding) - {'definition_bindings'} == {'status', 'rule_id', 'bindings', 'unresolved_concepts'},
+    require(set(binding) - {'definition_bindings', 'reuse_reviews'} == {'status', 'rule_id', 'bindings', 'unresolved_concepts'},
             'Invalid binding root')
     require(binding['status'] in ('ok', 'partial'), 'Invalid binding status')
     require(binding['rule_id'] == colreg['rule_id'], 'Rule ID mismatch')
-    if (colreg['extraction'].get('definitions') or 'definition_bindings' in binding
+    compounds = any('expression' in s for s in colreg['extraction']['statements'])
+    if (compounds or colreg['extraction'].get('definitions') or 'definition_bindings' in binding or 'reuse_reviews' in binding
             or any('refinement' in record for record in binding['unresolved_concepts'])):
         jsonschema.validate(binding, load(ROOT / 'schemas/semantic-binding.schema.json'))
-    if colreg['extraction'].get('definitions') or any(
-            'definition_id' in s for s in colreg['extraction']['statements']):
+    if compounds or colreg['extraction'].get('definitions') or any(
+            'definition_id' in s or s['role'] == 'exemption' for s in colreg['extraction']['statements']):
         validate_extraction(colreg)
     statements = unique(colreg['extraction']['statements'], 'id')
     entities = unique(colreg['extraction']['entities'], 'id')
@@ -106,6 +107,8 @@ def validate_binding(binding, colreg, model):
                 base |= {'target', 'match_type', 'evidence', 'limitations'}
                 if 'boolean_predicates' in record:
                     base.add('boolean_predicates')
+                if 'object_slots' in record:
+                    base.add('object_slots')
             elif 'refinement' in record:
                 base.add('refinement')
             require(set(record) == base, 'Invalid binding record')
@@ -154,6 +157,7 @@ def validate_binding(binding, colreg, model):
     for statement in statements.values():
         require(set(statement['subjects']) <= set(entities), 'Unknown subject')
         require(set(statement['applies_when']) <= set(statements), 'Unknown scope statement')
+    validate_compound_bindings(binding, colreg, model)
     return statements
 
 
@@ -225,6 +229,8 @@ def plan_requirements(colreg, binding, model):
             else:
                 statements[sid] = {**s, '_definition_grounding': resolved_definitions[sid]}
             continue
+        if 'expression' in s or s['role'] == 'exemption':
+            continue
         reasons = []
         if s['role'] not in ('scope', 'condition', 'obligation', 'prohibition', 'exception'):
             reasons.append('Unsupported statement role')
@@ -294,6 +300,12 @@ def plan_requirements(colreg, binding, model):
                     raise ValueError('Cross-participant scope requires explicit semantics')
                 scope_subjects[sid, parent] = parent_subjects[0]
             visit(parent, stack | {sid})
+        if 'expression' in statements[sid]:
+            for leaf in dict.fromkeys(expression_leaves(statements[sid]['expression'])):
+                visit(leaf, stack | {sid})
+                if leaf in blocked:
+                    blocked.setdefault(sid, []).append(
+                        f'Unresolved compound leaf {leaf}: ' + '; '.join(blocked[leaf]))
         unresolved = [parent for parent in statements[sid]['applies_when'] if parent in blocked]
         if sid not in blocked and len(unresolved) == 1 and can_assume_scope(sid, unresolved[0]):
             assumed_prerequisites[sid] = unresolved[0]
@@ -302,10 +314,6 @@ def plan_requirements(colreg, binding, model):
         visited.add(sid)
     for sid in statements:
         visit(sid, set())
-
-    def dependencies(sid):
-        parents = set(statements[sid]['applies_when'])
-        return parents.union(*(dependencies(parent) for parent in parents))
 
     def comparable_thresholds(sid, eid, subject):
         base, alternative = units[sid, subject], units[eid, subject]
@@ -328,7 +336,7 @@ def plan_requirements(colreg, binding, model):
                     and numeric_statement(base) and numeric_statement(exception)
                     and base['operator'] == exception['operator']
                     and comparable_thresholds(sid, eid, base['subjects'][0])
-                    and dependencies(sid) < dependencies(eid)
+                    and scope_dependencies(statements, sid) < scope_dependencies(statements, eid)
                     and assumed_prerequisites.get(sid) == assumed_prerequisites.get(eid)):
                 alternatives.setdefault(sid, []).append(eid)
                 continue
@@ -345,6 +353,16 @@ def plan_requirements(colreg, binding, model):
                 blocked.setdefault(eid, []).append('Exception overrides require explicit precedence')
     for sid, ids in unresolved_exceptions.items():
         blocked.setdefault(sid, []).append('Unresolved exception applicability: ' + ', '.join(sorted(ids)))
+
+    exemptions = {}
+    for eid, statement in sorted(statements.items()):
+        if statement['role'] != 'exemption':
+            continue
+        duty = statement['target_duty_id']
+        if eid in blocked:
+            blocked.setdefault(duty, []).append(f'Unresolved exemption trigger: {eid}')
+        else:
+            exemptions.setdefault(duty, []).append(eid)
 
     comparisons = {'==': operator.eq, '!=': operator.ne, '>=': operator.ge,
                    '>': operator.gt, '<=': operator.le, '<': operator.lt}
@@ -364,6 +382,12 @@ def plan_requirements(colreg, binding, model):
                 return True
         return False
 
+    def comparison_target(sid, subject):
+        statement = statements[sid]
+        if 'expression' in statement:
+            statement = statements[next(expression_leaves(statement['expression']))]
+        return accepted[subject, statement['concept']]['target']
+
     def uses_refinement(sid):
         statement = statements[sid]
         return (any('initial_values' in accepted.get((subject, statement['concept']), {})
@@ -378,25 +402,34 @@ def plan_requirements(colreg, binding, model):
             guard_states = {actor: ('fixed_derived_guard_false' if impossible_refined_guard(sid, subject, actor)
                                     else 'reachability_unverified' if s['applies_when'] else 'unguarded')
                             for subject in s['subjects']
-                            for actor in accepted[subject, s['concept']]['target']['instances']}
+                            for actor in comparison_target(sid, subject)['instances']}
             refinement_guard_status[sid] = guard_states
             if all(status == 'fixed_derived_guard_false' for status in guard_states.values()):
                 blocked[sid] = ['A fixed derived guard is false on every applicable actor']
     return (statements, accepted, blocked, assumed_prerequisites, scope_subjects,
-            boolean_predicates, refinement_guard_status, units, overrides)
+            boolean_predicates, refinement_guard_status, units, overrides, exemptions)
 
 
-def semantic_caveats(colreg, binding, assumed_prerequisites, units):
+def semantic_caveats(colreg, binding, assumed_prerequisites, units, verification_inputs=()):
     """Record semantic and unit uncertainties alongside each affected statement."""
     records = binding['bindings']
     statements = {s['id']: s for s in colreg['extraction']['statements']}
     assumptions = applicability_assumptions(colreg)
+    external_notes = {}
+    for row in verification_inputs:
+        review = row.get('semantic_review')
+        if review:
+            fields = ', '.join(candidate['field'] for candidate in review['candidates'])
+            external_notes.setdefault(row['requirement']['statement_id'], []).append(
+                f'Equivalence to {fields} remains unresolved. Verification requirement for '
+                f'{row["variable"]}: {review["verification_requirement"]}')
     notes = {}
     def visit(sid):
         if sid in notes:
             return notes[sid]
         statement = statements[sid]
         own = [limitation for b in records if sid in b['statement_ids'] for limitation in b['limitations']]
+        own.extend(external_notes.get(sid, []))
         if sid in assumed_prerequisites:
             own.append(assumptions[assumed_prerequisites[sid]])
         for subject in statement['subjects']:
@@ -409,6 +442,9 @@ def semantic_caveats(colreg, binding, assumed_prerequisites, units):
                 own.append('Unresolved extraction assumption: ' + assumption['reason'])
         for parent in statement['applies_when']:
             own.extend('Prerequisite ' + parent + ': ' + note for note in visit(parent))
+        if 'expression' in statement:
+            for leaf in dict.fromkeys(expression_leaves(statement['expression'])):
+                own.extend('Compound leaf ' + leaf + ': ' + note for note in visit(leaf))
         notes[sid] = list(dict.fromkeys(own))
         return notes[sid]
     for sid in statements:
@@ -424,12 +460,14 @@ def comparison_parts(statement, units, sid, subject):
 
 
 def render_property(statements, bindings, generated, caveats=None, assumed_prerequisites=None, *, scope_subjects=None,
-                    units=None, use_defines=True, overrides=None, assumption_notes=None, external_state=None):
+                    units=None, use_defines=True, overrides=None, exemptions=None, assumption_notes=None,
+                    external_state=None):
     """Canonical state invariants; a scope condition is never asserted alone."""
     assumed_prerequisites = assumed_prerequisites or {}
     scope_subjects = scope_subjects or {}
     units = units or {}
     overrides = overrides or {}
+    exemptions = exemptions or {}
     atoms = AtomicPredicates()
     derived = False
     symbolic_units = False
@@ -449,8 +487,17 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
         terms = [atomic(actor, row['field'], '==', literal(row['value'])) for row in relationship['operands']]
         return ('!' if threshold == 'false' else '') + '(' + connective.join(terms) + ')'
 
+    def compound(expression, subject, actor):
+        if isinstance(expression, str):
+            return comparison(expression, subject, actor)
+        connective = ' && ' if expression['op'] == 'all' else ' || '
+        return '(' + connective.join(compound(child, subject, actor) for child in expression['children']) + ')'
+
     def comparison(sid, subject, actor):
         s = statements[sid]
+        if 'expression' in s:
+            expr = compound(s['expression'], subject, actor)
+            return '!' + expr if s['role'] == 'prohibition' else expr
         if '_definition_grounding' in s:
             grounding = s['_definition_grounding']
             if actor not in grounding['target']['instances']:
@@ -474,19 +521,20 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
         if s['role'] == 'prohibition':
             expr = f'!({expr})' if b['variable'] in deferred else f'!{expr}'
         return expr
-    def guards(sid, subject, actor):
+    def guards(sid, subject, actor, omit=()):
         parts = []
         for parent in statements[sid]['applies_when']:
-            if parent == assumed_prerequisites.get(sid):
+            if parent == assumed_prerequisites.get(sid) or parent in omit:
                 continue
             parent_subject = scope_subjects.get((sid, parent), subject)
-            parts += guards(parent, parent_subject, actor) + [comparison(parent, parent_subject, actor)]
+            parts += guards(parent, parent_subject, actor, omit) + [comparison(parent, parent_subject, actor)]
         return list(dict.fromkeys(parts))
     assertions = []
     for sid in sorted(generated):
         s = statements[sid]
         for subject in s['subjects']:
-            for actor in bindings[subject, s['concept']]['target']['instances']:
+            anchor = statements[next(expression_leaves(s['expression']))] if 'expression' in s else s
+            for actor in bindings[subject, anchor['concept']]['target']['instances']:
                 expr = comparison(sid, subject, actor)
                 conditions = guards(sid, subject, actor)
                 if sid in overrides:
@@ -494,6 +542,9 @@ def render_property(statements, bindings, generated, caveats=None, assumed_prere
                     selector = '(' + ' && '.join(guards(eid, subject, actor)) + ')'
                     alternative = comparison(eid, subject, actor)
                     expr = f'((!{selector} && {expr}) || ({selector} && {alternative}))'
+                for eid in exemptions.get(sid, []):
+                    trigger = guards(eid, subject, actor, scope_dependencies(statements, sid))
+                    conditions.append(f"!({' && '.join(trigger)})")
                 if conditions:
                     expr = f"!({' && '.join(conditions)}) || {expr}"
                 assertions.append(f'    {sid}_{subject}_{actor}: {expr};')
@@ -537,7 +588,7 @@ def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None, und
     candidates, rejected = plan_refinements(colreg, binding, model, source)
     model['_refinement_candidates'] = candidates
     (statements, accepted, blocked, assumed_prerequisites, scope_subjects,
-     boolean_predicates, refinement_guard_status, units, overrides) = plan_requirements(colreg, binding, model)
+     boolean_predicates, refinement_guard_status, units, overrides, exemptions) = plan_requirements(colreg, binding, model)
     text = source.decode('utf-8')
     lines = text.splitlines(keepends=True)
     selected = set()
@@ -561,16 +612,21 @@ def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None, und
     for i in model['instances']:
         if i['class'] in classes:
             selected.add(i['line'])
-    caveats = semantic_caveats(colreg, binding, assumed_prerequisites, units)
+    caveats = semantic_caveats(colreg, binding, assumed_prerequisites, units, external_state[0])
     for sid, eid in overrides.items():
         if eid in caveats:
             caveats[sid] = list(dict.fromkeys([*caveats.get(sid, []), *caveats[eid]]))
+    for sid, ids in exemptions.items():
+        caveats_for_duty = [note for eid in ids for note in caveats.get(eid, [])]
+        if caveats_for_duty:
+            caveats[sid] = list(dict.fromkeys([*caveats.get(sid, []), *caveats_for_duty]))
     eligible = {sid for sid, s in statements.items() if sid not in blocked and s['role'] in ('obligation', 'prohibition')}
     request = {'colreg': colreg, 'binding': binding, 'source_sha256': digest(source),
                'source_lines': [{'line': n, 'text': lines[n - 1].rstrip('\r\n')} for n in sorted(selected)],
                'sections': [] if external_state[0] else sections, 'blocked': blocked,
                'assumed_prerequisites': assumed_prerequisites,
                'exception_overrides': overrides,
+               'obligation_exemptions': exemptions,
                'boolean_predicates': boolean_predicates,
                'refinement_candidates': candidates, 'rejected_refinements': rejected,
                'refinement_guard_status': refinement_guard_status,
@@ -580,12 +636,16 @@ def prepare(colreg, binding, source, *, scenario_spec=None, regulation=None, und
                'eligible_statements': sorted(eligible),
                'canonical_supported_property': render_property(
                    statements, accepted, eligible, caveats, assumed_prerequisites, scope_subjects=scope_subjects,
-                   units=units, overrides=overrides, assumption_notes=applicability_assumptions(colreg),
+                   units=units, overrides=overrides, exemptions=exemptions, assumption_notes=applicability_assumptions(colreg),
                    external_state=external_state)}
     if external_state[0]:
         request['verification_inputs'] = external_state[0]
         request['deferred_observations'] = list(external_state[1].values())
     if scenario_spec is not None:
+        if any(statement['role'] == 'exemption' for statement in statements.values()):
+            raise ValueError('Reviewed scenario mode does not support obligation exemptions')
+        if any('expression' in statement for statement in statements.values()):
+            raise ValueError('Reviewed scenario mode does not support compound expressions')
         plan = scenario.load_plan(scenario_spec, regulation, colreg, binding, model, source)
         model['_scenario_plan'] = plan
         reviewed = set(plan['checks'])
@@ -606,7 +666,7 @@ def validate_response(response, request, model):
     jsonschema.validate(response, load(ROOT / 'schemas/synthesis.schema.json'))
     if request.get('refinement_candidates', []) != model.get('_refinement_candidates', []):
         raise ValueError('Refinement plan differs from the original model')
-    statements, bindings, blocked, assumed_prerequisites, scope_subjects, _, _, units, overrides = plan_requirements(
+    statements, bindings, blocked, assumed_prerequisites, scope_subjects, _, _, units, overrides, exemptions = plan_requirements(
         request['colreg'], request['binding'], model)
     assumption_notes = applicability_assumptions(request['colreg'])
     plan = model.get('_scenario_plan')
@@ -617,6 +677,7 @@ def validate_response(response, request, model):
         blocked = {sid: why for sid, why in blocked.items() if sid not in covered}
         assumed_prerequisites = {}
         overrides = {}
+    exemption_ids = {eid for ids in exemptions.values() for eid in ids}
     records = unique(response['requirements'], 'statement_id')
     if set(records) != set(statements):
         raise ValueError('Incomplete requirement dispositions')
@@ -630,9 +691,13 @@ def validate_response(response, request, model):
                 raise ValueError('Unsupported generated requirement')
             generated.add(sid)
         if disposition == 'context' and (sid in blocked or (statements[sid]['role'] not in ('scope', 'condition')
-                                                           and sid not in overrides.values())):
+                                                           and sid not in overrides.values() and sid not in exemption_ids)):
             raise ValueError('Invalid context disposition')
     def validate_guard_dispositions(sid):
+        if 'expression' in statements[sid]:
+            for leaf in expression_leaves(statements[sid]['expression']):
+                if records[leaf]['disposition'] != 'context':
+                    raise ValueError('Generated compound requires context disposition for every leaf')
         for parent in statements[sid]['applies_when']:
             if parent == assumed_prerequisites.get(sid):
                 continue
@@ -646,6 +711,10 @@ def validate_response(response, request, model):
             if records[eid]['disposition'] != 'context':
                 raise ValueError('Generated obligation requires context disposition for its exception')
             validate_guard_dispositions(eid)
+        for eid in exemptions.get(sid, []):
+            if records[eid]['disposition'] != 'context':
+                raise ValueError('Generated obligation requires context disposition for its exemption')
+            validate_guard_dispositions(eid)
     unresolved = [r for r in records.values() if r['disposition'] == 'unresolved']
     if unresolved and not response['unresolved']:
         raise ValueError('Missing unresolved summary')
@@ -656,7 +725,7 @@ def validate_response(response, request, model):
             raise ValueError(f'Missing {label} assumption')
     expected = scenario.render(plan, generated) if plan else render_property(
         statements, bindings, generated, request['semantic_uncertainties'], assumed_prerequisites,
-        scope_subjects=scope_subjects, units=units, overrides=overrides, assumption_notes=assumption_notes,
+        scope_subjects=scope_subjects, units=units, overrides=overrides, exemptions=exemptions, assumption_notes=assumption_notes,
         external_state=model.get('_external_state'),
     )
     if response['property_content'] != expected:
@@ -684,18 +753,20 @@ def validate_response(response, request, model):
         permitted = set()
         for sid in generated:
             for subject in statements[sid]['subjects']:
-                target = bindings[subject, statements[sid]['concept']]['target']
+                statement = statements[sid]
+                anchor = statements[next(expression_leaves(statement['expression']))] if 'expression' in statement else statement
+                target = bindings[subject, anchor['concept']]['target']
                 if target['class'] != cl['name']:
                     continue
-                statement = statements[sid]
-                op, threshold = comparison_parts(statement, units, sid, subject)
-                predicate = f"{target['variable']} {op} {threshold}"
-                if statement['role'] == 'prohibition':
-                    predicate = f'!({predicate})'
-                permitted.add(predicate)
+                if 'expression' not in statement:
+                    op, threshold = comparison_parts(statement, units, sid, subject)
+                    predicate = f"{target['variable']} {op} {threshold}"
+                    if statement['role'] == 'prohibition':
+                        predicate = f'!({predicate})'
+                    permitted.add(predicate)
                 canonical = render_property(statements, bindings, {sid}, assumed_prerequisites=assumed_prerequisites,
                                             scope_subjects=scope_subjects, units=units, use_defines=False,
-                                            overrides=overrides, assumption_notes=assumption_notes)
+                                            overrides=overrides, exemptions=exemptions, assumption_notes=assumption_notes)
                 for line in canonical.splitlines():
                     if ': ' in line:
                         local = line.split(': ', 1)[1].rstrip(';')
@@ -720,10 +791,13 @@ def materialize_model(source, request, response, generated):
     statements = unique(request['colreg']['extraction']['statements'], 'id')
     overrides = request.get('exception_overrides', {})
     needed = set(generated) | {overrides[sid] for sid in generated if sid in overrides}
+    needed.update(eid for sid in generated for eid in request.get('obligation_exemptions', {}).get(sid, []))
     pending = list(needed)
     while pending:
         sid = pending.pop()
-        for parent in statements[sid]['applies_when']:
+        statement = statements[sid]
+        terms = list(expression_leaves(statement['expression'])) if 'expression' in statement else []
+        for parent in [*statement['applies_when'], *terms]:
             if parent not in needed and parent != request['assumed_prerequisites'].get(sid):
                 needed.add(parent)
                 pending.append(parent)
@@ -911,6 +985,7 @@ def _main(argv=None):
                              'requirements': response['requirements'], 'unresolved': response['unresolved'], 'blocked': request['blocked'],
                              'assumed_prerequisites': request['assumed_prerequisites'],
                              'exception_overrides': request['exception_overrides'],
+                             'obligation_exemptions': request['obligation_exemptions'],
                              'boolean_predicates': request['boolean_predicates'],
                              'unit_assessments': request['unit_assessments'],
                              'refinement_candidates': request['refinement_candidates'],

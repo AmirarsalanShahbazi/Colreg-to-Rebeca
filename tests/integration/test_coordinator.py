@@ -6,7 +6,7 @@ import pytest
 
 from scripts.coordinator import pipeline
 from scripts.utilities.experiment_store import ROOT, Experiment
-from tests.fixtures import RULE22A_HANDOFF, rule22a_synthesis_response
+from tests.fixtures import RULE22A_HANDOFF, mock_reuse_reviews, rule22a_synthesis_response
 
 
 def invoke(capsys, *args, rule_id='Rule22a'):
@@ -72,6 +72,14 @@ def run_setup(tmp_path, monkeypatch):
     return ['--experiments-dir', str(exp.folder.parent), '--no-model-refinement'], exp, calls, outcome, jar
 
 
+def reviewed_binding(checkpoint):
+    packet = pipeline.read(checkpoint['request'])['input']
+    result = pipeline.read(RULE22A_HANDOFF / 'semantic_binding.json')
+    path = Path(checkpoint['response_path'])
+    path.write_text(json.dumps(mock_reuse_reviews(result, packet['colreg_extraction'], packet['rebeca_extraction'])))
+    return path
+
+
 def to_synthesis(capsys, common):
     code, first = invoke(capsys, *common)
     assert code == 0 and first['stage'] == 'colreg_extraction'
@@ -85,7 +93,7 @@ def to_synthesis(capsys, common):
     assert request['agent'] == 'semantic_binding_agent'
     assert Path(request['schema']).name == 'semantic-binding.schema.json'
     assert 'message_servers' not in request['input']['rebeca_extraction']['reactive_classes'][0]
-    code, third = resume(capsys, common, second, RULE22A_HANDOFF / 'semantic_binding.json')
+    code, third = resume(capsys, common, second, reviewed_binding(second))
     assert code == 0 and third['stage'] == 'synthesis'
     request = pipeline.read(third['request'])
     assert request['agent'] == 'synthesis_agent'
@@ -337,7 +345,7 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
         {'direction': 'output', 'label': 'observed_response', 'text': 'actual response'},
     ]}))
     second_usage = reported('specialist_checkpoint', second['request_id'], 'second', 20, binding_coverage)
-    code, third = resume(capsys, common, second, RULE22A_HANDOFF / 'semantic_binding.json',
+    code, third = resume(capsys, common, second, reviewed_binding(second),
                          '--usage-file', second_usage, '--observed-context', context)
     assert code == 0
     response, _ = mock_synthesis_response(third)

@@ -76,7 +76,8 @@ Allowed `role` values:
 - `condition` — a factual trigger or prerequisite
 - `obligation` — something the subject shall/must do or satisfy
 - `prohibition` — something the subject shall/must not do
-- `exception` — an explicit exemption or exception
+- `exception` — a replacement requirement under a narrower condition
+- `exemption` — a waiver of one identified obligation under a narrower condition
 - `definition` — defines or fixes the meaning/value of a concept
 
 If one sentence contains several independent requirements, split them into separate statements.
@@ -111,6 +112,17 @@ must be acyclic.
 Extract a numerical replacement as an `exception` with the same subject and
 concept as the obligation it modifies. Preserve its own operator, value and
 unit, and link both the shared scope and the narrower exception conditions.
+
+For an explicit waiver, emit an `exemption` with `target_duty_id` pointing to
+the exact obligation. Use the same concept and subjects. Include its governing scope
+and additional factual trigger conditions in `applies_when`. Quote the full
+exemption, including the trigger, in `source_text`, and quote the trigger
+in its own condition. Leave operator, value, and unit null on the waiver
+itself. Preserve the trigger's original comparison. If the source expressly
+permits the waived action, copy the exact words into `permission_source_text`
+as source context. Avoid guessing a target when the duty identity is unclear.
+An unresolved legacy exception should remain visible when the waiver cannot
+be represented unambiguously.
 
 ### 5. Concepts and predicates
 
@@ -244,3 +256,23 @@ On failure, do not create a partial success artifact.
 - It does not generate Rebeca code or verification properties.
 - It does not translate the rule into Legata.
 - It writes exactly one output file and modifies nothing else.
+
+## Compound requirements
+
+Keep each compound duty as one parent statement with null operator, value,
+and unit. Set `expression` to a tree of
+`{"op": "all", "children": [...]}` and
+`{"op": "any", "children": [...]}` nodes. Children may be nested nodes or
+statement IDs. Include the full source quotation in the parent, and put
+applicability prerequisites on that parent. Use this format for compound
+scope and conditions as well. Keep scalar statements in their existing form.
+
+Represent each independently observable leaf as a separate `condition`
+statement with a distinct concept, exact quote from the parent, the same
+single subject, and an empty `applies_when`. Leaves belong to one parent and
+cannot be used as standalone prerequisites. For relationships between
+objects, declare stable object role IDs in the parent's `objects` map with
+exact source quotations, and list the roles a leaf refers to in
+`object_roles` in predicate argument order. Reuse role IDs across leaves
+that refer to the same object. Preserve complete alternatives and shared
+objects; do not summarize an entire branch as a compliance predicate.

@@ -123,7 +123,10 @@ fields. Use only the comparisons already rendered in the canonical Property.
 Keep applicability guards in place. `exception_overrides` maps each supported
 base obligation to its validated replacement branch. Mark the exception and
 its executable guards as `context` when generating the base obligation, and
-keep both branches exactly as rendered. Report unresolved exceptions when
+keep both branches exactly as rendered. `obligation_exemptions` maps each duty
+to validated waivers. Mark a used waiver and its resolved trigger dependencies
+as context. Copy the canonical negated trigger and the unchanged duty logic.
+Treat express permission as source context. Report unresolved exceptions when
 they block an obligation.
 Preserve unresolved binding concepts, assumptions, and external references in
 unresolved explanations. Never mark a blocked statement generated or context.
@@ -176,3 +179,36 @@ scenario assumptions and keep excluded regulatory clauses and other limitations
 unresolved. A selected scenario describes possible behavior in the abstraction.
 
 No compilation, RMC, verification claims, commits, or publishing.
+
+## Compound requirements
+
+During Model Refinement, propose independent observations only for the
+individual targets in the request. A compound leaf carries its parent ID and
+any object slots. Ground the leaf on exactly those objects and preserve the
+relationship and argument order in its justification. Never propose an
+aggregate input for the expression or an alternative branch.
+
+During Property Synthesis, keep the canonical nested AND/OR structure.
+Mark every leaf used by an included assertion as context. If a required
+leaf is unresolved, report the affected compound as unresolved, including
+when a different alternative is complete. Do not replace the expression
+with an aggregate Boolean or a check of only one alternative.
+
+## Reuse before independent observations
+
+Use the binding reuse review attached to each refinement target. If
+`external_input_blocker` is present, use a supported existing-field
+derivation or report the target unresolved. Unknown units for an existing
+quantity do not justify another measurement field. An independent proposal
+requires a validated review and evidence that it represents a missing
+observation.
+
+For inconclusive candidates, consider a supported existing-field derivation
+first. An independent input needs a `semantic_review` listing every
+inconclusive candidate with its original `field` and `evidence` pointer,
+the `model_fact` established by that evidence, and the `observation_gap`
+the original state cannot establish. Do not simply repeat that equivalence
+is uncertain. Supply a `verification_requirement` describing the external
+observation and the evidence needed to establish it for the same actor and
+objects. The candidate relationship remains unresolved. If the distinction
+or observation cannot be justified, report the target unresolved.

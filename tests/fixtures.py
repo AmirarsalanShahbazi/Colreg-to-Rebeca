@@ -83,3 +83,48 @@ property {
     }
 }
 """
+
+
+def mock_reuse_reviews(result, colreg, inventory):
+    """Attach synthetic review evidence to old checkpoint fixtures.
+
+    Callers use this only to exercise orchestration with authored responses.
+    Reuse policy tests provide explicit dispositions instead.
+    """
+    from scripts.binding.semantic_binding import _looks_related
+    from scripts.binding.units import numeric_statement
+    from scripts.extraction.shared_definitions import definition_dependencies
+
+    extraction = colreg['extraction']
+    statements = {s['id']: s for s in extraction['statements']}
+    keys = [(sid, row['entity'], None) for row in result['unresolved_concepts']
+            if row['kind'] == 'concept' for sid in row['statement_ids']]
+    mapped = {(r['statement_id'], r['component_id']) for r in result.get('definition_bindings', [])}
+    for sid, definition in definition_dependencies(extraction).items():
+        keys.extend((sid, entity, component['id'])
+                    for component in definition['components'] if (sid, component['id']) not in mapped
+                    for entity in statements[sid]['subjects'])
+    actors = {b['entity']: b['target']['class'] for b in result['bindings'] if b['kind'] == 'entity'}
+    reviews = []
+    for sid, entity, component in keys:
+        statement = statements[sid]
+        row = {'statement_id': sid, 'entity': entity, 'summary': 'Reviewed synthetic fixture inventory.',
+               'candidates': []}
+        if component:
+            row['component_id'] = component
+        for ci, cls in enumerate(inventory['reactive_classes']):
+            if cls['name'] != actors.get(entity):
+                continue
+            for fi, field in enumerate(cls['state_variables']):
+                if (not field['array_dimensions']
+                        and (field['type'] != 'boolean') == numeric_statement(statement)
+                        and _looks_related(field, component or statement['concept'])):
+                    row['candidates'].append({
+                        'field': field['name'], 'disposition': 'different_semantics',
+                        'evidence': f'/reactive_classes/{ci}/state_variables/{fi}',
+                        'reason': 'The fixture defines this field as a separate observation, not the full target.',
+                    })
+        reviews.append(row)
+    return {**result, 'reuse_reviews': reviews} if reviews else {
+        k: v for k, v in result.items() if k != 'reuse_reviews'
+    }

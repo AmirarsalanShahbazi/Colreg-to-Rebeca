@@ -9,6 +9,7 @@ from scripts.coordinator import pipeline
 from scripts.synthesis import observation_refinement as observations
 from scripts.synthesis.synthesis import prepare, validate_response
 from scripts.utilities.experiment_store import REFINED_MODEL
+from tests.fixtures import mock_reuse_reviews
 from tests.integration.test_coordinator import invoke, run_setup
 from tests.integration.test_observation_refinement import reply, unresolved_baseline
 from tests.integration.test_shared_colreg_definitions import RULE, underway
@@ -36,6 +37,7 @@ def test_rule23_rebinds_external_definition_components_and_defers_checker(capsys
     original = pipeline.read(binding['request'])['input']['rebeca_extraction']
     ship_index = next(i for i, row in enumerate(original['reactive_classes']) if row['name'] == 'Ship')
     baseline['bindings'][0]['evidence'][1]['pointer'] = f'/reactive_classes/{ship_index}'
+    baseline = mock_reuse_reviews(baseline, colreg, pipeline.read(binding['request'])['input']['rebeca_extraction'])
     code, refine = reply(capsys, common, binding, baseline)
     assert code == 0 and refine['stage'] == 'model_refinement'
     request = pipeline.read(refine['request'])['input']
@@ -62,6 +64,7 @@ def test_rule23_rebinds_external_definition_components_and_defers_checker(capsys
                    {'statement_id': 'stmt01', 'component_id': key, 'variable': name, 'value_when_true': True,
                     'reason': 'The independent field represents the positive component.', 'evidence': cite(name)}
                    for key, name in components.items()]}
+    rebound.pop('reuse_reviews', None)
     code, synthesis = reply(capsys, common, rebind, rebound)
     assert code == 0 and synthesis['stage'] == 'synthesis'
     request = pipeline.read(synthesis['request'])['input']
@@ -102,7 +105,7 @@ def indicator_fixture():
         baseline['unresolved_concepts'].append({'kind': 'concept', 'entity': 'vessel', 'concept': concept,
                                                 'statement_ids': [sid], 'reason': 'Not in fixture inventory'})
     entity['statement_ids'] = [s['id'] for s in studies]
-    return colreg, baseline
+    return colreg, mock_reuse_reviews(baseline, colreg, observations.refined_inventory(SOURCE))
 
 
 def test_derived_external_relationship_is_inlined_with_numeric_input():

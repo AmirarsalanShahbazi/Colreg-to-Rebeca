@@ -7,7 +7,7 @@ from scripts.utilities.experiments import main as colreg_main
 from scripts.extraction.rebeca_extractor import main as extract_main
 from scripts.binding import semantic_binding as binding
 from scripts.synthesis import synthesis
-from tests.fixtures import RULE22A_HANDOFF, rule22a_synthesis_response
+from tests.fixtures import RULE22A_HANDOFF, mock_reuse_reviews, rule22a_synthesis_response
 
 
 def test_managed_stages_overwrite_and_fail_safely_without_llm(tmp_path, monkeypatch):
@@ -18,15 +18,20 @@ def test_managed_stages_overwrite_and_fail_safely_without_llm(tmp_path, monkeypa
     source = RULE22A_HANDOFF
     assert colreg_main(['publish-colreg'] + common + ['--source', str(source / 'colreg_extraction.json')]) == 0
     assert extract_main(common) == 0
-    assert binding.main(common + ['--response', str(source / 'semantic_binding.json')]) == 0
+    exp = Experiment('Rule22a', base)
+    colreg = synthesis.load(source / 'colreg_extraction.json')
+    saved_binding = synthesis.load(source / 'semantic_binding.json')
+    reviewed_binding = mock_reuse_reviews(saved_binding, colreg, synthesis.load(exp.folder / 'rebeca_extraction.json'))
+    binding_response = tmp_path / 'binding_response.json'
+    binding_response.write_text(json.dumps(reviewed_binding))
+    assert binding.main(common + ['--response', str(binding_response)]) == 0
     request, _ = synthesis.prepare(
-        synthesis.load(source / 'colreg_extraction.json'), synthesis.load(source / 'semantic_binding.json'),
+        colreg, reviewed_binding,
         (ROOT / 'inputs/rebeca/original_model.rebeca').read_bytes(),
     )
     response = tmp_path / 'synthesis_response.json'
     response.write_text(json.dumps(rule22a_synthesis_response(request)))
     assert synthesis.main(common + ['--response', str(response)]) == 0
-    exp = Experiment('Rule22a', base)
     model = exp.folder / 'synthesis/model.rebeca'
     prop = exp.folder / 'synthesis/model.property'
     expected = prop.read_bytes()
@@ -34,7 +39,7 @@ def test_managed_stages_overwrite_and_fail_safely_without_llm(tmp_path, monkeypa
     assert prop.read_text() == request['canonical_supported_property']
     # Each existing per-rule stage is updated, without new run directories.
     assert extract_main(common) == 0
-    assert binding.main(common + ['--response', str(source / 'semantic_binding.json')]) == 0
+    assert binding.main(common + ['--response', str(binding_response)]) == 0
     assert synthesis.main(common + ['--response', str(response)]) == 0
     assert prop.read_bytes() == expected
     broken = tmp_path / 'bad-response.json'

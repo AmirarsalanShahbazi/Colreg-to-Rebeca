@@ -7,6 +7,7 @@ import pytest
 from scripts.coordinator import pipeline
 from scripts.synthesis import observation_refinement as observations
 from scripts.utilities.experiment_store import REFINED_BINDING, REFINED_MODEL, REFINEMENT_REPORT
+from tests.fixtures import mock_reuse_reviews
 from tests.integration.test_coordinator import invoke, resume, run_setup
 from tests.integration.test_shared_colreg_definitions import RULE, underway
 from tests.synthesis.test_synthesis import expanded_assertions, response as synthesis_response
@@ -70,6 +71,7 @@ def test_rule23_refines_rebinds_and_generates_property(capsys, run_setup, tmp_pa
     assert code == 0 and extraction['stage'] == 'colreg_extraction'
     code, binding = reply(capsys, args, extraction, colreg)
     assert code == 0 and binding['stage'] == 'binding'
+    baseline = mock_reuse_reviews(baseline, colreg, pipeline.read(binding['request'])['input']['rebeca_extraction'])
     code, refine = reply(capsys, args, binding, baseline)
     assert code == 0 and refine['stage'] == 'model_refinement'
     refinement_packet = pipeline.read(refine['request'])
@@ -109,6 +111,7 @@ def test_rule23_refines_rebinds_and_generates_property(capsys, run_setup, tmp_pa
                  'evidence': f'/reactive_classes/0/state_variables/{anchor_index}'}
     rebound = {**baseline, 'status': 'ok', 'bindings': [*baseline['bindings'], display], 'unresolved_concepts': [],
                'definition_bindings': [*baseline['definition_bindings'], component]}
+    rebound.pop('reuse_reviews', None)
     code, synthesis = reply(capsys, args, rebind, rebound)
     assert code == 0 and synthesis['stage'] == 'synthesis'
     synthesis_packet = pipeline.read(synthesis['request'])
@@ -185,6 +188,7 @@ def test_missing_underway_evidence_leaves_original_rule23_unresolved(capsys, tmp
     classes = pipeline.read(binding['request'])['input']['rebeca_extraction']['reactive_classes']
     ship = next(i for i, row in enumerate(classes) if row['name'] == 'Ship')
     baseline['bindings'][0]['evidence'][1]['pointer'] = f'/reactive_classes/{ship}'
+    baseline = mock_reuse_reviews(baseline, colreg, pipeline.read(binding['request'])['input']['rebeca_extraction'])
     code, refine = reply(capsys, args, binding, baseline)
     assert code == 0 and refine['stage'] == 'model_refinement'
     request = pipeline.read(refine['request'])['input']

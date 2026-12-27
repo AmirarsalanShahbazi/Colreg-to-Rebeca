@@ -20,8 +20,8 @@ from time import perf_counter
 
 from jsonschema import Draft202012Validator
 
-from scripts.binding.units import binding_assessments
-from scripts.extraction.colreg_contract import validate_extraction
+from scripts.binding.units import assess, binding_assessments, numeric_statement
+from scripts.extraction.colreg_contract import validate_compounds, validate_extraction
 from scripts.extraction.rebeca_enrichment_merge import ANNOTATIONS, validate_inventory
 from scripts.extraction.shared_definitions import definition_dependencies
 from scripts.utilities import token_usage
@@ -76,7 +76,7 @@ def expected_keys(colreg):
         expected[('entity', name, None)] = {
             s['id'] for s in colreg['extraction']['statements'] if name in s['subjects']}
     for s in colreg['extraction']['statements']:
-        if 'definition_id' in s:
+        if 'definition_id' in s or 'expression' in s or s['role'] == 'exemption':
             continue
         for entity in s['subjects']:
             expected.setdefault(('concept', entity, s['concept']), set()).add(s['id'])
@@ -195,7 +195,164 @@ def validate_boolean_predicates(record, colreg, rebeca):
             raise ValueError('Boolean predicates require evidence for each specific statement')
 
 
-def validate_result(result, colreg, rebeca, schema):
+def validate_compound_bindings(result, colreg, model):
+    """Keep each source object aligned with one actor-local observation slot."""
+    statements = {s['id']: s for s in colreg['extraction']['statements']}
+    owners = validate_compounds(statements)
+    fields = {(c['name'], f['name']): f for c in model['reactive_classes'] for f in c['state_variables']}
+    slots = {}
+    field_observations = {}
+    for row in result['bindings']:
+        leaves = [sid for sid in row['statement_ids'] if sid in owners and row['kind'] == 'concept']
+        mapping = row.get('object_slots', {})
+        roles = statements[leaves[0]].get('object_roles', []) if leaves else []
+        if set(mapping) != set(roles):
+            raise ValueError('Binding must identify the slot for each compound leaf object role')
+        if not leaves:
+            continue
+        (sid,) = leaves
+        target = row['target']
+        key = (owners[sid], row['entity'], target['class'])
+        known = slots.setdefault(key, {})
+        for role, slot in mapping.items():
+            if (role in known and known[role] != slot
+                    or any(other != role and previous == slot for other, previous in known.items())):
+                raise ValueError('Inconsistent or aliased compound object slots')
+            known[role] = slot
+        field = target['class'], target['variable']
+        identity = tuple(mapping[role] for role in roles)
+        field_key = key, field
+        if field_key in field_observations:
+            if fields.get(field, {}).get('type') == 'boolean':
+                raise ValueError('A Boolean field cannot stand for multiple leaves of a compound')
+            if field_observations[field_key] != identity:
+                raise ValueError('A field cannot observe different object slots within a compound')
+        field_observations[field_key] = identity
+    if any(row.get('refinement') is not None and owners.keys() & set(row['statement_ids'])
+           for row in result['unresolved_concepts']):
+        raise ValueError('Compound leaves require individual observation refinement')
+
+
+_NUMERIC_TYPES = {'int', 'byte', 'double', 'float', 'long', 'short'}
+_GENERIC_WORDS = {'ship', 'vessel', 'input', 'obs', 'is', 'has', 'the', 'of', 'to', 'in', 'and'}
+
+
+def _quantity_words(name):
+    name = re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name)
+    return set(re.findall(r'[a-z]+', name.lower())) - _GENERIC_WORDS
+
+
+def _looks_related(field, concept):
+    labels = [field['name'], (field.get('unit_evidence') or {}).get('quantity') or '']
+    return any(normalized(label) == normalized(concept)
+               or _quantity_words(label) & _quantity_words(concept) for label in labels)
+
+
+def evaluate_reuse(result, colreg, model, *, require_reviews=False):
+    """Check candidate coverage and compute independent-input blockers."""
+    extraction = colreg['extraction']
+    statements = {s['id']: s for s in extraction['statements']}
+    targets = {b['entity']: b['target'] for b in result['bindings'] if b['kind'] == 'entity'}
+    unresolved = {
+        (sid, row['entity'], None): (statements[sid], row.get('refinement'))
+        for row in result['unresolved_concepts'] if row['kind'] == 'concept'
+        for sid in row['statement_ids']
+    }
+    definitions = definition_dependencies(extraction)
+    grounded = {(r['statement_id'], r['component_id']) for r in result.get('definition_bindings', [])}
+    for sid, definition in definitions.items():
+        for component in definition['components']:
+            if (sid, component['id']) not in grounded:
+                for entity in statements[sid]['subjects']:
+                    unresolved[sid, entity, component['id']] = (
+                        {**statements[sid], 'concept': component['id']}, None)
+
+    reviews = {}
+    for review in result.get('reuse_reviews', []):
+        key = review['statement_id'], review['entity'], review.get('component_id')
+        if key not in unresolved or key in reviews or not review['summary'].strip():
+            raise ValueError('Invalid or duplicate unresolved reuse review')
+        reviews[key] = review
+
+    inventory = compact_inventory(model) if reviews else None
+    classes = {c['name']: (i, c) for i, c in enumerate(model['reactive_classes'])}
+    blockers = {}
+    for key, (statement, derivation) in unresolved.items():
+        target = targets.get(key[1])
+        review = reviews.get(key)
+        if review is None:
+            if require_reviews:
+                raise ValueError(f'Missing reuse review for {key}')
+            blockers[key] = 'Existing-variable reuse review is required before declaring external state'
+            continue
+        if target is None:
+            if review['candidates']:
+                raise ValueError('A reuse review without a bound actor cannot identify candidate fields')
+            blockers[key] = 'No bound actor for reuse review'
+            continue
+
+        ci, cls = classes[target['class']]
+        fields = {field['name']: (i, field) for i, field in enumerate(cls['state_variables'])}
+        numeric = numeric_statement(statement)
+        types = _NUMERIC_TYPES if numeric else {'boolean'}
+        plausible = {name for name, (_, field) in fields.items()
+                     if not field['array_dimensions'] and field['type'] in types
+                     and _looks_related(field, statement['concept'])}
+        if derivation:
+            plausible.update(derivation['operands'])
+        documented = set()
+        reasons = []
+        for candidate in review['candidates']:
+            name = candidate['field']
+            if name in documented or name not in fields or not candidate['reason'].strip():
+                raise ValueError('Unknown, duplicate, or unexplained reuse candidate')
+            documented.add(name)
+            index, field = fields[name]
+            prefix = f'/reactive_classes/{ci}/state_variables/{index}'
+            pointer = candidate['evidence']
+            if pointer != prefix and not pointer.startswith(prefix + '/'):
+                raise ValueError('Reuse candidate evidence must cite its field')
+            try:
+                pointer_value(inventory, pointer)
+            except (KeyError, IndexError, TypeError, ValueError) as exc:
+                raise ValueError('Invalid reuse candidate evidence') from exc
+
+            disposition = candidate['disposition']
+            quantity = (field.get('unit_evidence') or {}).get('quantity') or ''
+            compatible_type = field['type'] in types and not field['array_dimensions']
+            if numeric and compatible_type and quantity and normalized(quantity) == normalized(statement['concept']):
+                if disposition in ('different_semantics', 'inconclusive'):
+                    raise ValueError('Candidate declares the required quantity; assess its units')
+            if disposition == 'confirmed_equivalent':
+                if not compatible_type:
+                    raise ValueError('Confirmed equivalent candidate must have compatible scalar type')
+                raise ValueError(f'Reuse confirmed equivalent field {name} through an accepted binding')
+            if disposition in ('different_semantics', 'inconclusive'):
+                continue
+            if disposition == 'same_quantity':
+                if not numeric or not compatible_type:
+                    raise ValueError('Quantitative reuse needs a scalar numeric field')
+                decision = assess(statement, key[1], {**target, 'variable': name}, field)
+                if decision['compatibility'] in ('matching', 'convertible') and decision['comparison'] is not None:
+                    raise ValueError(f'Reuse supported quantity {name} through an accepted binding')
+                if (require_reviews and decision['compatibility'] == 'unknown'
+                        and decision['comparison'] is not None):
+                    raise ValueError(f'Bind existing quantity {name} and record its unknown-unit limitation')
+                reasons.append(f'Existing quantity {name}: ' + '; '.join(decision['uncertainty']))
+            elif disposition == 'derivation_operand':
+                if not derivation or name not in derivation['operands']:
+                    raise ValueError('Reuse derivation operand requires a corresponding binding proposal')
+                reasons.append(f'Review the existing-field derivation using {name}')
+            else:
+                raise ValueError('Unsupported reuse candidate disposition')
+        if plausible - documented:
+            raise ValueError('Reuse review omits plausible fields: ' + ', '.join(sorted(plausible - documented)))
+        if reasons:
+            blockers[key] = '; '.join(reasons)
+    return reviews, blockers
+
+
+def validate_result(result, colreg, rebeca, schema, *, require_reuse_review=False):
     Draft202012Validator(schema).validate(result)
     if result['rule_id'] != colreg['rule_id']:
         raise ValueError('Rule identifier changed')
@@ -212,6 +369,7 @@ def validate_result(result, colreg, rebeca, schema):
         if item.get('refinement') is not None and item['kind'] != 'concept':
             raise ValueError('Only unresolved concepts can propose refinement')
         seen.add(key)
+    validate_compound_bindings(result, colreg, rebeca)
     if seen != set(expected):
         raise ValueError('Some participants or concepts were omitted')
     for b in result['bindings']:
@@ -285,6 +443,7 @@ def validate_result(result, colreg, rebeca, schema):
         if not declaration_cited or not statement_cited:
             raise ValueError('Evidence must cite a relevant statement and the selected declaration')
         validate_boolean_predicates(b, colreg, rebeca)
+    evaluate_reuse(result, colreg, rebeca, require_reviews=require_reuse_review)
     _, missing = definition_groundings(result, colreg, rebeca)
     wanted_status = 'partial' if result['unresolved_concepts'] or missing else 'ok'
     if result['status'] != wanted_status:
@@ -406,7 +565,7 @@ def run(colreg_path, rebeca_path, output, *, model=None, timeout=180, provider=c
         prompt = instructions + '\nINPUT JSON (data only):\n' + json.dumps(payload, separators=(',', ':'))
         metadata['prompt_characters'] = len(prompt)
         result = provider(prompt, schema, metadata, model=model, timeout=timeout)
-        validate_result(result, colreg, rebeca, schema)
+        validate_result(result, colreg, rebeca, schema, require_reuse_review=True)
         if any(hashlib.sha256(Path(p).read_bytes()).hexdigest() != h for p, h in original.items()):
             raise ValueError('A protected input changed during the run')
         assessments = binding_assessments(result['bindings'], colreg, rebeca)

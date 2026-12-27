@@ -21,6 +21,34 @@
       "type": "string",
       "minLength": 1
     },
+    "reuse_reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["statement_id", "entity", "summary", "candidates"],
+        "properties": {
+          "statement_id": {"type": "string", "minLength": 1},
+          "entity": {"type": "string", "minLength": 1},
+          "component_id": {"type": "string", "minLength": 1},
+          "summary": {"type": "string", "minLength": 1},
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["field", "disposition", "evidence", "reason"],
+              "properties": {
+                "field": {"type": "string", "minLength": 1},
+                "disposition": {"enum": ["different_semantics", "inconclusive", "confirmed_equivalent", "same_quantity", "derivation_operand"]},
+                "evidence": {"type": "string", "pattern": "^/reactive_classes/"},
+                "reason": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    },
     "bindings": {
       "type": "array",
       "items": {
@@ -136,6 +164,11 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "object_slots": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
           },
           "boolean_predicates": {
             "type": "array",

@@ -51,6 +51,9 @@ does not establish a formal unit or override the deterministic inventory.
    definition-linked statements, whose components use `definition_bindings`.
    A statement with an empty `subjects` array has no entity or concept binding
    key. Leave it unbound for Synthesis and do not assign it a participant.
+   A typed `exemption` belongs in its participant's entity coverage only.
+   Bind its trigger conditions normally. The waiver and any quoted permission
+   have no separate concept field.
 4. Return supported correspondences in `bindings`. Put every missing, uncertain,
    or ambiguous correspondence in `unresolved_concepts`. Do not omit a concept.
 5. Give brief reasoning and JSON-pointer evidence into the original input objects.
@@ -153,3 +156,49 @@ before requesting binding and validates the schema, references, evidence pointer
 and full coverage afterward. Any failure stops the run and leaves the final output
 unwritten. There is no automatic repair or second LLM call. Usage/failure diagnostics
 are recorded separately from the binding contract.
+
+## Compound requirements
+
+Bind every leaf separately using its scalar statement and evidence. Bind the
+participant as usual, citing all its statements. Skip the parent expression
+as a concept binding or unresolved concept. For a leaf with `object_roles`,
+provide `object_slots`, mapping each source role to an actor-local slot
+identifier. Use the same slot for the same object across the expression and
+distinct slots for distinct roles. Cite evidence that the field observes
+those exact objects or their ordered relationship. A field name alone
+cannot establish identity. For validated external fields, copy the exact
+slot map in the observation's requirement. Report ungrounded leaves
+individually. Never bind the whole compound or reuse one Boolean for
+different leaves.
+
+## Reuse review for unresolved observations
+
+Prefer an accepted binding to an existing field, including a different name
+with supported equivalent meaning. Assess quantity identity separately from
+units. If the quantity matches but units are unknown, keep the mapping with
+a symbolic limitation when the comparison is supported. Use
+`same_quantity` in the unresolved review only when the comparison cannot be
+represented safely. Never request a second measurement
+just to bypass unknown units. Propose supported derivations using the existing
+refinement contract.
+
+For each unresolved concept, include one top-level `reuse_reviews` entry
+per statement and entity. For each missing shared-definition component add
+its `component_id`. Give a `summary` of the search and a `candidates` list.
+Use an empty list only if no plausible field exists or the actor is unbound.
+Include semantic candidates even if named differently. At minimum, include
+scalar fields of the appropriate kind on the bound actor whose field name
+or declared quantity shares an identifier word with the concept. Split snake
+and camel case and disregard generic words such as ship, vessel, input, and
+obs. Each candidate has `field`, `disposition`, `evidence` (a Rebeca JSON
+pointer to that field or its data), and a specific `reason`.
+
+Use `different_semantics` only with evidence that the field measures or
+observes something else. Use `inconclusive` when the evidence cannot settle
+reuse and explain what is known. A `confirmed_equivalent` field must be
+bound directly; listing it as an unresolved candidate is rejected. Use `same_quantity` for a matching numeric quantity awaiting unit or
+comparison resolution, and `derivation_operand` for an operand of the
+statement's supplied binding refinement. If unit evidence supports the
+comparison, bind the field directly and let the runner convert the
+threshold. During rebinding, review only concepts and components that
+remain unresolved.

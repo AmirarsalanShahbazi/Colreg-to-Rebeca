@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.fixtures import RULE22A_HANDOFF
+from tests.fixtures import RULE22A_HANDOFF, mock_reuse_reviews
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('semantic_binding', ROOT / 'scripts/binding/semantic_binding.py')
@@ -117,11 +117,11 @@ def test_one_request_saves_validated_result_and_usage(inputs, tmp_path):
         assert payload == {'colreg_extraction': c, 'rebeca_extraction': module.compact_inventory(r)}
         metadata.update(llm_calls_attempted=1, llm_calls_completed=1,
                         token_usage={'input_tokens': 1, 'output_tokens': 1})
-        return abstentions(c)
+        return mock_reuse_reviews(abstentions(c), c, r)
     output = tmp_path / 'result.json'
     module.run(cp, rp, output, provider=provider)
     assert len(calls) == 1
-    assert json.loads(output.read_text()) == abstentions(c)
+    assert json.loads(output.read_text()) == mock_reuse_reviews(abstentions(c), c, r)
     assert json.loads(output.with_suffix('.usage.json').read_text())['status'] == 'completed'
     assert before == (cp.read_bytes(), rp.read_bytes())
 
