@@ -31,19 +31,26 @@ REFINEMENT_REPORT = 'model_refinement/report.json'
 REFINED_MODEL = 'model_refinement/model.rebeca'
 REFINED_INVENTORY = 'model_refinement/rebeca_extraction.json'
 REFINED_BINDING = 'model_refinement/semantic_binding.json'
-OPTIONAL_STAGES = (UNDERSTANDING, REFINEMENT, REBINDING)
-ALL_STAGES = (*ENRICHED_STAGES[:-2], REFINEMENT, REBINDING, *ENRICHED_STAGES[-2:])
+VERIFICATION_PLANNING = 'verification_planning'
+SCENARIO_VERIFICATION = 'scenario_verification'
+VERIFICATION_PLAN = 'scenario_verification_plan.json'
+SCENARIO_SUMMARY = 'scenario_verification/summary.json'
+OPTIONAL_STAGES = (UNDERSTANDING, REFINEMENT, REBINDING, VERIFICATION_PLANNING, SCENARIO_VERIFICATION)
+ALL_STAGES = (*ENRICHED_STAGES[:-2], REFINEMENT, REBINDING, *ENRICHED_STAGES[-2:],
+              VERIFICATION_PLANNING, SCENARIO_VERIFICATION)
 DEPENDENCIES = {'colreg_extraction': (), 'rebeca_extraction': (),
                 'binding': ('colreg_extraction', 'rebeca_extraction'),
                 'synthesis': ('colreg_extraction', 'rebeca_extraction', 'binding'),
                 'verification': ('synthesis',), UNDERSTANDING: ('rebeca_extraction',),
-                REFINEMENT: ('binding',), REBINDING: (REFINEMENT,)}
+                REFINEMENT: ('binding',), REBINDING: (REFINEMENT,),
+                VERIFICATION_PLANNING: ('synthesis',), SCENARIO_VERIFICATION: (VERIFICATION_PLANNING,)}
 REQUIRED = {'colreg_extraction': {'colreg_extraction.json'},
             'rebeca_extraction': {'rebeca_extraction.json'}, 'binding': {'semantic_binding.json'},
             'synthesis': {'synthesis/model.rebeca', 'synthesis/report.json'},
             'verification': {'verification/result.json'},
             UNDERSTANDING: {ENRICHED_REBECA, ENRICHMENT_PATCH, ENRICHMENT_DIAGNOSTICS},
-            REFINEMENT: {REFINEMENT_REPORT}, REBINDING: {REFINED_BINDING}}
+            REFINEMENT: {REFINEMENT_REPORT}, REBINDING: {REFINED_BINDING},
+            VERIFICATION_PLANNING: {VERIFICATION_PLAN}, SCENARIO_VERIFICATION: {SCENARIO_SUMMARY}}
 
 
 def digest(path: str | Path) -> str | None:
@@ -188,7 +195,8 @@ class Attempt:
             allowed |= self.stage == REFINEMENT and name in {
                 REFINED_MODEL, REFINED_INVENTORY, 'model_refinement/response.json', 'model_refinement/model.diff'}
             allowed |= name.startswith({'colreg_extraction': 'extraction/', 'binding': 'semantic_binding.', 'synthesis': 'synthesis/',
-                                       'verification': 'verification/'}.get(self.stage, '\0'))
+                                       'verification': 'verification/',
+                                       SCENARIO_VERIFICATION: 'scenario_verification/'}.get(self.stage, '\0'))
             if (not allowed or not (folder / path).resolve().is_relative_to(folder.resolve())
                     or path.is_absolute() or path.suffix in {'.cpp', '.h', '.jar', '.out', '.pyc', '.exe', '.class', '.o', '.so', '.dll'}
                     or 'statespace' in path.name.lower() or not Path(source).is_file()):

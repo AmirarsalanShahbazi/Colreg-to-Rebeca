@@ -73,3 +73,12 @@ provider counts, observable estimates, and unavailable values distinct. Present 
 about the encoded checks. Successful partial synthesis without a supported
 Property leaves verification skipped. Keep established outputs and original
 inputs intact on failure. Use no additional LLM calls for reporting.
+
+### Static Verification planning
+
+When explicitly requested, use `--verification-scenarios` instead of legacy
+`--scenario`. The Coordinator dispatches one `verification_agent` checkpoint
+after a supported Property is published. Resume with the validated JSON response
+using the same options. The Coordinator materializes separate case models,
+runs the existing verification gate with the same Property, and publishes the
+case results and coverage under `scenario_verification/`.

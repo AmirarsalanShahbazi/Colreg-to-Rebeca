@@ -125,9 +125,10 @@ def managed_main(
                 if result['verification_status'] not in ('satisfied', 'violated'):
                     raise ValueError('Verification did not produce a completed semantic result: ' + result['verification_status'])
                 files = {'verification/result.json': work / 'result/result.json'}
-                xml = work / 'result/rmc/model_result.xml'
-                if xml.is_file() and xml.stat().st_size <= 1024 * 1024:
-                    files['verification/model_result.xml'] = xml
+                for name in ('model_result.xml', 'model_result.retry.xml'):
+                    xml = work / 'result/rmc' / name
+                    if xml.is_file() and xml.stat().st_size <= 1024 * 1024:
+                        files['verification/' + name] = xml
                 for evidence in (work / 'result').glob('guard_*'):
                     if evidence.is_file():
                         files['verification/' + evidence.name] = evidence

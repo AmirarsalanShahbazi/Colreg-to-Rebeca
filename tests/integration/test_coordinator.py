@@ -406,3 +406,42 @@ def test_scoped_usage_finalization_and_deterministic_zero_counts(capsys, run_set
     assert finalized['token_usage'] == reused['token_usage']
     assert pipeline.read(durable)['components']['coordinator']['estimated_observable']['input_tokens'] == 3
     assert len(calls) == 1
+
+
+def test_static_scenarios_use_one_checkpoint_and_existing_gate(capsys, run_setup, tmp_path):
+    common, exp, calls, _, _ = run_setup
+    common += ['--verification-scenarios']
+    third = to_synthesis(capsys, common)
+    response, prop = mock_synthesis_response(third)
+    code, fourth = resume(capsys, common, third, response)
+    assert code == 0 and fourth['stage'] == 'verification_planning'
+    assert fourth['agent'] == 'verification_agent' and not calls
+    request = pipeline.read(fourth['request'])['input']
+    assert request['property'] == prop
+    assert 'model' not in request and request['model_evidence']['classes']
+    plan = tmp_path / 'plan.json'
+    plan.write_text(json.dumps({'scenarios': [{'id': 'baseline', 'reason': 'Check observed baseline',
+                                              'source_quote': request['clause'].splitlines()[0],
+                                              'expected': 'unknown', 'assignments': {}}], 'unresolved': []}))
+    code, terminal = resume(capsys, common, fourth, plan)
+    assert code == 0 and terminal['status'] == 'partial'
+    assert len(calls) == 1
+    assert Path(calls[0]['property_file']).read_bytes() == prop.encode()
+    assert calls[0]['model_out_timeout_seconds'] == 120
+    assert calls[0]['model_out_retry_timeout_seconds'] == 300
+    saved = pipeline.read(exp.folder / 'scenario_verification/summary.json')
+    assert saved['scenarios'][0]['checker_status'] == 'satisfied'
+    assert (exp.folder / 'scenario_verification/baseline/model_result.xml').is_file()
+    code, reused = invoke(capsys, *common)
+    assert code == 0 and reused['status'] == 'partial' and len(calls) == 1
+    records = pipeline.read(reused['report'])['stages']
+    assert records['verification_planning']['status'] == records['scenario_verification']['status'] == 'reused'
+
+    code, rechecked = invoke(capsys, *common, '--model-out-timeout-seconds', '180',
+                             '--model-out-retry-timeout-seconds', '360')
+    assert code == 0 and len(calls) == 2
+    records = pipeline.read(rechecked['report'])['stages']
+    assert records['verification_planning']['status'] == 'reused'
+    assert records['scenario_verification']['status'] == 'executed'
+    assert calls[1]['model_out_timeout_seconds'] == 180
+    assert calls[1]['model_out_retry_timeout_seconds'] == 360

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from time import perf_counter
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
 if __package__ or TYPE_CHECKING:
@@ -144,6 +145,7 @@ def run_rmc_detailed(
     model_out_export_result: Optional[str] = None,
     model_out_hashmap_size: Optional[int] = None,
     model_out_export_statespace: Optional[str] = None,
+    model_out_retry_timeout_seconds: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Execute RMC and return detailed phase and optional model.out outcomes."""
     jar_path = safe_path(jar)
@@ -153,6 +155,9 @@ def run_rmc_detailed(
 
     details: Dict[str, Any] = {
         "rmc_exit_code": 1,
+        "phase_seconds": {"java_generation": None, "cpp_compilation": None, "checker": None},
+        "checker_timeouts": {"baseline_seconds": model_out_timeout_seconds,
+                             "retry_seconds": model_out_retry_timeout_seconds},
         "rmc_outcome": "invalid_inputs",
         "cpp_generated": False,
         "cpp_compile_ok": False,
@@ -231,6 +236,7 @@ def run_rmc_detailed(
             details["rmc_outcome"] = "invalid_outputs"
             return details
 
+    started = perf_counter()
     try:
         with open(stdout_log, 'w') as stdout_f, open(stderr_log, 'w') as stderr_f:
             result = subprocess.run(
@@ -257,6 +263,9 @@ def run_rmc_detailed(
         details["rmc_outcome"] = "rmc_exception"
         return details
 
+    finally:
+        details["phase_seconds"]["java_generation"] = perf_counter() - started
+
     # Phase 1: Check if RMC generated C++ files (parse succeeded)
     cpp_files = [
         f for f in output_path.glob("*.cpp")
@@ -276,6 +285,7 @@ def run_rmc_detailed(
     # Phase 2: Compile the C++ files with g++
     print("Phase 2: Compiling C++ files with g++...", file=sys.stderr)
 
+    started = perf_counter()
     try:
         with open(compile_stderr_log, 'w') as stderr_f:
             result = subprocess.run(
@@ -306,6 +316,9 @@ def run_rmc_detailed(
         details["verification_outcome"] = "unknown"
         return details
 
+    finally:
+        details["phase_seconds"]["cpp_compilation"] = perf_counter() - started
+
     if not executable.exists():
         print("Error: Compilation reported success but no executable found", file=sys.stderr)
         details["rmc_exit_code"] = 4
@@ -320,47 +333,33 @@ def run_rmc_detailed(
     details["executable_path"] = str(executable)
 
     if run_model_outcome:
-        model_out_export_result = model_out_export_result or "model_result.xml"
-        if model_out_export_result:
-            result_path = Path(model_out_export_result)
-            if not result_path.is_absolute():
-                result_path = executable.parent / result_path
+        result_name = model_out_export_result or "model_result.xml"
+
+        def check(timeout, result_name, statespace):
+            result_path = executable.parent / result_name
             result_path.unlink(missing_ok=True)
-        model_out_result = run_model_out(
-            executable,
-            timeout_seconds=model_out_timeout_seconds,
-            args=model_out_args,
-            export_result=model_out_export_result,
-            hashmap_size=model_out_hashmap_size,
-            export_statespace=model_out_export_statespace,
-        )
-        details["model_out"] = model_out_result
+            started = perf_counter()
+            execution = run_model_out(
+                executable, timeout_seconds=timeout, args=model_out_args,
+                export_result=result_name, hashmap_size=model_out_hashmap_size,
+                export_statespace=statespace,
+            )
+            seconds = perf_counter() - started
+            artifact = parse_rmc_result_file(str(result_path))
+            outcome = artifact.get("outcome")
+            return {"model_out": execution, "result_artifact": artifact,
+                    "verification_outcome": outcome if outcome in ("satisfied", "cex") else "unknown",
+                    "checker_seconds": seconds}
 
-        parsed_result: Dict[str, Any] = {
-            "path": None,
-            "exists": False,
-            "parsed": False,
-            "format": "unknown",
-            "outcome": "unknown",
-            "error": None,
-        }
-        if model_out_export_result:
-            try:
-                result_file = Path(model_out_export_result)
-                if not result_file.is_absolute():
-                    result_file = executable.parent / result_file
-                parsed_result = parse_rmc_result_file(str(result_file))
-            except Exception as exc:
-                parsed_result["error"] = str(exc)
-        details["result_artifact"] = parsed_result
-
-        artifact_outcome = parsed_result.get("outcome")
-        if artifact_outcome in ("satisfied", "cex"):
-            details["verification_outcome"] = artifact_outcome
-        else:
-            details["verification_outcome"] = "unknown"
-    else:
-        details["verification_outcome"] = "unknown"
+        baseline = check(model_out_timeout_seconds, result_name, model_out_export_statespace)
+        details.update(baseline)
+        details["phase_seconds"]["checker"] = baseline["checker_seconds"]
+        if (baseline["model_out"].get("outcome") == "timeout"
+                and model_out_retry_timeout_seconds and executable.is_file()
+                and os.access(executable, os.X_OK)):
+            result_path = Path(result_name)
+            retry_name = result_path.with_name(f"{result_path.stem}.retry{result_path.suffix}")
+            details["checker_retry"] = check(model_out_retry_timeout_seconds, str(retry_name), None)
 
     print("✓ RMC workflow complete (parse + compile)", file=sys.stderr)
     if run_model_outcome and details["model_out"]["executed"]:

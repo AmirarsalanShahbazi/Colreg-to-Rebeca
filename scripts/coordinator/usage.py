@@ -7,12 +7,13 @@ from time import time
 from uuid import uuid4
 
 from scripts.utilities import token_usage as meter
-from scripts.utilities.experiment_store import OPTIONAL_STAGES, REBINDING, REFINEMENT, UNDERSTANDING, path_key
+from scripts.utilities.experiment_store import OPTIONAL_STAGES, REBINDING, REFINEMENT, UNDERSTANDING, SCENARIO_VERIFICATION, VERIFICATION_PLANNING, path_key
 
 AGENTS = {'coordinator': 'colreg_to_rebeca', 'colreg_extraction': 'colreg_extractor',
           UNDERSTANDING: 'rebeca_understanding_agent', 'binding': 'semantic_binding_agent',
-          'synthesis': 'synthesis_agent', REFINEMENT: 'synthesis_agent', REBINDING: 'semantic_binding_agent'}
-DETERMINISTIC = ('rebeca_extraction', 'verification', 'reporting')
+          'synthesis': 'synthesis_agent', REFINEMENT: 'synthesis_agent', REBINDING: 'semantic_binding_agent',
+          VERIFICATION_PLANNING: 'verification_agent'}
+DETERMINISTIC = ('rebeca_extraction', 'verification', SCENARIO_VERIFICATION, 'reporting')
 
 
 def start():
@@ -155,6 +156,8 @@ def summarize(state, stages, root):
                              **meter.totals(rows), 'estimated_observable': estimate_totals(estimates),
                              'passes': passes}
     for stage in DETERMINISTIC:
+        if stage == SCENARIO_VERIFICATION and stage not in stages:
+            continue
         status = stages.get(stage, {}).get('status', 'not_run')
         row = meter.zero('deterministic')
         row['duration_seconds'] = runtime.get(stage)

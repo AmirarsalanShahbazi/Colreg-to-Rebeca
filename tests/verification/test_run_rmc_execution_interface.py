@@ -376,3 +376,46 @@ def test_java_failure_cannot_reuse_old_cpp(monkeypatch, tmp_path):
     result = run_rmc_module.run_rmc_detailed(*(str(p) for p in files), str(out), run_model_outcome=True)
     assert result['cpp_compile_ok'] is False
     assert result['verification_outcome'] == 'unknown'
+
+
+def test_timeout_retry_reuses_compilation_and_preserves_both_xml_files(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from verification.verify_gate import run_verification_gate
+
+    jar, model, prop = (tmp_path / name for name in ('rmc.jar', 'm.rebeca', 'p.property'))
+    for path in (jar, model, prop):
+        path.write_text('fixture')
+    commands, checks = [], []
+
+    def compile_stub(cmd, **kwargs):
+        commands.append(cmd[0])
+        if cmd[0] == 'java':
+            (Path(kwargs['cwd']) / 'generated.cpp').write_text('fixture')
+        else:
+            binary = Path(cmd[-1])
+            binary.write_text('fixture')
+            binary.chmod(0o700)
+        return SimpleNamespace(returncode=0)
+
+    def checker_stub(executable, *, timeout_seconds, export_result, **kwargs):
+        checks.append((executable, timeout_seconds))
+        if len(checks) == 1:
+            (executable.parent / export_result).write_text('<partial')
+            return {'executed': False, 'exit_code': None, 'outcome': 'timeout', 'error': 'fixture timeout'}
+        (executable.parent / export_result).write_text('<result>assertion failed</result>')
+        return {'executed': True, 'exit_code': 0, 'outcome': 'satisfied', 'error': None}
+
+    monkeypatch.setattr(run_rmc_module.subprocess, 'run', compile_stub)
+    monkeypatch.setattr(run_rmc_module, 'run_model_out', checker_stub)
+    result = run_verification_gate(str(jar), str(model), str(prop), 'fixture', str(tmp_path / 'out'),
+                                   skip_vacuity=True, skip_mutation=True, model_out_timeout_seconds=120,
+                                   model_out_retry_timeout_seconds=300)
+    details = result['rmc_details']
+    assert commands == ['java', 'g++']
+    assert checks[0][0] == checks[1][0] and [row[1] for row in checks] == [120, 300]
+    assert details['baseline_verification_status'] == 'execution_failed'
+    assert result['verification_status'] == 'violated'
+    assert all(seconds >= 0 for seconds in details['phase_seconds'].values())
+    assert details['checker_retry']['checker_seconds'] >= 0
+    assert (checks[0][0].parent / 'model_result.xml').read_text() == '<partial'
+    assert (checks[0][0].parent / 'model_result.retry.xml').is_file()

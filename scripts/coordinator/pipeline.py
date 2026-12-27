@@ -23,12 +23,13 @@ from scripts.extraction import rebeca_enrichment_merge as enrichment
 from scripts.extraction import shared_definitions
 from scripts.synthesis import observation_refinement, synthesis
 from scripts.utilities.experiment_store import (
+    SCENARIO_SUMMARY, SCENARIO_VERIFICATION, VERIFICATION_PLAN, VERIFICATION_PLANNING,
     ENRICHED_REBECA, ENRICHED_STAGES, ENRICHMENT_DIAGNOSTICS, ENRICHMENT_PATCH, REQUIRED, ROOT, STAGES, UNDERSTANDING,
     REBINDING, REFINEMENT, REFINEMENT_REPORT, REFINED_BINDING, REFINED_INVENTORY, REFINED_MODEL,
     Experiment, atomic_json, digest, path_key, snapshot,
 )
 from scripts.utilities.stage_cli import managed_main
-from verification import verify_gate
+from verification import static_scenarios, verify_gate
 from verification.utils import requires_verification_inputs
 
 LLM = {
@@ -38,6 +39,7 @@ LLM = {
     REFINEMENT: ('synthesis_agent', 'model-refinement.schema.json'),
     REBINDING: ('semantic_binding_agent', 'semantic-binding.schema.json'),
     'synthesis': ('synthesis_agent', 'synthesis.schema.json'),
+    VERIFICATION_PLANNING: ('verification_agent', static_scenarios.SCHEMA.name),
 }
 RULES = {
     'rule3b': ('Rule3b', 'Rule-3b', 'Rule3b.txt'),
@@ -85,8 +87,9 @@ def verification_summary(result, xml):
                         'deadline missed': 'deadline_missed'}
         status = model_errors.get(xml_status.strip().casefold(), status)
     details = result['rmc_details']
-    result_artifact = details.get('result_artifact', {})
-    execution = details.get('model_out', {})
+    effective = details.get('checker_retry') or details
+    result_artifact = effective.get('result_artifact', {})
+    execution = effective.get('model_out', {})
     error = execution.get('error') or result_artifact.get('error')
     if not error and status in {'verification_failed', 'compilation_failed', 'execution_failed'}:
         error = details.get('rmc_outcome') or status
@@ -115,6 +118,21 @@ class Coordinator:
         self.observation_refinement = not self.scenario and getattr(args, 'model_refinement', True)
         if self.observation_refinement:
             self.stages = (*self.stages[:-2], REFINEMENT, REBINDING, *self.stages[-2:])
+        self.verification_scenarios = getattr(args, 'verification_scenarios', False)
+        unit_assumptions = getattr(args, 'verification_unit_assumptions', None)
+        self.verification_unit_assumptions = unit_assumptions.resolve() if unit_assumptions else None
+        if self.verification_unit_assumptions:
+            if not self.verification_scenarios:
+                raise ValueError('Verification unit assumptions require --verification-scenarios')
+            static_scenarios.read_unit_assumptions(self.verification_unit_assumptions)
+        self.checker_timeout = getattr(args, 'model_out_timeout_seconds', None)
+        self.checker_retry = getattr(args, 'model_out_retry_timeout_seconds', None)
+        if self.verification_scenarios:
+            self.checker_timeout = self.checker_timeout or static_scenarios.DEFAULT_CHECKER_TIMEOUT
+            self.checker_retry = self.checker_retry or static_scenarios.DEFAULT_RETRY_TIMEOUT
+            if self.scenario:
+                raise ValueError('Static Verification planning and legacy Synthesis scenario mode are mutually exclusive')
+            self.stages = (*self.stages[:-1], VERIFICATION_PLANNING, SCENARIO_VERIFICATION)
         self.work = self.exp.work_root / 'coordinator'
         self.state_path = self.work / 'state.json'
         self.report_path = self.exp.folder / 'coordinator_report.json'
@@ -145,6 +163,16 @@ class Coordinator:
         if observation_report is not None:
             options += (observation_report,)
         proof = (folder / 'synthesis/scenario.json',) if self.scenario else ()
+        if stage in (VERIFICATION_PLANNING, SCENARIO_VERIFICATION):
+            paths = (self.colreg, folder / 'synthesis/model.rebeca', folder / 'synthesis/model.property',
+                     folder / 'synthesis/report.json', self.synthesis_sources()[0])
+            if observation_report is not None:
+                paths += (observation_report,)
+            if self.verification_unit_assumptions:
+                paths += (self.verification_unit_assumptions,)
+            if stage == SCENARIO_VERIFICATION:
+                paths += (folder / VERIFICATION_PLAN, self.jar, RMC_CONFIG)
+            return paths
         return {
             'rebeca_extraction': (self.model,),
             UNDERSTANDING: (self.model, folder / 'rebeca_extraction.json'),
@@ -156,6 +184,11 @@ class Coordinator:
         }[stage]
 
     def contracts(self, stage):
+        if stage == SCENARIO_VERIFICATION:
+            return tuple(ROOT / path for path in (
+                'verification/static_scenarios.py', 'verification/verify_gate.py', 'verification/run_rmc.py',
+                'verification/rmc_result_parser.py', 'scripts/extraction/rebeca_extractor.py',
+                'scripts/synthesis/refinement.py', 'verification/utils.py', 'scripts/binding/units.py'))
         if stage == 'verification' and self.scenario:
             return (ROOT / 'verification/scenario_coverage.py', ROOT / 'verification/verify_gate.py')
         unit_rules = ROOT / 'scripts/binding/units.py'
@@ -165,6 +198,8 @@ class Coordinator:
         if stage in LLM:
             agent, contract = LLM[stage]
             paths = (ROOT / 'agents' / f'{agent}.md', ROOT / 'schemas' / contract)
+            if stage == VERIFICATION_PLANNING:
+                paths += self.contracts(SCENARIO_VERIFICATION)
             if stage == UNDERSTANDING:
                 paths += (Path(understanding.__file__), Path(enrichment.__file__), enrichment.STRUCTURAL_SCHEMA)
             if stage in ('binding', REBINDING):
@@ -229,6 +264,9 @@ class Coordinator:
     def validate_verification(self, payload):
         validate(payload, schema('verification.schema.json'))
 
+    def checker_settings(self):
+        return {'baseline_seconds': self.checker_timeout or 30, 'retry_seconds': self.checker_retry}
+
     def check_reuse(self, stage):
         if self.mode != 'reuse':
             return False
@@ -240,6 +278,17 @@ class Coordinator:
             return False
         if stage == 'synthesis' and ('synthesis/scenario.json' in success['artifacts']) != bool(self.scenario):
             return False
+        if stage in (VERIFICATION_PLANNING, SCENARIO_VERIFICATION):
+            config = self.verification_unit_assumptions
+            if success.get('provenance', {}).get('unit_assumption_config') != (path_key(config) if config else None):
+                return False
+        if stage == SCENARIO_VERIFICATION:
+            if success.get('provenance', {}).get('checker_timeouts') != self.checker_settings():
+                return False
+        if stage == 'verification':
+            details = read(self.exp.folder / 'verification/result.json')['rmc_details']
+            if details.get('checker_timeouts', {'baseline_seconds': 30, 'retry_seconds': None}) != self.checker_settings():
+                return False
         return all(sha is not None and success['inputs'].get(key) == sha
                    for key, sha in snapshot((*self.stage_inputs(stage), *self.contracts(stage))).items())
 
@@ -282,6 +331,13 @@ class Coordinator:
                 data['prior_binding'] = read(paths[3])
         elif stage == REFINEMENT:
             data = self.refinement_request()
+        elif stage == VERIFICATION_PLANNING:
+            clause, model, prop, report, bound = paths[:5]
+            refinement_report = self.synthesis_observation_report()
+            data = static_scenarios.planning_input(
+                clause.read_bytes().decode('utf-8'), model.read_bytes().decode('utf-8'),
+                prop.read_bytes().decode('utf-8'), read(report), read(bound),
+                read(refinement_report) if refinement_report else None)
         else:
             prepared = self.managed('synthesis', synthesis._main,
                                     ['--prepare-only', *self.synthesis_options()], expected=tracked)
@@ -331,7 +387,16 @@ class Coordinator:
         return handoff
 
     def import_response(self, stage, response, expected):
-        if stage == 'colreg_extraction':
+        if stage == VERIFICATION_PLANNING:
+            config = self.verification_unit_assumptions
+            with self.exp.attempt(stage, (*self.stage_inputs(stage), *self.contracts(stage), response),
+                                  provenance={'execution': 'validated_static_scenario_plan',
+                                              'unit_assumption_config': path_key(config) if config else None}) as attempt:
+                if any(attempt.inputs.get(key) != value for key, value in expected.items()):
+                    raise ValueError('Scenario planning inputs changed after dispatch')
+                self.prepare_scenarios(response)
+                attempt.publish({VERIFICATION_PLAN: response}, transient_inputs=[response])
+        elif stage == 'colreg_extraction':
             with self.exp.attempt(stage, [*self.stage_inputs(stage), *self.contracts(stage), response],
                                   provenance={'execution': 'coordinator_agent_response'}) as attempt:
                 if any(attempt.inputs.get(key) != value for key, value in expected.items()):
@@ -408,8 +473,37 @@ class Coordinator:
             raise ValueError(f'{stage} output is stale')
         self.state['stages'][stage] = {'status': status, 'last_success': record['last_success']}
 
+    def prepare_scenarios(self, plan):
+        clause, model, prop, report, *_ = self.stage_inputs(VERIFICATION_PLANNING)
+        config = self.verification_unit_assumptions
+        return static_scenarios.prepare(read(plan), clause.read_bytes().decode('utf-8'), model.read_bytes(),
+                                        prop.read_bytes(), read(report),
+                                        unit_assumptions=static_scenarios.read_unit_assumptions(config) if config else None)
+
+    def execute_scenarios(self):
+        folder = self.exp.folder
+        config = self.verification_unit_assumptions
+        with self.exp.attempt(SCENARIO_VERIFICATION,
+                              (*self.stage_inputs(SCENARIO_VERIFICATION), *self.contracts(SCENARIO_VERIFICATION)),
+                              provenance={'execution': 'static_scenarios_existing_verification_gate',
+                                          'checker_timeouts': self.checker_settings(),
+                                          'unit_assumption_config': path_key(config) if config else None}) as attempt:
+            cases, coverage = self.prepare_scenarios(folder / VERIFICATION_PLAN)
+            files = static_scenarios.execute(cases, coverage, folder / 'synthesis/model.property',
+                                             self.jar, self.agent_id, attempt.workspace,
+                                             verify_gate.run_verification_gate,
+                                             checker_timeout=self.checker_timeout, retry_timeout=self.checker_retry)
+            attempt.publish(files)
+
     def validate_output(self, stage, folder, *, scratch=False):
         """Check published cache entries and validate runner outputs before promotion."""
+        if stage == VERIFICATION_PLANNING:
+            return self.prepare_scenarios(folder / VERIFICATION_PLAN)
+        if stage == SCENARIO_VERIFICATION:
+            summary = read(folder / SCENARIO_SUMMARY)
+            if summary['property_sha256'] != digest(folder / 'synthesis/model.property'):
+                raise ValueError('Cached scenario results refer to a different Property')
+            return
         if stage == 'colreg_extraction':
             return self.validate_colreg(read(folder / 'colreg_extraction.json'))
         if stage == 'rebeca_extraction':
@@ -484,7 +578,8 @@ class Coordinator:
             elif stage in processed:
                 stages[stage] = {'status': record['status'],
                                  'artifacts': sorted(record['last_success']['artifacts'])}
-        if 'verification' not in processed and stages.get('verification', {}).get('status') != 'failed':
+        verification_stage = SCENARIO_VERIFICATION if self.verification_scenarios else 'verification'
+        if verification_stage not in processed and stages.get(verification_stage, {}).get('status') != 'failed':
             verification = None
         bound_path = folder / (REFINED_BINDING if REBINDING in processed else 'semantic_binding.json')
         bound = read(bound_path) if 'binding' in processed else {}
@@ -605,7 +700,7 @@ class Coordinator:
                                            or not read(self.exp.folder / REFINEMENT_REPORT)['accepted']):
                     self.state['stages'][stage] = {'status': 'skipped', 'reason': 'No accepted model observations'}
                     continue
-                if stage == 'verification' and not (self.exp.folder / 'synthesis/model.property').is_file():
+                if stage in ('verification', VERIFICATION_PLANNING) and not (self.exp.folder / 'synthesis/model.property').is_file():
                     self.state['stages'][stage] = {'status': 'skipped', 'reason': 'Synthesis produced no supported Property'}
                     return self.report('partial')
                 if stage == 'verification' and requires_verification_inputs(
@@ -613,7 +708,7 @@ class Coordinator:
                 ):
                     self.state['stages'][stage] = {'status': 'skipped', 'reason': 'External state requires Verification inputs'}
                     return self.report('partial')
-                if stage == 'verification' and digest(self.jar) != read(RMC_CONFIG)['sha256']:
+                if stage in ('verification', SCENARIO_VERIFICATION) and digest(self.jar) != read(RMC_CONFIG)['sha256']:
                     raise ValueError(f'Missing or incorrect timing-corrected RMC JAR at {self.jar}. '
                                      'Build the pinned JAR with verification.rmc.timing_fix.build.')
                 pending = self.state['pending']
@@ -635,10 +730,17 @@ class Coordinator:
                 elif stage == 'rebeca_extraction':
                     self.managed(stage, rebeca_extractor._main, ['--input', str(self.model)])
                     status = 'executed'
+                elif stage == SCENARIO_VERIFICATION:
+                    self.execute_scenarios()
+                    status = 'executed'
                 else:
                     scenario_options = (['--scenario-plan', str(self.exp.folder / 'synthesis/scenario.json')]
                                         if self.scenario else [])
-                    self.managed(stage, verify_gate._main, ['--jar', str(self.jar), *scenario_options])
+                    checker_options = ['--model-out-timeout-seconds', str(self.checker_timeout or 30)]
+                    if self.checker_retry is not None:
+                        checker_options += ['--model-out-retry-timeout-seconds', str(self.checker_retry)]
+                    self.managed(stage, verify_gate._main,
+                                 ['--jar', str(self.jar), *scenario_options, *checker_options])
                     status = 'executed'
 
                 self.record(stage, status)
@@ -646,6 +748,8 @@ class Coordinator:
                     self.state['usage']['deterministic_seconds'][stage] = round(perf_counter() - started, 6)
                 if stage == 'verification':
                     self.state['verification'] = self.verification_result()
+                elif stage == SCENARIO_VERIFICATION:
+                    self.state['verification'] = read(self.exp.folder / SCENARIO_SUMMARY)
                 self.stages_current()
                 atomic_json(self.state_path, self.state)
             except Exception as exc:
@@ -667,6 +771,8 @@ class Coordinator:
                 atomic_json(self.state_path, self.state)
                 message = exc.message if isinstance(exc, ValidationError) else str(exc)
                 return self.report('failed', {'stage': stage, 'message': message})
+        if self.verification_scenarios and self.state['verification']['status'] == 'partial':
+            return self.report('partial')
         return self.report('completed')
 
     def selection(self):
@@ -675,6 +781,12 @@ class Coordinator:
         if self.understanding_mode != 'off':
             selection['rebeca_understanding'] = {'mode': self.understanding_mode, 'input_budget': self.input_budget,
                                                 'output_budget': self.output_budget}
+        if self.verification_scenarios:
+            selection['verification_scenarios'] = True
+        if self.verification_unit_assumptions:
+            selection['verification_unit_assumptions'] = path_key(self.verification_unit_assumptions)
+        if self.checker_timeout is not None or self.checker_retry is not None:
+            selection['checker_timeouts'] = self.checker_settings()
         if self.scenario:
             selection['scenario'] = path_key(self.scenario)
         if self.observation_refinement:
@@ -689,9 +801,11 @@ class Coordinator:
             return None
         payload = read(result)
         self.validate_verification(payload)
-        xml = folder / 'model_result.xml' if not failed else scratch / 'rmc/model_result.xml'
+        retry = payload['rmc_details'].get('checker_retry')
+        xml_name = 'model_result.retry.xml' if retry else 'model_result.xml'
+        xml = folder / xml_name if not failed else scratch / 'rmc' / xml_name
         if not xml.is_file() and not failed:
-            path = payload['rmc_details'].get('result_artifact', {}).get('path')
+            path = (retry or payload['rmc_details']).get('result_artifact', {}).get('path')
             if path and Path(path).is_relative_to(scratch):
                 xml = Path(path)
         summary = verification_summary(payload, xml)
@@ -719,7 +833,16 @@ def main(argv=None):
     parser.add_argument('--colreg', type=Path)
     parser.add_argument('--model', type=Path)
     parser.add_argument('--jar', type=Path)
-    parser.add_argument('--scenario', type=Path, help='Opt in to a reviewed scenario refinement')
+    scenarios = parser.add_mutually_exclusive_group()
+    scenarios.add_argument('--scenario', type=Path, help='Opt in to a reviewed scenario refinement')
+    scenarios.add_argument('--verification-scenarios', action='store_true',
+                           help='Plan and verify static cases after Synthesis')
+    parser.add_argument('--verification-unit-assumptions', type=Path,
+                        help='Operator-supplied JSON object mapping Class.field to an assumed unit')
+    parser.add_argument('--model-out-timeout-seconds', type=verify_gate.positive_seconds,
+                        help='Checker timeout (default: 120 with static scenarios, otherwise 30)')
+    parser.add_argument('--model-out-retry-timeout-seconds', type=verify_gate.positive_seconds,
+                        help='One checker timeout retry (default: 300 with static scenarios)')
     parser.add_argument('--no-model-refinement', dest='model_refinement', action='store_false',
                         help='Skip the observation refinement and rebinding checkpoints')
     parser.add_argument('--experiments-dir', type=Path)

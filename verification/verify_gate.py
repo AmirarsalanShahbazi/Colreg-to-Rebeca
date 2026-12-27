@@ -33,6 +33,22 @@ _MUTATION_SCORE_THRESHOLD = 80.0
 # Core
 # ---------------------------------------------------------------------------
 
+def checker_status(compiled, rmc_outcome, attempt):
+    if not compiled:
+        return "compilation_failed" if rmc_outcome == "cpp_compile_failed" else "verification_failed"
+    execution = attempt.get("model_out", {})
+    if execution.get("error") or execution.get("exit_code") != 0 or execution.get("executed") is not True:
+        return "execution_failed"
+    return {"satisfied": "satisfied", "cex": "violated"}.get(attempt.get("verification_outcome"), "unknown")
+
+
+def positive_seconds(value):
+    seconds = int(value)
+    if seconds <= 0:
+        raise argparse.ArgumentTypeError("Timeout must be positive")
+    return seconds
+
+
 def run_verification_gate(
     jar: str,
     model: str,
@@ -46,6 +62,8 @@ def run_verification_gate(
     seed: int = 42,
     skip_vacuity: bool = False,
     skip_mutation: bool = False,
+    model_out_timeout_seconds: int = 30,
+    model_out_retry_timeout_seconds: int | None = None,
 ) -> Dict[str, Any]:
     """Run RMC, vacuity, and mutation and return all results in one dict.
 
@@ -66,23 +84,19 @@ def run_verification_gate(
         output_dir=str(out / "rmc"),
         timeout_seconds=rmc_timeout,
         run_model_outcome=True,
+        model_out_timeout_seconds=model_out_timeout_seconds,
+        model_out_retry_timeout_seconds=model_out_retry_timeout_seconds,
     )
 
     exit_code: int = rmc_result.get("rmc_exit_code", 1)
     compiled = exit_code == 0 and rmc_result.get("cpp_compile_ok") is True
-    outcome = rmc_result.get("verification_outcome", "unknown")
-    execution = rmc_result.get("model_out", {})
-    failed_execution = (bool(execution.get("error")) or execution.get("exit_code") != 0 or execution.get("executed") is not True)
-    if not compiled:
-        status = "compilation_failed" if rmc_result.get("rmc_outcome") == "cpp_compile_failed" else "verification_failed"
-    elif failed_execution:
-        status = "execution_failed"
-    elif outcome == "satisfied":
-        status = "satisfied"
-    elif outcome == "cex":
-        status = "violated"
-    else:
-        status = "unknown"
+    baseline_status = checker_status(compiled, rmc_result.get("rmc_outcome"), rmc_result)
+    retry = rmc_result.get("checker_retry")
+    rmc_result["baseline_verification_status"] = baseline_status
+    if retry is not None:
+        retry["verification_status"] = checker_status(compiled, rmc_result.get("rmc_outcome"), retry)
+    status = retry["verification_status"] if retry else baseline_status
+    outcome = (retry or rmc_result).get("verification_outcome", "unknown")
     verified = status == "satisfied"
 
     payload: Dict[str, Any] = {
@@ -195,6 +209,8 @@ def _main(argv: list[str] | None = None) -> None:
     parser.add_argument("--output-file", metavar="PATH", help="Also write JSON result atomically to PATH")
     parser.add_argument("--output-json", action="store_true", help="Print JSON result to stdout")
     parser.add_argument("--rmc-timeout", type=int, default=120)
+    parser.add_argument("--model-out-timeout-seconds", type=positive_seconds, default=30)
+    parser.add_argument("--model-out-retry-timeout-seconds", type=positive_seconds)
     parser.add_argument("--scenario-plan", type=Path, help="Check scenario assertion and reachability evidence")
     parser.add_argument("--vacuity-timeout", type=int, default=60)
     parser.add_argument("--max-mutants", type=int, default=50)
@@ -233,6 +249,8 @@ def _main(argv: list[str] | None = None) -> None:
         rule_id=args.rule_id,
         output_dir=args.output_dir,
         rmc_timeout=args.rmc_timeout,
+        model_out_timeout_seconds=args.model_out_timeout_seconds,
+        model_out_retry_timeout_seconds=args.model_out_retry_timeout_seconds,
         vacuity_timeout=args.vacuity_timeout,
         max_mutants=args.max_mutants,
         mutation_timeout=args.mutation_timeout,

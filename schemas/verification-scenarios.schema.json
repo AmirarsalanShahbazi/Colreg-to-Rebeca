@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenarios", "unresolved"],
+  "properties": {
+    "scenarios": {
+      "type": "array", "maxItems": 24,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "reason", "source_quote", "expected", "assignments"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
+          "reason": {"type": "string", "minLength": 1},
+          "source_quote": {"type": "string", "minLength": 1},
+          "expected": {"enum": ["applicable_compliant", "applicable_violating", "inapplicable", "unknown"]},
+          "assignments": {
+            "type": "object", "maxProperties": 256,
+            "patternProperties": {
+              "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$": {
+                "type": "object", "additionalProperties": false, "required": ["value"],
+                "properties": {"value": {"type": ["boolean", "number"]}, "unit": {"type": "string"}}
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "unresolved": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

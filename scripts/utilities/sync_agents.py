@@ -10,7 +10,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='Check without writing')
     args = parser.parse_args()
     for name in ('colreg_extractor', 'rebeca_understanding_agent', 'semantic_binding_agent',
-                 'synthesis_agent', 'colreg_to_rebeca'):
+                 'synthesis_agent', 'verification_agent', 'colreg_to_rebeca'):
         source = ROOT / f'agents/{name}.md'
         target = ROOT / f'.opencode/agents/{name}.md'
         if args.check:

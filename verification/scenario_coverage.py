@@ -54,7 +54,8 @@ def was_wired(output, label):
 def prove_coverage(plan, baseline, jar, model, output, timeout):
     output = Path(output)
     work = Path(baseline['rmc_details']['output_dir'])
-    xml = result_details(work / 'model_result.xml')
+    xml_name = 'model_result.retry.xml' if baseline['rmc_details'].get('checker_retry') else 'model_result.xml'
+    xml = result_details(work / xml_name)
     coverage = {}
     for label, check in plan['checks'].items():
         row = {'source': check['source'], 'actor': check['actor'], 'guard': check['guard'],
@@ -64,7 +65,7 @@ def prove_coverage(plan, baseline, jar, model, output, timeout):
         if not row['checker_assertion_wired']:
             continue
         if baseline['verification_status'] == 'violated' and xml.get('result') == 'assertion failed' and xml.get('message') == label:
-            row.update(assertion_outcome='violated', reachability='reachable', evidence='model_result.xml',
+            row.update(assertion_outcome='violated', reachability='reachable', evidence=xml_name,
                        method='Counterexample to the named guarded obligation')
             continue
         if baseline['verification_status'] not in {'satisfied', 'violated'}:
