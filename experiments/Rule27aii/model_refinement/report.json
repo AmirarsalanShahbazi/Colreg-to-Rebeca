@@ -1,0 +1,422 @@
+{
+  "accepted": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel has not-under-command status. No model state establishes this status.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "The inventory does not expose not-under-command status.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "The inventory does not expose not-under-command status.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Records waiting state, which does not establish inability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Records engine activation, which does not establish not-under-command status."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-shape set. Model state does not record exhibition of this set.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No state records active exhibition of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No state records active exhibition of the specified shapes.",
+          "candidates": [
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Records a light signal rather than physical shape display."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_shapes_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of shapes in the same identified exhibited signal set on this vessel. Model state does not track this count.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "No state counts the shapes in the specified set.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "No state counts the shapes in the specified set.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_shapes_are_balls",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when each member of the same identified exhibited signal set on this vessel is a ball. Model state does not record shape geometry.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "No state characterizes the specified shapes as balls.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "No state characterizes the specified shapes as balls.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_shapes_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the shapes in the same identified exhibited signal set are arranged in a vertical line on this vessel. Model state does not describe their relative positions.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "No state describes the vertical alignment of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "No state describes the vertical alignment of the specified shapes.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "unresolved": {
+    "stmt06": "No actor-local evidence or supplied comparison criterion determines when the specified shapes are sufficiently similar to balls. A Boolean input would depend on an unsupported equivalence judgment.",
+    "stmt08": "No actor-local placement or visibility evidence and no supplied visibility criterion or viewing conditions determine where the specified shapes can best be seen."
+  },
+  "patches": [
+    {
+      "section_id": "observation-4183",
+      "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "old": "}",
+      "new": "\n    boolean input_not_under_command; // COLREG external state requires Verification inputs\n    boolean input_specified_shapes_exhibited; // COLREG external state requires Verification inputs\n    int input_specified_shapes_count; // COLREG external state requires Verification inputs\n    boolean input_specified_shapes_are_balls; // COLREG external state requires Verification inputs\n    boolean input_specified_shapes_vertical_line; // COLREG external state requires Verification inputs\n}"
+    }
+  ],
+  "verification_inputs": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel has not-under-command status. No model state establishes this status.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "The inventory does not expose not-under-command status.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "The inventory does not expose not-under-command status.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Records waiting state, which does not establish inability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Records engine activation, which does not establish not-under-command status."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-shape set. Model state does not record exhibition of this set.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No state records active exhibition of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No state records active exhibition of the specified shapes.",
+          "candidates": [
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Records a light signal rather than physical shape display."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_shapes_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of shapes in the same identified exhibited signal set on this vessel. Model state does not track this count.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "No state counts the shapes in the specified set.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "No state counts the shapes in the specified set.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_shapes_are_balls",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when each member of the same identified exhibited signal set on this vessel is a ball. Model state does not record shape geometry.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "No state characterizes the specified shapes as balls.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "No state characterizes the specified shapes as balls.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_shapes_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the shapes in the same identified exhibited signal set are arranged in a vertical line on this vessel. Model state does not describe their relative positions.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "No state describes the vertical alignment of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "No state describes the vertical alignment of the specified shapes.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "refined_sha256": "64d46b27ba813aa005c0e5ce17a1bc8e655284d7496e9ca665e114ecf1e3351a"
+}

@@ -1,0 +1,427 @@
+{
+  "property_sha256": "654d794015715d102ef599a637bea5e420387cfc768ff04d1aaa62619afeee30",
+  "coverage": {
+    "metric": "initial_state_coverage",
+    "scope": "initial_constructor_values_only",
+    "covered": [
+      "ap_s1_ship_length@50:above",
+      "ap_s1_ship_length@50:below",
+      "ap_s1_ship_length@50:equal",
+      "ap_s2_ship_length@50:above",
+      "ap_s2_ship_length@50:below",
+      "ap_s2_ship_length@50:equal",
+      "s1.input_engaged_in_trawling:false",
+      "s1.input_engaged_in_trawling:true",
+      "s1.input_masthead_abaft_green:false",
+      "s1.input_masthead_abaft_green:true",
+      "s1.input_masthead_higher_than_green:false",
+      "s1.input_masthead_higher_than_green:true",
+      "s1.input_masthead_light_exhibited:false",
+      "s1.input_masthead_light_exhibited:true",
+      "s2.input_engaged_in_trawling:false",
+      "s2.input_engaged_in_trawling:true",
+      "s2.input_masthead_abaft_green:false",
+      "s2.input_masthead_abaft_green:true",
+      "s2.input_masthead_higher_than_green:false",
+      "s2.input_masthead_higher_than_green:true",
+      "s2.input_masthead_light_exhibited:false",
+      "s2.input_masthead_light_exhibited:true",
+      "stmt03_vessel_s1:compliant",
+      "stmt03_vessel_s1:guard_false",
+      "stmt03_vessel_s1:guard_true",
+      "stmt03_vessel_s1:violating",
+      "stmt03_vessel_s2:compliant",
+      "stmt03_vessel_s2:guard_false",
+      "stmt03_vessel_s2:guard_true",
+      "stmt03_vessel_s2:violating"
+    ],
+    "missing": [],
+    "unresolved": [
+      "Ship.ship_length is interpreted in metres under the supplied researcher assumption. The model evidence does not establish its unit.",
+      "Trawling is a static external observation. The model does not establish whether a vessel is dragging a fishing appliance or changes its trawling status.",
+      "The static placement and exhibition observations depend on correct identification of the masthead light and the all-round green light. The model does not independently establish their identities, active exhibition, placement, or runtime changes.",
+      "Baseline Synthesis records unresolved; see synthesis/report.json",
+      "Baseline Synthesis records semantic_uncertainties; see synthesis/report.json",
+      "External observations retain their recorded semantic Verification requirements"
+    ],
+    "unit_assumptions": {
+      "Ship.ship_length": {
+        "source": "user_provided",
+        "assumed_unit": "m",
+        "effective_unit": "m",
+        "original_unit_assessments": [
+          {
+            "statement_id": "stmt07",
+            "entity": "vessel",
+            "regulatory_quantity": "vessel_length",
+            "regulatory_unit": "metres",
+            "regulatory_unit_normalized": "m",
+            "regulatory_value": 50,
+            "model_class": "Ship",
+            "model_field": "ship_length",
+            "model_quantity": "ship_length",
+            "model_unit": null,
+            "model_unit_normalized": null,
+            "model_unit_evidence": null,
+            "model_type": "int",
+            "compatibility": "unknown",
+            "conversion": null,
+            "uncertainty": [
+              "Model unit is not established by supported source evidence",
+              "Unconverted source threshold is used for symbolic interpretation only"
+            ],
+            "comparison": {
+              "operator": "<",
+              "literal": "50"
+            },
+            "discretization": "exact integer"
+          }
+        ]
+      }
+    }
+  },
+  "runtime_guard_reachability": "not_measured",
+  "checker_timeouts": {
+    "baseline_seconds": 120,
+    "retry_seconds": 300
+  },
+  "optional_checks": {
+    "vacuity": "disabled",
+    "mutation": "disabled"
+  },
+  "scenarios": [
+    {
+      "id": "both_comply",
+      "source_expectation": "applicable_compliant",
+      "checker_status": "satisfied",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:equal",
+        "ap_s2_ship_length@50:above",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:compliant",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s2:compliant",
+        "stmt03_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "9818c96129cc94ef0b9a09b7431ce8e97f200ae2fa44bee98a789bb4c8fa9295",
+      "phase_seconds": {
+        "java_generation": 6.587565862999327,
+        "cpp_compilation": 41.05664426700059,
+        "checker": 30.924121948000902
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_comply/result.json"
+    },
+    {
+      "id": "short_optional_mixed",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:below",
+        "ap_s2_ship_length@50:below",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:false",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:guard_false",
+        "stmt03_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "6dc5c2039b946e2a19751f80d2890e3c26ab50a79ae312e50d092d379b2a1a3f",
+      "phase_seconds": {
+        "java_generation": 7.558568341000864,
+        "cpp_compilation": 47.20913593000114,
+        "checker": 30.316974994999327
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/short_optional_mixed/result.json"
+    },
+    {
+      "id": "short_optional_reversed",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:below",
+        "ap_s2_ship_length@50:below",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:false",
+        "stmt03_vessel_s1:guard_false",
+        "stmt03_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "fbb6853696a6d5f225028266e57d0ee954f771acd23fd09de2d669d09b2fc273",
+      "phase_seconds": {
+        "java_generation": 7.395851077999396,
+        "cpp_compilation": 43.50051204600095,
+        "checker": 32.5066714730001
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/short_optional_reversed/result.json"
+    },
+    {
+      "id": "both_outside_trawling",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:above",
+        "ap_s2_ship_length@50:equal",
+        "s1.input_engaged_in_trawling:false",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:false",
+        "s2.input_engaged_in_trawling:false",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:false",
+        "stmt03_vessel_s1:guard_false",
+        "stmt03_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "7dc5c7c70066a0a54bce173998ad54e4466cdd97654e8c196c6686e517cdbd5a",
+      "phase_seconds": {
+        "java_generation": 8.142834063000919,
+        "cpp_compilation": 44.992369670999324,
+        "checker": 32.305307951999566
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_outside_trawling/result.json"
+    },
+    {
+      "id": "s1_exhibition",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:equal",
+        "ap_s2_ship_length@50:above",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:false",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s1:violating",
+        "stmt03_vessel_s2:compliant",
+        "stmt03_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "e94c23d36736248fed1cff2435d4afe3e56760b6c9163d96906732609da470a4",
+      "phase_seconds": {
+        "java_generation": 6.401401183999042,
+        "cpp_compilation": 39.356643990999146,
+        "checker": 0.7674706620000507
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s1_exhibition/result.json"
+    },
+    {
+      "id": "s2_exhibition",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:above",
+        "ap_s2_ship_length@50:equal",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:false",
+        "stmt03_vessel_s1:compliant",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s2:guard_true",
+        "stmt03_vessel_s2:violating"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "6e1ff29448b8da09dc19dd31af0f3f6b5a54128947bdce61dbc0885dd1099568",
+      "phase_seconds": {
+        "java_generation": 6.459850374998496,
+        "cpp_compilation": 45.96121258600033,
+        "checker": 0.9269854720005242
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s2_exhibition/result.json"
+    },
+    {
+      "id": "s1_abaft",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:above",
+        "ap_s2_ship_length@50:equal",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:false",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s1:violating",
+        "stmt03_vessel_s2:compliant",
+        "stmt03_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "8aee0eda5e773b5e6a87edc2761b8a848df38f95577d169b2a68bd1dd2f934fb",
+      "phase_seconds": {
+        "java_generation": 8.880811778999487,
+        "cpp_compilation": 56.22141753899996,
+        "checker": 0.920901079000032
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s1_abaft/result.json"
+    },
+    {
+      "id": "s2_abaft",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:equal",
+        "ap_s2_ship_length@50:above",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:false",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:compliant",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s2:guard_true",
+        "stmt03_vessel_s2:violating"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "694c955a9e2d0c907ea75d6bdfdf821e15236dfe3b1bf06e396dd5b449c167a9",
+      "phase_seconds": {
+        "java_generation": 8.555128208001406,
+        "cpp_compilation": 51.29243855800087,
+        "checker": 0.8369433820007544
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s2_abaft/result.json"
+    },
+    {
+      "id": "s1_height",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:equal",
+        "ap_s2_ship_length@50:above",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:false",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:true",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s1:violating",
+        "stmt03_vessel_s2:compliant",
+        "stmt03_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "b436b94c7f883e6e3be4c63064e229e58126cb25655183c5ac5c1fd0e91bd9f4",
+      "phase_seconds": {
+        "java_generation": 7.646685240999432,
+        "cpp_compilation": 45.08877792699968,
+        "checker": 0.7286394940001628
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s1_height/result.json"
+    },
+    {
+      "id": "s2_height",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "ap_s1_ship_length@50:above",
+        "ap_s2_ship_length@50:equal",
+        "s1.input_engaged_in_trawling:true",
+        "s1.input_masthead_abaft_green:true",
+        "s1.input_masthead_higher_than_green:true",
+        "s1.input_masthead_light_exhibited:true",
+        "s2.input_engaged_in_trawling:true",
+        "s2.input_masthead_abaft_green:true",
+        "s2.input_masthead_higher_than_green:false",
+        "s2.input_masthead_light_exhibited:true",
+        "stmt03_vessel_s1:compliant",
+        "stmt03_vessel_s1:guard_true",
+        "stmt03_vessel_s2:guard_true",
+        "stmt03_vessel_s2:violating"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "cf76b546d3a22f1e01008bb2fb0b5f15f6d46e7409dfd89abbdeb929bfcd13ad",
+      "phase_seconds": {
+        "java_generation": 7.559238858999379,
+        "cpp_compilation": 45.41785940400041,
+        "checker": 0.5163522939983523
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s2_height/result.json"
+    }
+  ],
+  "checker_status_counts": {
+    "satisfied": 4,
+    "violated": 6
+  },
+  "baseline_checker_status_counts": {
+    "satisfied": 4,
+    "violated": 6
+  },
+  "status": "partial"
+}

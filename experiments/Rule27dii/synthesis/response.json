@@ -1,0 +1,99 @@
+{
+  "property_content": "",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in dredging or underwater operations is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in dredging is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in underwater operations is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for restricted ability to manoeuvre is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for obstruction exists is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "Unresolved compound leaf stmt17: No supported scalar comparison; Missing accepted concept or entity binding."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for green lights exhibited is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt09",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for green light count is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt10",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for green lights all round is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt11",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for specified lights green is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt12",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for green lights vertical is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt13",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for diamonds shapes exhibited is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt14",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for diamonds shape count is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt15",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for specified shapes diamonds is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt16",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for diamonds shapes vertical is unused because the passing-side indication is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt17",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. No field grounds the exact predicate for the vessel and specified objects. The exhibited signals indicate the side on which another vessel may pass."
+    }
+  ],
+  "unresolved": [
+    "stmt05: The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory.",
+    "stmt17: No field grounds the exact predicate for the vessel and specified objects. The exhibited signals indicate the side on which another vessel may pass.",
+    "Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "Prerequisite stmt06: Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "The supplied packet does not resolve the cross-rule references to Rule 27(b)(i), Rule 27(b)(ii), Rule 27(b)(iii).",
+    "External observations have unspecified values and updates in the draft model."
+  ]
+}

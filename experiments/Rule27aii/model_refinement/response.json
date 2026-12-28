@@ -1,0 +1,50 @@
+{
+  "proposals": [],
+  "independent": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel has not-under-command status. No model state establishes this status."
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-shape set. Model state does not record exhibition of this set."
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_shapes_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of shapes in the same identified exhibited signal set on this vessel. Model state does not track this count."
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_shapes_are_balls",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when each member of the same identified exhibited signal set on this vessel is a ball. Model state does not record shape geometry."
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_shapes_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the shapes in the same identified exhibited signal set are arranged in a vertical line on this vessel. Model state does not describe their relative positions."
+    }
+  ],
+  "unresolved": [
+    {
+      "target": "stmt06",
+      "reason": "No actor-local evidence or supplied comparison criterion determines when the specified shapes are sufficiently similar to balls. A Boolean input would depend on an unsupported equivalence judgment."
+    },
+    {
+      "target": "stmt08",
+      "reason": "No actor-local placement or visibility evidence and no supplied visibility criterion or viewing conditions determine where the specified shapes can best be seen."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "property_content": "",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "External not-under-command status is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Unresolved compound leaf stmt06: No supported scalar comparison; Missing accepted concept or entity binding; Unresolved compound leaf stmt08: No supported scalar comparison; Missing accepted concept or entity binding"
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "External exhibition of the identified signal-shape set is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "External count of the identified signal-shape set is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "External characterization of those shapes as balls is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison; Missing accepted concept or entity binding. No criterion establishes sufficient similarity to balls."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "External vertical alignment of those shapes is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison; Missing accepted concept or entity binding. No supplied visibility criterion or viewing conditions establish best placement."
+    }
+  ],
+  "unresolved": [
+    "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt03: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt03: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt04: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt04: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt05: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt05: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt06: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt06: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt07: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt07: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt08: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt08: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity.",
+    "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion.",
+    "The five candidate external observations have unspecified values and update policies."
+  ]
+}

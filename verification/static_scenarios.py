@@ -101,7 +101,10 @@ def literal(value, kind):
 
 
 def inventory(source):
-    model = parse_model(source.decode(), 'scenario.rebeca')
+    return index_inventory(parse_model(source.decode(), 'scenario.rebeca'))
+
+
+def index_inventory(model):
     classes = {row['name']: row for row in model['reactive_classes']}
     actors = {row['name']: row for row in model['instances']}
     fields = {f'{actor}.{field["name"]}': field for actor, instance in actors.items()
@@ -196,12 +199,16 @@ def fresh_parameter(field, structure):
     return parameter
 
 
-def planning_input(clause, source, prop, report, binding, refinement=None):
+def planning_input(clause, source, prop, report, binding, refinement=None, *, unit_assumptions=None):
     """Project the full evidence onto the fields the planner can act on."""
     atoms, _ = property_structure(prop.encode())
     model = parse_model(source, 'synthesis/model.rebeca')
     structure, blocks = actor_blocks(source.encode())
-    instances = {row['name']: row for row in model['instances']}
+    _, instances, actor_fields = index_inventory(model)
+    assumed_units = resolve_unit_assumptions(
+        unit_assumptions, instances, actor_fields, atoms, report,
+        external_map(instances, report) if unit_assumptions else {},
+    )
     selected = defaultdict(set)
     for target, _, _ in atoms.values():
         actor, field = target.split('.')
@@ -289,6 +296,7 @@ def planning_input(clause, source, prop, report, binding, refinement=None):
         'observations': unique([*observations(report), *((refinement or {}).get('accepted', []))]),
         'definition_bindings': unique([*report.get('definition_bindings', []), *binding.get('definition_bindings', [])]),
         'bindings': relevant_bindings, 'synthesis_evidence': evidence,
+        **({'unit_assumptions': assumed_units} if assumed_units else {}),
     }
 
 

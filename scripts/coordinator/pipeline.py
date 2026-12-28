@@ -337,7 +337,8 @@ class Coordinator:
             data = static_scenarios.planning_input(
                 clause.read_bytes().decode('utf-8'), model.read_bytes().decode('utf-8'),
                 prop.read_bytes().decode('utf-8'), read(report), read(bound),
-                read(refinement_report) if refinement_report else None)
+                read(refinement_report) if refinement_report else None,
+                unit_assumptions=self.read_verification_unit_assumptions())
         else:
             prepared = self.managed('synthesis', synthesis._main,
                                     ['--prepare-only', *self.synthesis_options()], expected=tracked)
@@ -473,12 +474,15 @@ class Coordinator:
             raise ValueError(f'{stage} output is stale')
         self.state['stages'][stage] = {'status': status, 'last_success': record['last_success']}
 
+    def read_verification_unit_assumptions(self):
+        config = self.verification_unit_assumptions
+        return static_scenarios.read_unit_assumptions(config) if config else None
+
     def prepare_scenarios(self, plan):
         clause, model, prop, report, *_ = self.stage_inputs(VERIFICATION_PLANNING)
-        config = self.verification_unit_assumptions
         return static_scenarios.prepare(read(plan), clause.read_bytes().decode('utf-8'), model.read_bytes(),
                                         prop.read_bytes(), read(report),
-                                        unit_assumptions=static_scenarios.read_unit_assumptions(config) if config else None)
+                                        unit_assumptions=self.read_verification_unit_assumptions())
 
     def execute_scenarios(self):
         folder = self.exp.folder

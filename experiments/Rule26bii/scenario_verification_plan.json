@@ -1,0 +1,409 @@
+{
+  "scenarios": [
+    {
+      "id": "both_comply",
+      "reason": "Both trawlers meet all three masthead light requirements at and above the threshold.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_compliant",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "short_optional_mixed",
+      "reason": "Both trawlers are exempt from the obligation below 50 metres. One leaves the installed light off and the other exhibits it.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "inapplicable",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 49,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 49,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "short_optional_reversed",
+      "reason": "Both trawlers are exempt below 50 metres. Reversing the exhibition settings tests optional exhibition on both vessels.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "inapplicable",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 49,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 49,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "both_outside_trawling",
+      "reason": "Neither vessel is engaged in trawling, so their unlit masthead lights do not trigger this clause despite lengths at or above the threshold.",
+      "source_quote": "A vessel when engaged in trawling",
+      "expected": "inapplicable",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": false
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": false
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s1_exhibition",
+      "reason": "At exactly 50 metres s1 must exhibit its correctly placed masthead light. It is installed but switched off. s2 complies.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s2_exhibition",
+      "reason": "At exactly 50 metres s2 must exhibit its correctly placed masthead light. It is installed but switched off. s1 complies.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": false
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s1_abaft",
+      "reason": "Only s1 fails abaft placement. It exhibits the light and meets the height relation.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": false
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s2_abaft",
+      "reason": "Only s2 fails abaft placement. It exhibits the light and meets the height relation.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": false
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s1_height",
+      "reason": "Only s1 fails the height relation. It exhibits the light and meets the abaft relation.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": false
+        },
+        "s2.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "s2_height",
+      "reason": "Only s2 fails the height relation. It exhibits the light and meets the abaft relation.",
+      "source_quote": "a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;",
+      "expected": "applicable_violating",
+      "assignments": {
+        "s1.ship_length": {
+          "value": 51,
+          "unit": "m"
+        },
+        "s1.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s1.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s1.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s1.input_masthead_higher_than_green": {
+          "value": true
+        },
+        "s2.ship_length": {
+          "value": 50,
+          "unit": "m"
+        },
+        "s2.input_engaged_in_trawling": {
+          "value": true
+        },
+        "s2.input_masthead_light_exhibited": {
+          "value": true
+        },
+        "s2.input_masthead_abaft_green": {
+          "value": true
+        },
+        "s2.input_masthead_higher_than_green": {
+          "value": false
+        }
+      }
+    }
+  ],
+  "unresolved": [
+    "Ship.ship_length is interpreted in metres under the supplied researcher assumption. The model evidence does not establish its unit.",
+    "Trawling is a static external observation. The model does not establish whether a vessel is dragging a fishing appliance or changes its trawling status.",
+    "The static placement and exhibition observations depend on correct identification of the masthead light and the all-round green light. The model does not independently establish their identities, active exhibition, placement, or runtime changes."
+  ]
+}

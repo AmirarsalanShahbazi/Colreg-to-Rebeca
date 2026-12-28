@@ -1,0 +1,62 @@
+{
+  "property_content": "// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.\n// Qualifiers and assumptions require review in report.json; no compliance claim.\n// Where units are unresolved, unconverted thresholds are symbolic only.\n// Provisional Property. External state requires Verification inputs.\nproperty {\n  define {\n    ap_s1_input_masthead_light_exhibited = (s1.input_masthead_light_exhibited == true);\n    ap_s1_input_masthead_abaft_green = (s1.input_masthead_abaft_green == true);\n    ap_s1_input_masthead_higher_than_green = (s1.input_masthead_higher_than_green == true);\n    ap_s1_input_engaged_in_trawling = (s1.input_engaged_in_trawling == true);\n    ap_s1_ship_length = (s1.ship_length < 50);\n    ap_s2_input_masthead_light_exhibited = (s2.input_masthead_light_exhibited == true);\n    ap_s2_input_masthead_abaft_green = (s2.input_masthead_abaft_green == true);\n    ap_s2_input_masthead_higher_than_green = (s2.input_masthead_higher_than_green == true);\n    ap_s2_input_engaged_in_trawling = (s2.input_engaged_in_trawling == true);\n    ap_s2_ship_length = (s2.ship_length < 50);\n  }\n  Assertion {\n    stmt03_vessel_s1: !(ap_s1_input_engaged_in_trawling && !(ap_s1_ship_length)) || (ap_s1_input_masthead_light_exhibited && ap_s1_input_masthead_abaft_green && ap_s1_input_masthead_higher_than_green);\n    stmt03_vessel_s2: !(ap_s2_input_engaged_in_trawling && !(ap_s2_ship_length)) || (ap_s2_input_masthead_light_exhibited && ap_s2_input_masthead_abaft_green && ap_s2_input_masthead_higher_than_green);\n  }\n}\n",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "Uses the deferred engagement-in-trawling Boolean as an applicability guard for each vessel."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. No supported scalar comparison. Missing accepted concept or entity binding. The model does not represent dragging a dredge net or other fishing appliance through the water."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "generated",
+      "reason": "For each trawling vessel outside the symbolic length exemption, the provisional scalar check requires all three exhibition and ordered placement leaves. The length threshold is unconverted and observations are deferred."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "context",
+      "reason": "The deferred exhibition Boolean supplies the first compound leaf."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "context",
+      "reason": "The deferred Boolean records whether the referenced masthead light is abaft of the referenced all-round green light on the same vessel."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "context",
+      "reason": "The deferred Boolean records whether the referenced masthead light is higher than the referenced all-round green light on the same vessel."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "context",
+      "reason": "The symbolic less-than-50 threshold on ship_length triggers the exemption. The model unit is unknown."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "context",
+      "reason": "Negates the symbolic short-vessel trigger in the duty guard, so the duty is waived in those cases and exhibition remains permitted."
+    }
+  ],
+  "unresolved": [
+    "Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum.",
+    "Compound leaf stmt04: Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel.",
+    "Compound leaf stmt05: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence.",
+    "Compound leaf stmt06: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum.",
+    "Prerequisite stmt07: The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+    "Prerequisite stmt07: Model unit is not established by supported source evidence",
+    "Prerequisite stmt07: Unconverted source threshold is used for symbolic interpretation only",
+    "The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+    "Model unit is not established by supported source evidence",
+    "Unconverted source threshold is used for symbolic interpretation only",
+    "stmt02: No actor-local field records dragging a dredge net or other fishing appliance through the water.",
+    "Trawling, exhibition, abaft placement and relative height require external inputs. Their values and runtime updates are unspecified in the draft model."
+  ]
+}

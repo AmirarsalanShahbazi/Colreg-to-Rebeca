@@ -1,0 +1,149 @@
+{
+  "proposals": [],
+  "unresolved": [
+    {
+      "target": "stmt05",
+      "reason": "The referenced Rule 27(b)(i\u2013iii) configuration and its dependencies are not supplied as an executable specification. A single external Boolean would assume the referenced obligations rather than ground them."
+    }
+  ],
+  "independent": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel\u2019s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel\u2019s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel\u2019s operations or give a validated test for its presence."
+          }
+        ]
+      }
+    },
+    {
+      "target": "stmt08",
+      "variable": "input_obstruction_lights_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/7",
+      "justification": "This vessel actively exhibits the identified obstruction-side light set on this vessel. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt09",
+      "variable": "input_obstruction_light_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/8",
+      "justification": "The number of lights in the identified obstruction-side light set on this vessel. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt10",
+      "variable": "input_obstruction_lights_all_round",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/9",
+      "justification": "Each member of the identified obstruction-side light set on this vessel has all-round coverage. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt11",
+      "variable": "input_obstruction_lights_red",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/10",
+      "justification": "Each member of the identified obstruction-side light set on this vessel emits red light. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt12",
+      "variable": "input_obstruction_lights_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/11",
+      "justification": "The members of the identified obstruction-side light set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt13",
+      "variable": "input_obstruction_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/12",
+      "justification": "This vessel actively exhibits the identified obstruction-side shape set on this vessel. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt14",
+      "variable": "input_obstruction_shape_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/13",
+      "justification": "The number of shapes in the identified obstruction-side shape set on this vessel. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt15",
+      "variable": "input_obstruction_shapes_are_balls",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/14",
+      "justification": "Every member of the identified obstruction-side shape set on this vessel is one of the specified balls. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt16",
+      "variable": "input_obstruction_shapes_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/15",
+      "justification": "The members of the identified obstruction-side shape set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt17",
+      "variable": "input_signals_indicate_obstruction_side",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/16",
+      "justification": "The exhibited lights or shapes in the specified signal set indicate the same vessel-relative side on which the obstruction exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the exhibited lights or shapes for this vessel, establish the side they indicate, and compare it with the observed obstruction side using the same vessel-relative reference frame.",
+        "candidates": [
+          {
+            "field": "side_light",
+            "evidence": "/reactive_classes/0/state_variables/34",
+            "model_fact": "Boolean flag for sidelights.",
+            "observation_gap": "The flag does not identify the specified lights or shapes, their indicated side, or the vessel-relative obstruction side."
+          },
+          {
+            "field": "side_light_on",
+            "evidence": "/reactive_classes/0/state_variables/35",
+            "model_fact": "Boolean on-status flag for sidelights.",
+            "observation_gap": "The flag does not identify the specified lights or shapes, their indicated side, or the vessel-relative obstruction side."
+          },
+          {
+            "field": "signal_light",
+            "evidence": "/reactive_classes/0/state_variables/41",
+            "model_fact": "Boolean flag for a generic signal light.",
+            "observation_gap": "The flag does not identify the specified lights or shapes, their indicated side, or the vessel-relative obstruction side."
+          }
+        ]
+      }
+    }
+  ]
+}

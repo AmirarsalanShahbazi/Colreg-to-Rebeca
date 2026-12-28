@@ -1,0 +1,39 @@
+// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.
+// Qualifiers and assumptions require review in report.json; no compliance claim.
+// Provisional Property. External state requires Verification inputs.
+property {
+  define {
+    ap_s1_input_obstruction_lights_exhibited = (s1.input_obstruction_lights_exhibited == true);
+    ap_s1_input_obstruction_light_count = (s1.input_obstruction_light_count == 2);
+    ap_s1_input_obstruction_lights_all_round = (s1.input_obstruction_lights_all_round == true);
+    ap_s1_input_obstruction_lights_red = (s1.input_obstruction_lights_red == true);
+    ap_s1_input_obstruction_lights_vertical = (s1.input_obstruction_lights_vertical == true);
+    ap_s1_input_obstruction_shapes_exhibited = (s1.input_obstruction_shapes_exhibited == true);
+    ap_s1_input_obstruction_shape_count = (s1.input_obstruction_shape_count == 2);
+    ap_s1_input_obstruction_shapes_are_balls = (s1.input_obstruction_shapes_are_balls == true);
+    ap_s1_input_obstruction_shapes_vertical = (s1.input_obstruction_shapes_vertical == true);
+    ap_s1_input_signals_indicate_obstruction_side = (s1.input_signals_indicate_obstruction_side == true);
+    ap_s1_input_engaged_in_dredging = (s1.input_engaged_in_dredging == true);
+    ap_s1_input_engaged_in_underwater_operations = (s1.input_engaged_in_underwater_operations == true);
+    ap_s1_input_restricted_manoeuvring = (s1.input_restricted_manoeuvring == true);
+    ap_s1_input_obstruction_exists = (s1.input_obstruction_exists == true);
+    ap_s2_input_obstruction_lights_exhibited = (s2.input_obstruction_lights_exhibited == true);
+    ap_s2_input_obstruction_light_count = (s2.input_obstruction_light_count == 2);
+    ap_s2_input_obstruction_lights_all_round = (s2.input_obstruction_lights_all_round == true);
+    ap_s2_input_obstruction_lights_red = (s2.input_obstruction_lights_red == true);
+    ap_s2_input_obstruction_lights_vertical = (s2.input_obstruction_lights_vertical == true);
+    ap_s2_input_obstruction_shapes_exhibited = (s2.input_obstruction_shapes_exhibited == true);
+    ap_s2_input_obstruction_shape_count = (s2.input_obstruction_shape_count == 2);
+    ap_s2_input_obstruction_shapes_are_balls = (s2.input_obstruction_shapes_are_balls == true);
+    ap_s2_input_obstruction_shapes_vertical = (s2.input_obstruction_shapes_vertical == true);
+    ap_s2_input_signals_indicate_obstruction_side = (s2.input_signals_indicate_obstruction_side == true);
+    ap_s2_input_engaged_in_dredging = (s2.input_engaged_in_dredging == true);
+    ap_s2_input_engaged_in_underwater_operations = (s2.input_engaged_in_underwater_operations == true);
+    ap_s2_input_restricted_manoeuvring = (s2.input_restricted_manoeuvring == true);
+    ap_s2_input_obstruction_exists = (s2.input_obstruction_exists == true);
+  }
+  Assertion {
+    stmt07_vessel_s1: !((ap_s1_input_engaged_in_dredging || ap_s1_input_engaged_in_underwater_operations) && ap_s1_input_restricted_manoeuvring && ap_s1_input_obstruction_exists) || (((ap_s1_input_obstruction_lights_exhibited && ap_s1_input_obstruction_light_count && ap_s1_input_obstruction_lights_all_round && ap_s1_input_obstruction_lights_red && ap_s1_input_obstruction_lights_vertical) || (ap_s1_input_obstruction_shapes_exhibited && ap_s1_input_obstruction_shape_count && ap_s1_input_obstruction_shapes_are_balls && ap_s1_input_obstruction_shapes_vertical)) && ap_s1_input_signals_indicate_obstruction_side);
+    stmt07_vessel_s2: !((ap_s2_input_engaged_in_dredging || ap_s2_input_engaged_in_underwater_operations) && ap_s2_input_restricted_manoeuvring && ap_s2_input_obstruction_exists) || (((ap_s2_input_obstruction_lights_exhibited && ap_s2_input_obstruction_light_count && ap_s2_input_obstruction_lights_all_round && ap_s2_input_obstruction_lights_red && ap_s2_input_obstruction_lights_vertical) || (ap_s2_input_obstruction_shapes_exhibited && ap_s2_input_obstruction_shape_count && ap_s2_input_obstruction_shapes_are_balls && ap_s2_input_obstruction_shapes_vertical)) && ap_s2_input_signals_indicate_obstruction_side);
+  }
+}

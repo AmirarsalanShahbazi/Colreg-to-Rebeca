@@ -1,0 +1,27 @@
+{
+  "proposals": [],
+  "unresolved": [],
+  "independent": [
+    {
+      "target": "stmt02.at_anchor",
+      "variable": "input_at_anchor",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/0",
+      "justification": "True denotes that this vessel is at anchor. The supplied actor evidence has no anchor status, and waiting or engine status cannot establish it, so the positive predicate requires an external observation."
+    },
+    {
+      "target": "stmt02.made_fast_to_shore",
+      "variable": "input_made_fast_to_shore",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/1",
+      "justification": "True denotes that this vessel is made fast to the shore. There is no supplied state representing a fastening to shore, so the positive predicate requires an external observation."
+    },
+    {
+      "target": "stmt02.aground",
+      "variable": "input_aground",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/2",
+      "justification": "True denotes that this vessel is aground. The supplied actor evidence does not record grounding, and draught or an obstacle alone cannot establish it, so the positive predicate requires an external observation."
+    }
+  ]
+}

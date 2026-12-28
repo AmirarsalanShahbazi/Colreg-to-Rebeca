@@ -1,0 +1,79 @@
+{
+  "proposals": [],
+  "unresolved": [],
+  "independent": [
+    {
+      "target": "stmt01",
+      "variable": "input_engaged_in_trawling",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel is dragging fishing gear through the water as described by the extraction. Propulsion type and engine status do not record fishing activity."
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_masthead_light_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "True when the referenced masthead light is actively exhibited by this vessel. The original flag lacks active exhibition semantics.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "masthead_light",
+            "evidence": "/reactive_classes/0/state_variables/32",
+            "model_fact": "Boolean flag associated with the masthead light.",
+            "observation_gap": "The flag does not identify whether the referenced light is actively exhibited."
+          }
+        ],
+        "verification_requirement": "Observe active exhibition of the identified masthead light on this vessel."
+      }
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_masthead_abaft_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when the referenced masthead light is abaft of the referenced all-round green light on this vessel. The existing flags do not establish this ordered placement.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "Boolean flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the longitudinal positions of the two referenced lights."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "Boolean on-status flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the longitudinal positions of the two referenced lights."
+          }
+        ],
+        "verification_requirement": "Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence."
+      }
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_masthead_higher_than_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "True when the referenced masthead light is higher than the referenced all-round green light on this vessel. The existing flags do not establish this ordered height relation.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "Boolean flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the heights of the two referenced lights."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "Boolean on-status flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the heights of the two referenced lights."
+          }
+        ],
+        "verification_requirement": "Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum."
+      }
+    }
+  ]
+}

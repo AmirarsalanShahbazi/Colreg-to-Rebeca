@@ -1,0 +1,178 @@
+{
+  "status": "ok",
+  "rule_id": "Rule27aii",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "scope",
+        "source_text": "not under command",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "not_under_command",
+        "predicate": "The vessel is not under command.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt02",
+        "role": "obligation",
+        "source_text": "shall exhibit: two balls or similar shapes in a vertical line where they can best be seen",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "not_under_command_shape_configuration",
+        "predicate": "The vessel exhibits two balls or similar shapes in a vertical line where they can best be seen.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01"
+        ],
+        "expression": {
+          "op": "all",
+          "children": [
+            "stmt03",
+            "stmt04",
+            {
+              "op": "any",
+              "children": [
+                "stmt05",
+                "stmt06"
+              ]
+            },
+            "stmt07",
+            "stmt08"
+          ]
+        },
+        "objects": {
+          "specified_shapes": "two balls or similar shapes"
+        }
+      },
+      {
+        "id": "stmt03",
+        "role": "condition",
+        "source_text": "shall exhibit: two balls or similar shapes",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_exhibited",
+        "predicate": "The vessel exhibits the specified shapes.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      },
+      {
+        "id": "stmt04",
+        "role": "condition",
+        "source_text": "two",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shape_count",
+        "predicate": "The set of exhibited shapes has exactly two shapes.",
+        "operator": "==",
+        "value": 2,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      },
+      {
+        "id": "stmt05",
+        "role": "condition",
+        "source_text": "balls",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_are_balls",
+        "predicate": "The exhibited shapes are balls.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "condition",
+        "source_text": "similar shapes",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_similar_to_balls",
+        "predicate": "The exhibited shapes are similar to balls.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      },
+      {
+        "id": "stmt07",
+        "role": "condition",
+        "source_text": "in a vertical line",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_vertically_aligned",
+        "predicate": "The exhibited shapes are arranged in a vertical line.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      },
+      {
+        "id": "stmt08",
+        "role": "condition",
+        "source_text": "where they can best be seen",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_best_visibility",
+        "predicate": "The exhibited shapes are placed where they can best be seen.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_shapes"
+        ]
+      }
+    ],
+    "references": []
+  },
+  "open_assumptions": [
+    {
+      "source_text": "similar shapes",
+      "reason": "The clause supplies no criterion for determining sufficient similarity to balls."
+    },
+    {
+      "source_text": "where they can best be seen",
+      "reason": "The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    }
+  ]
+}

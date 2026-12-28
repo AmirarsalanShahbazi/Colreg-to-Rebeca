@@ -1,0 +1,54 @@
+{
+  "property_content": "",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in dredging or underwater operations is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in dredging is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for engaged in underwater operations is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for restricted ability to manoeuvre is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for obstruction exists is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "The candidate input or guard for at anchor is unused because the signal substitution is unresolved and no duty yields a Property."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. No field establishes the substitution of Rule 27(d) signals for Rule 30 signals, or the configuration required by those references."
+    }
+  ],
+  "unresolved": [
+    "stmt05: The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory.",
+    "stmt08: No field establishes the substitution of Rule 27(d) signals for Rule 30 signals, or the configuration required by those references.",
+    "Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "Prerequisite stmt06: Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "The supplied packet does not resolve the cross-rule references to Rule 27(b)(i), Rule 27(b)(ii), Rule 27(b)(iii), Rule 27(d), Rule 30.",
+    "External observations have unspecified values and updates in the draft model."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "proposals": [],
+  "unresolved": [
+    {
+      "target": "stmt05",
+      "reason": "The referenced Rule 27(b)(i\u2013iii) configuration and its dependencies are not supplied as an executable specification. A single external Boolean would assume the referenced obligations rather than ground them."
+    },
+    {
+      "target": "stmt08",
+      "reason": "The packet provides no executable Rule 27(d) or Rule 30 signal configuration or substitution relation. A single external Boolean cannot establish the ordered substitution."
+    }
+  ],
+  "independent": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation."
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel\u2019s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel\u2019s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel\u2019s operations or give a validated test for its presence."
+          }
+        ]
+      }
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_at_anchor",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "This vessel is at anchor. The original actor inventory does not establish this observation."
+    }
+  ]
+}

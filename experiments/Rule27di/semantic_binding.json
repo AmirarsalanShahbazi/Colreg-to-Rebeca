@@ -1,0 +1,423 @@
+{
+  "status": "partial",
+  "rule_id": "Rule27di",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08",
+        "stmt09",
+        "stmt10",
+        "stmt11",
+        "stmt12",
+        "stmt13",
+        "stmt14",
+        "stmt15",
+        "stmt16",
+        "stmt17"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship represents the vessel participant with both represented vessel instances.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_dredging",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "No field records engagement in dredging."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_underwater_operations",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "No field records engagement in underwater operations."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "restricted_ability_to_manoeuvre",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "exhibit_referenced_rule_27_b_signals",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "obstruction_exists",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "The inventory does not expose a scalar predicate for the obstruction condition in this provision."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_exhibited",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_light_count",
+      "statement_ids": [
+        "stmt09"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_all_round",
+      "statement_ids": [
+        "stmt10"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_red",
+      "statement_ids": [
+        "stmt11"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are red."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_vertical",
+      "statement_ids": [
+        "stmt12"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shapes_exhibited",
+      "statement_ids": [
+        "stmt13"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shape_count",
+      "statement_ids": [
+        "stmt14"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_balls",
+      "statement_ids": [
+        "stmt15"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are balls."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shapes_vertical",
+      "statement_ids": [
+        "stmt16"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_signal_indicates_required_side",
+      "statement_ids": [
+        "stmt17"
+      ],
+      "reason": "No field grounds the exact predicate for the vessel and specified objects. The exhibited signals indicate the side on which the obstruction exists."
+    }
+  ],
+  "definition_bindings": [],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt02",
+      "entity": "vessel",
+      "summary": "No field records engagement in dredging.",
+      "candidates": [
+        {
+          "field": "engine_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/31",
+          "reason": "Engine activation does not identify dredging."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt03",
+      "entity": "vessel",
+      "summary": "No field records engagement in underwater operations.",
+      "candidates": [
+        {
+          "field": "engine_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/31",
+          "reason": "Engine activation does not identify underwater operations."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "summary": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+      "candidates": [
+        {
+          "field": "isWaiting",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/10",
+          "reason": "Waiting status does not encode inability to manoeuvre."
+        },
+        {
+          "field": "restricted_visibility",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/28",
+          "reason": "This Boolean represents restricted visibility conditions. It does not represent restriction of the vessel's ability to manoeuvre."
+        },
+        {
+          "field": "engine_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/31",
+          "reason": "Activation does not encode ability to manoeuvre."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "summary": "The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory.",
+      "candidates": [
+        {
+          "field": "signal_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "summary": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+      "candidates": [
+        {
+          "field": "obstacles",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/5",
+          "reason": "The obstacle array has no established relation to the required scalar obstruction condition."
+        },
+        {
+          "field": "front_obstacle",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/6",
+          "reason": "The integer front-obstacle field does not show when the provision's obstruction exists or identify its side."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt09",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights.",
+      "candidates": [
+        {
+          "field": "masthead_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/33",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        },
+        {
+          "field": "side_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/36",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        },
+        {
+          "field": "stern_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/38",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        },
+        {
+          "field": "towing_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/40",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        },
+        {
+          "field": "signal_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/42",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        },
+        {
+          "field": "allround_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/45",
+          "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt10",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt11",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are red.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt12",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt13",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes.",
+      "candidates": [
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "A light signal flag does not record exhibition of physical shapes."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt14",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt15",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are balls.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt16",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt17",
+      "entity": "vessel",
+      "summary": "No field grounds the exact predicate for the vessel and specified objects. The exhibited signals indicate the side on which the obstruction exists.",
+      "candidates": [
+        {
+          "field": "ship_dir",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/20",
+          "reason": "Heading does not identify which side the signal indicates."
+        },
+        {
+          "field": "side_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/34",
+          "reason": "The generic light flag does not identify the specified signal set or establish this predicate for that set."
+        },
+        {
+          "field": "side_light_on",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/35",
+          "reason": "The generic light flag does not identify the specified signal set or establish this predicate for that set."
+        },
+        {
+          "field": "signal_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "The generic light flag does not identify the specified signal set or establish this predicate for that set."
+        }
+      ]
+    }
+  ]
+}

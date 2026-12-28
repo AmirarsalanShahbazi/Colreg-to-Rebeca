@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "scope": "pipeline_execution",
+  "run_id": "4cfc384a6a4d4bfe83322bb529b702a0",
+  "started_utc": "2026-12-27T13:37:31.386418+00:00",
+  "duration_seconds": 716.26,
+  "components": {
+    "coordinator": {
+      "agent": "colreg_to_rebeca",
+      "actual": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null,
+        "model": null,
+        "duration_seconds": null,
+        "source": "unavailable",
+        "coverage": "unavailable",
+        "evidence_ids": []
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "batches": [
+          {
+            "source": "tokenizer_observable_text",
+            "status": "unavailable",
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": null,
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [],
+            "hidden_context_and_reasoning": "unavailable",
+            "error": "No module named 'tiktoken'"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "unavailable",
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": null,
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [],
+            "hidden_context_and_reasoning": "unavailable",
+            "error": "No module named 'tiktoken'"
+          }
+        ],
+        "source": "tokenizer_observable_text"
+      },
+      "estimate_scope": "reconstructed_handoffs"
+    },
+    "colreg_extraction": {
+      "agent": "colreg_extractor",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "binding": {
+      "agent": "semantic_binding_agent",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "synthesis": {
+      "agent": "synthesis_agent",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "model_refinement": {
+      "agent": "synthesis_agent",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "rebinding": {
+      "agent": "semantic_binding_agent",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "verification_planning": {
+      "agent": "verification_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": [
+        {
+          "stage": "verification_planning",
+          "checkpoint_id": "d73503e2b89e4fd7855a59b54c39ca61",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 37.477,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "unavailable",
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": null,
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [],
+            "hidden_context_and_reasoning": "unavailable",
+            "error": "No module named 'tiktoken'"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "rebeca_extraction": {
+      "status": "reused",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": null,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "verification": {
+      "status": "not_run",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": null,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "scenario_verification": {
+      "status": "executed",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": 669.932898,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "reporting": {
+      "status": "executed",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": 0.143807,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    }
+  },
+  "actual_totals": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "model_invocations": null
+  },
+  "reported_actual_subtotals": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "model_invocations": null
+  },
+  "specialist_estimated_observable_subtotal": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "total_tokens": null
+  },
+  "notes": [
+    "Actual totals require complete disjoint attribution for each field.",
+    "Cached input and reasoning output are subsets of input and output.",
+    "Tokenizer estimates cover visible text and are kept separate from provider counts.",
+    "Usage for independent evaluation or development is outside this run."
+  ]
+}

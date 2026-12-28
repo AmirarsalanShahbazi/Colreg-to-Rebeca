@@ -1,0 +1,321 @@
+{
+  "status": "partial",
+  "rule_id": "Rule26bii",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship models the vessel participant, with s1 and s2 as its two instances.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "vessel_length",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "ship_length"
+      },
+      "match_type": "semantic",
+      "reason": "Ship.ship_length stores vessel length from the s_length constructor parameter.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/6"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/22"
+        }
+      ],
+      "limitations": [
+        "The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic."
+      ]
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_trawling",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "No actor-local field represents engagement in trawling. Engine status and vessel propulsion type do not establish an active fishing operation."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "trawling_definition",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "No actor-local field records dragging a dredge net or other fishing appliance through the water."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_exhibited",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "The masthead_light flag does not establish active exhibition of the referenced light."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_abaft_of_all_round_green_light",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "No actor-local state identifies the ordered abaft relation between the referenced masthead light and the all-round green light."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_higher_than_all_round_green_light",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No actor-local state identifies the ordered height relation between the referenced masthead light and the all-round green light."
+    }
+  ],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt01",
+      "entity": "vessel",
+      "summary": "No actor-local field represents engagement in trawling. Engine status and vessel propulsion type do not establish an active fishing operation.",
+      "candidates": [
+        {
+          "field": "vessel_type_powerdriven",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/30",
+          "reason": "Records propulsion type."
+        },
+        {
+          "field": "engine_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/31",
+          "reason": "Records engine on status."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt02",
+      "entity": "vessel",
+      "summary": "No actor-local field records dragging a dredge net or other fishing appliance through the water.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "summary": "The masthead_light flag does not establish active exhibition of the referenced light.",
+      "candidates": [
+        {
+          "field": "masthead_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/32",
+          "reason": "The masthead light flag does not independently establish active exhibition of the referenced light."
+        },
+        {
+          "field": "side_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/34",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "side_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/35",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "stern_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/37",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "towing_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/39",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "Refers to an all-round light rather than the referenced masthead light."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "Refers to an all-round light rather than the referenced masthead light."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "summary": "No actor-local state identifies the ordered abaft relation between the referenced masthead light and the all-round green light.",
+      "candidates": [
+        {
+          "field": "masthead_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/32",
+          "reason": "An individual masthead light flag does not record its ordered position relative to another light."
+        },
+        {
+          "field": "side_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/34",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "side_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/35",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "stern_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/37",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "towing_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/39",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "summary": "No actor-local state identifies the ordered height relation between the referenced masthead light and the all-round green light.",
+      "candidates": [
+        {
+          "field": "masthead_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/32",
+          "reason": "An individual masthead light flag does not record its ordered position relative to another light."
+        },
+        {
+          "field": "side_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/34",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "side_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/35",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "stern_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/37",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "towing_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/39",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "Refers to a different light category and does not encode this predicate."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+        }
+      ]
+    }
+  ],
+  "definition_bindings": []
+}

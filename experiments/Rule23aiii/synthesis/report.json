@@ -1,0 +1,218 @@
+{
+  "rule_id": "Rule23aiii",
+  "status": "generated",
+  "interpretation": "symbolic candidates only where caveats are present; no inferred model units or behavior",
+  "semantic_uncertainties": {},
+  "open_assumptions": [],
+  "references": [],
+  "shared_definitions": [
+    {
+      "id": "rule_3_i",
+      "term": "underway",
+      "source": {
+        "reference": "COLREG Rule 3(i)",
+        "url": "https://www.samgongustofa.is/media/log-og-reglur/COLREG-Consolidated-2018.pdf"
+      },
+      "text": "The word 'underway' means that a vessel is not at anchor, or made fast to the shore, or aground.",
+      "combine": "all",
+      "components": [
+        {
+          "id": "at_anchor",
+          "source_text": "at anchor",
+          "required_value": false
+        },
+        {
+          "id": "made_fast_to_shore",
+          "source_text": "made fast to the shore",
+          "required_value": false
+        },
+        {
+          "id": "aground",
+          "source_text": "aground",
+          "required_value": false
+        }
+      ]
+    }
+  ],
+  "definition_dependencies": {
+    "stmt02": "rule_3_i"
+  },
+  "definition_bindings": [
+    {
+      "statement_id": "stmt02",
+      "component_id": "at_anchor",
+      "variable": "input_at_anchor",
+      "value_when_true": true,
+      "evidence": "/reactive_classes/0/state_variables/46",
+      "reason": "The validated external Boolean represents the positive Rule 3(i) at-anchor component."
+    },
+    {
+      "statement_id": "stmt02",
+      "component_id": "made_fast_to_shore",
+      "variable": "input_made_fast_to_shore",
+      "value_when_true": true,
+      "evidence": "/reactive_classes/0/state_variables/47",
+      "reason": "The validated external Boolean represents the positive Rule 3(i) made-fast-to-shore component."
+    },
+    {
+      "statement_id": "stmt02",
+      "component_id": "aground",
+      "variable": "input_aground",
+      "value_when_true": true,
+      "evidence": "/reactive_classes/0/state_variables/48",
+      "reason": "The validated external Boolean represents the positive Rule 3(i) aground component."
+    }
+  ],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "The mapped vessel_type_powerdriven flag restricts applicability on each vessel."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "context",
+      "reason": "Rule 3(i) restricts applicability to vessels that are neither at anchor, made fast to shore, nor aground. All three components come from deferred Verification inputs on each vessel."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "generated",
+      "reason": "The provisional invariant requires side_light_on for each mapped vessel when its power-driven flag and all three Rule 3(i) guard tests hold."
+    }
+  ],
+  "unresolved": [
+    "Anchor status, being made fast to shore, and grounding are external observations requiring Verification inputs. Their values and updates are unspecified in the draft model.",
+    "The side_light_on flag represents the modeled exhibition Boolean. This check does not establish physical light characteristics."
+  ],
+  "blocked": {},
+  "assumed_prerequisites": {},
+  "exception_overrides": {},
+  "obligation_exemptions": {},
+  "boolean_predicates": {
+    "stmt01": true,
+    "stmt03": true
+  },
+  "unit_assessments": [],
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [],
+  "verification_inputs": [
+    {
+      "target": "stmt02.at_anchor",
+      "variable": "input_at_anchor",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/0",
+      "justification": "True denotes that this vessel is at anchor. The supplied actor evidence has no anchor status, and waiting or engine status cannot establish it, so the positive predicate requires an external observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": "at_anchor",
+        "entity": "power_driven_vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/definitions/0/components/0",
+        "reason": "at anchor",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "power_driven_vessel",
+          "component_id": "at_anchor",
+          "summary": "Ship exposes no Boolean field for anchor status. Motion and engine status cannot establish anchoring.",
+          "candidates": []
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt02.made_fast_to_shore",
+      "variable": "input_made_fast_to_shore",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/1",
+      "justification": "True denotes that this vessel is made fast to the shore. There is no supplied state representing a fastening to shore, so the positive predicate requires an external observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": "made_fast_to_shore",
+        "entity": "power_driven_vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/definitions/0/components/1",
+        "reason": "made fast to the shore",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "power_driven_vessel",
+          "component_id": "made_fast_to_shore",
+          "summary": "Ship exposes no Boolean field for being made fast to the shore.",
+          "candidates": []
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt02.aground",
+      "variable": "input_aground",
+      "type": "boolean",
+      "source_pointer": "/extraction/definitions/0/components/2",
+      "justification": "True denotes that this vessel is aground. The supplied actor evidence does not record grounding, and draught or an obstacle alone cannot establish it, so the positive predicate requires an external observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": "aground",
+        "entity": "power_driven_vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/definitions/0/components/2",
+        "reason": "aground",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "power_driven_vessel",
+          "component_id": "aground",
+          "summary": "Ship exposes no Boolean field for grounding. Obstacle and draught fields do not encode grounding.",
+          "candidates": []
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "deferred_observations": [],
+  "scenario": null,
+  "refinement_guard_status": {},
+  "binding_unresolved": [],
+  "source_sha256": "016642a6b1b95a2b752d45acf9fb7079f6422cf0a8ddef2fa43f786cd1cf9921",
+  "model_sha256": "016642a6b1b95a2b752d45acf9fb7079f6422cf0a8ddef2fa43f786cd1cf9921",
+  "byte_identical": true,
+  "property_generated": true,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

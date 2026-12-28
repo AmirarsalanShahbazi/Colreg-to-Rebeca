@@ -1,0 +1,416 @@
+{
+  "status": "partial",
+  "rule_id": "Rule27ai",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "The Ship class represents the vessel participant and both its instances fall within the modeled participant set.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "not_under_command",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_not_under_command"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the scoped predicate holds: The vessel is not under command.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/46"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt01",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_exhibited",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_lights_exhibited"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the scoped predicate holds: The vessel exhibits the specified lights.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/2"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/47"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt03",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_lights": "specified_lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_light_count",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_lights_count"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external integer records the count of lights in the specified set, as a dimensionless number of lights.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/3"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/48"
+        }
+      ],
+      "limitations": [],
+      "object_slots": {
+        "specified_lights": "specified_lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_all_round",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_lights_all_round"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the scoped predicate holds: The specified lights are all-round.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/4"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/49"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt05",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_lights": "specified_lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_red",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_lights_red"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the scoped predicate holds: The specified lights are red.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/5"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/50"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt06",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_lights": "specified_lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_vertically_aligned",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_lights_vertical_line"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the scoped predicate holds: The specified lights are arranged in a vertical line.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/6"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/51"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt07",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_lights": "specified_lights"
+      }
+    }
+  ],
+  "definition_bindings": [],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_best_visibility",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "No field grounds placement for best visibility of the specified lights, and the clause supplies no objective placement criterion."
+    }
+  ],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "summary": "No field grounds placement for best visibility of the specified lights, and the clause supplies no objective placement criterion.",
+      "candidates": [
+        {
+          "field": "vis_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/27",
+          "reason": "This field concerns general vessel visibility conditions and does not encode light placement."
+        },
+        {
+          "field": "restricted_visibility",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/28",
+          "reason": "This field concerns general vessel visibility conditions and does not encode light placement."
+        },
+        {
+          "field": "masthead_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/32",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "masthead_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/33",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "side_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/34",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "side_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/35",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "side_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/36",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "stern_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/37",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "stern_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/38",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "towing_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/39",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "towing_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/40",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "signal_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/42",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+        },
+        {
+          "field": "allround_light_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/45",
+          "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+        },
+        {
+          "field": "input_specified_lights_exhibited",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/47",
+          "reason": "The validated observation represents exhibition of the specified set. That observation does not establish placement for best visibility."
+        },
+        {
+          "field": "input_specified_lights_count",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/48",
+          "reason": "The validated observation represents count of the specified set. That observation does not establish placement for best visibility."
+        },
+        {
+          "field": "input_specified_lights_all_round",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/49",
+          "reason": "The validated observation represents all-round character of the specified set. That observation does not establish placement for best visibility."
+        },
+        {
+          "field": "input_specified_lights_red",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/50",
+          "reason": "The validated observation represents red color of the specified set. That observation does not establish placement for best visibility."
+        },
+        {
+          "field": "input_specified_lights_vertical_line",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/51",
+          "reason": "The validated observation represents vertical alignment of the specified set. That observation does not establish placement for best visibility."
+        }
+      ]
+    }
+  ]
+}

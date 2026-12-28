@@ -1,0 +1,169 @@
+{
+  "status": "ok",
+  "rule_id": "Rule27ai",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "scope",
+        "source_text": "not under command",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "not_under_command",
+        "predicate": "The vessel is not under command.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt02",
+        "role": "obligation",
+        "source_text": "shall exhibit: two all-round red lights in a vertical line where they can best be seen",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "not_under_command_light_configuration",
+        "predicate": "The vessel exhibits two all-round red lights in a vertical line where they can best be seen.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01"
+        ],
+        "expression": {
+          "op": "all",
+          "children": [
+            "stmt03",
+            "stmt04",
+            "stmt05",
+            "stmt06",
+            "stmt07",
+            "stmt08"
+          ]
+        },
+        "objects": {
+          "specified_lights": "two all-round red lights"
+        }
+      },
+      {
+        "id": "stmt03",
+        "role": "condition",
+        "source_text": "shall exhibit: two all-round red lights",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_exhibited",
+        "predicate": "The vessel exhibits the specified lights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      },
+      {
+        "id": "stmt04",
+        "role": "condition",
+        "source_text": "two",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_light_count",
+        "predicate": "The set of specified lights has exactly two lights.",
+        "operator": "==",
+        "value": 2,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      },
+      {
+        "id": "stmt05",
+        "role": "condition",
+        "source_text": "all-round",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_all_round",
+        "predicate": "The specified lights are all-round.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "condition",
+        "source_text": "red",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_red",
+        "predicate": "The specified lights are red.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      },
+      {
+        "id": "stmt07",
+        "role": "condition",
+        "source_text": "in a vertical line",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_vertically_aligned",
+        "predicate": "The specified lights are arranged in a vertical line.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      },
+      {
+        "id": "stmt08",
+        "role": "condition",
+        "source_text": "where they can best be seen",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_best_visibility",
+        "predicate": "The specified lights are placed where they can best be seen.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "specified_lights"
+        ]
+      }
+    ],
+    "references": []
+  },
+  "open_assumptions": [
+    {
+      "source_text": "where they can best be seen",
+      "reason": "The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen."
+    }
+  ]
+}

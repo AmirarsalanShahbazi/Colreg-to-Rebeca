@@ -1,0 +1,48 @@
+{
+  "verified": false,
+  "verification_status": "violated",
+  "verification_outcome": "cex",
+  "optional_checks": {
+    "vacuity": "disabled",
+    "mutation": "disabled"
+  },
+  "rmc_exit_code": 0,
+  "rmc_details": {
+    "rmc_exit_code": 0,
+    "phase_seconds": {
+      "java_generation": 7.731977738999376,
+      "cpp_compilation": 40.921295798000756,
+      "checker": 0.5661182650001138
+    },
+    "checker_timeouts": {
+      "baseline_seconds": 120,
+      "retry_seconds": 300
+    },
+    "rmc_outcome": "verified",
+    "cpp_generated": true,
+    "cpp_compile_ok": true,
+    "model_out": {
+      "executed": true,
+      "exit_code": 0,
+      "outcome": "satisfied",
+      "error": null
+    },
+    "verification_outcome": "cex",
+    "result_artifact": {
+      "path": "scenario_verification/s1_underway_unlit/model_result.xml",
+      "exists": true,
+      "parsed": true,
+      "format": "xml",
+      "outcome": "cex",
+      "error": null
+    },
+    "output_dir": "/workspace/Colreg-to-Rebeca/output/work/Rule23aiii/stage-tn504ddy/checker-dtfu__la/rmc",
+    "executable_path": "/workspace/Colreg-to-Rebeca/output/work/Rule23aiii/stage-tn504ddy/checker-dtfu__la/rmc/model.out",
+    "checker_seconds": 0.5661182650001138,
+    "baseline_verification_status": "violated"
+  },
+  "vacuity_status": null,
+  "mutation_score": null,
+  "mutation_details": null,
+  "passes_gate": false
+}

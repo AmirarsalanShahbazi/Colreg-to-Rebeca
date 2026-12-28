@@ -1,0 +1,1172 @@
+{
+  "accepted": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/1",
+        "reason": "No field records engagement in dredging.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "vessel",
+          "summary": "No field records engagement in dredging.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify dredging."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field records engagement in underwater operations.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field records engagement in underwater operations.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify underwater operations."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status does not encode inability to manoeuvre."
+            },
+            {
+              "field": "restricted_visibility",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/28",
+              "reason": "This Boolean represents restricted visibility conditions. It does not represent restriction of the vessel's ability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Activation does not encode ability to manoeuvre."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel’s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel’s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+          "candidates": [
+            {
+              "field": "obstacles",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/5",
+              "reason": "The obstacle array has no established relation to the required scalar obstruction condition."
+            },
+            {
+              "field": "front_obstacle",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/6",
+              "reason": "The integer front-obstacle field does not show when the provision's obstruction exists or identify its side."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt08",
+      "variable": "input_passing_lights_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/7",
+      "justification": "This vessel actively exhibits the identified passing-side light set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt08",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/7",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt08",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt09",
+      "variable": "input_passing_light_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/8",
+      "justification": "The number of lights in the identified passing-side light set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt09",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/8",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt09",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt10",
+      "variable": "input_passing_lights_all_round",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/9",
+      "justification": "Each member of the identified passing-side light set on this vessel has all-round coverage. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt10",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/9",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt10",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt11",
+      "variable": "input_passing_lights_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/10",
+      "justification": "Each member of the identified passing-side light set on this vessel emits green light. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt11",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/10",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are green.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt11",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are green.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt12",
+      "variable": "input_passing_lights_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/11",
+      "justification": "The members of the identified passing-side light set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt12",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/11",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt12",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt13",
+      "variable": "input_passing_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/12",
+      "justification": "This vessel actively exhibits the identified passing-side shape set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt13",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/12",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt13",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes.",
+          "candidates": [
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "A light signal flag does not record exhibition of physical shapes."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt14",
+      "variable": "input_passing_shape_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/13",
+      "justification": "The number of shapes in the identified passing-side shape set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt14",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/13",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt14",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt15",
+      "variable": "input_passing_shapes_are_diamonds",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/14",
+      "justification": "Every member of the identified passing-side shape set on this vessel is one of the specified diamonds. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt15",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/14",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are diamonds.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt15",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are diamonds.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt16",
+      "variable": "input_passing_shapes_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/15",
+      "justification": "The members of the identified passing-side shape set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt16",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/15",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt16",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "unresolved": {
+    "stmt05": "The referenced Rule 27(b)(i–iii) configuration and its dependencies are not supplied as an executable specification. A single external Boolean would assume the referenced obligations rather than ground them. Inconclusive candidates: allround_light, allround_light_on, signal_light",
+    "stmt17": "The model does not ground the side on which another vessel may pass or the relation between that side and the displayed signals. An input would require a passing-side determination and evidence tying it to the indicated side, neither of which is supplied. Inconclusive candidates: side_light, side_light_on, signal_light"
+  },
+  "patches": [
+    {
+      "section_id": "observation-4183",
+      "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "old": "}",
+      "new": "\n    boolean input_engaged_in_dredging; // COLREG external state requires Verification inputs\n    boolean input_engaged_in_underwater_operations; // COLREG external state requires Verification inputs\n    boolean input_restricted_manoeuvring; // COLREG external state requires Verification inputs\n    boolean input_obstruction_exists; // COLREG external state requires Verification inputs\n    boolean input_passing_lights_exhibited; // COLREG external state requires Verification inputs\n    int input_passing_light_count; // COLREG external state requires Verification inputs\n    boolean input_passing_lights_all_round; // COLREG external state requires Verification inputs\n    boolean input_passing_lights_green; // COLREG external state requires Verification inputs\n    boolean input_passing_lights_vertical; // COLREG external state requires Verification inputs\n    boolean input_passing_shapes_exhibited; // COLREG external state requires Verification inputs\n    int input_passing_shape_count; // COLREG external state requires Verification inputs\n    boolean input_passing_shapes_are_diamonds; // COLREG external state requires Verification inputs\n    boolean input_passing_shapes_vertical; // COLREG external state requires Verification inputs\n}"
+    }
+  ],
+  "verification_inputs": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/1",
+        "reason": "No field records engagement in dredging.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "vessel",
+          "summary": "No field records engagement in dredging.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify dredging."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field records engagement in underwater operations.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field records engagement in underwater operations.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify underwater operations."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status does not encode inability to manoeuvre."
+            },
+            {
+              "field": "restricted_visibility",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/28",
+              "reason": "This Boolean represents restricted visibility conditions. It does not represent restriction of the vessel's ability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Activation does not encode ability to manoeuvre."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel’s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel’s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+          "candidates": [
+            {
+              "field": "obstacles",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/5",
+              "reason": "The obstacle array has no established relation to the required scalar obstruction condition."
+            },
+            {
+              "field": "front_obstacle",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/6",
+              "reason": "The integer front-obstacle field does not show when the provision's obstruction exists or identify its side."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt08",
+      "variable": "input_passing_lights_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/7",
+      "justification": "This vessel actively exhibits the identified passing-side light set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt08",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/7",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt08",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified lights.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt09",
+      "variable": "input_passing_light_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/8",
+      "justification": "The number of lights in the identified passing-side light set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt09",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/8",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt09",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "The field represents a range measurement. It does not count the specified lights or shapes."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt10",
+      "variable": "input_passing_lights_all_round",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/9",
+      "justification": "Each member of the identified passing-side light set on this vessel has all-round coverage. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt10",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/9",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt10",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are all-round.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt11",
+      "variable": "input_passing_lights_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/10",
+      "justification": "Each member of the identified passing-side light set on this vessel emits green light. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt11",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/10",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are green.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt11",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are green.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt12",
+      "variable": "input_passing_lights_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/11",
+      "justification": "The members of the identified passing-side light set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt12",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/11",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt12",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified lights are arranged in a vertical line.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "lights": "lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt13",
+      "variable": "input_passing_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/12",
+      "justification": "This vessel actively exhibits the identified passing-side shape set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt13",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/12",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt13",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The vessel exhibits the specified shapes.",
+          "candidates": [
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "A light signal flag does not record exhibition of physical shapes."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt14",
+      "variable": "input_passing_shape_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/13",
+      "justification": "The number of shapes in the identified passing-side shape set on this vessel. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt14",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/13",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt14",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. There are exactly two specified shapes.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt15",
+      "variable": "input_passing_shapes_are_diamonds",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/14",
+      "justification": "Every member of the identified passing-side shape set on this vessel is one of the specified diamonds. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt15",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/14",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are diamonds.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt15",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are diamonds.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt16",
+      "variable": "input_passing_shapes_vertical",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/15",
+      "justification": "The members of the identified passing-side shape set on this vessel are arranged in a vertical line. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt16",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/15",
+        "reason": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt16",
+          "entity": "vessel",
+          "summary": "No field grounds the exact predicate for the vessel and specified objects. The specified shapes are arranged in a vertical line.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt07",
+        "object_slots": {
+          "shapes": "shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "refined_sha256": "8323f6cbd3ffdf0ffae11347deae23ec80b2d836e3a9f5258642376785913fd2"
+}

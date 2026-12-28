@@ -17,7 +17,11 @@ on every instance of its declaring class, including instances outside the
 Property. Leave derived fields to deterministic initialization. Set existing
 scalar fields only through unique direct constructor assignments from a literal
 or an isolated literal constructor parameter. Supply a justified unit for every numeric assignment
-(the model unit from Synthesis, or the external observation's declared unit).
+(the model unit from Synthesis, the external observation's declared unit, or
+the `effective_unit` in `unit_assumptions` for that `Class.field`). Use the
+effective unit for scenario assignments and threshold coverage. The
+`original_unit_assessments` and `user_provided` provenance describe the model
+evidence and researcher assumption, respectively.
 Preserve object identities, dependencies, model constraints, and required
 semantic relationships. Report missing evidence or unsupported assignments in
 `unresolved`. Do not guess units, assume that a semantic relationship holds,

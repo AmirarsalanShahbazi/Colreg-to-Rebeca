@@ -1,0 +1,151 @@
+{
+  "status": "ok",
+  "rule_id": "Rule27diii",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "scope",
+        "source_text": "engaged in dredging or underwater operations",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_dredging_or_underwater_operations",
+        "predicate": "The vessel is engaged in dredging or underwater operations.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "expression": {
+          "op": "any",
+          "children": [
+            "stmt02",
+            "stmt03"
+          ]
+        }
+      },
+      {
+        "id": "stmt02",
+        "role": "condition",
+        "source_text": "dredging",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_dredging",
+        "predicate": "The vessel is engaged in dredging.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt03",
+        "role": "condition",
+        "source_text": "underwater operations",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_underwater_operations",
+        "predicate": "The vessel is engaged in underwater operations.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt04",
+        "role": "scope",
+        "source_text": "restricted in her ability to manoeuvre",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "restricted_ability_to_manoeuvre",
+        "predicate": "The vessel is restricted in her ability to manoeuvre.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt05",
+        "role": "obligation",
+        "source_text": "shall exhibit the lights and shapes prescribed in sub-paragraphs (b) (i),(ii) and (iii) of this Rule",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "exhibit_referenced_rule_27_b_signals",
+        "predicate": "The vessel exhibits the lights and shapes prescribed by Rule 27(b)(i), (ii), and (iii).",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01",
+          "stmt04"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "condition",
+        "source_text": "when an obstruction exists",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "obstruction_exists",
+        "predicate": "An obstruction exists.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt07",
+        "role": "condition",
+        "source_text": "when at anchor",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "at_anchor",
+        "predicate": "The vessel is at anchor.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt08",
+        "role": "obligation",
+        "source_text": "the lights or shapes prescribed in this paragraph instead of the lights or shape prescribed in Rule 30",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "anchored_dredging_or_underwater_operation_signals",
+        "predicate": "The vessel exhibits the lights or shapes prescribed in Rule 27(d) in place of the Rule 30 lights or shape.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01",
+          "stmt04",
+          "stmt06",
+          "stmt07"
+        ]
+      }
+    ],
+    "references": [
+      "Rule 27(b)(i)",
+      "Rule 27(b)(ii)",
+      "Rule 27(b)(iii)",
+      "Rule 27(d)",
+      "Rule 30"
+    ]
+  },
+  "open_assumptions": []
+}

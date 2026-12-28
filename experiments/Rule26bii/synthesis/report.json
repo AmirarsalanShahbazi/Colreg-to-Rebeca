@@ -1,0 +1,526 @@
+{
+  "rule_id": "Rule26bii",
+  "status": "partial",
+  "interpretation": "symbolic candidates only where caveats are present; no inferred model units or behavior",
+  "semantic_uncertainties": {
+    "stmt04": [
+      "Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel."
+    ],
+    "stmt05": [
+      "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence."
+    ],
+    "stmt06": [
+      "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum."
+    ],
+    "stmt03": [
+      "Compound leaf stmt04: Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel.",
+      "Compound leaf stmt05: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence.",
+      "Compound leaf stmt06: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum.",
+      "Prerequisite stmt07: The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+      "Prerequisite stmt07: Model unit is not established by supported source evidence",
+      "Prerequisite stmt07: Unconverted source threshold is used for symbolic interpretation only"
+    ],
+    "stmt07": [
+      "The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+      "Model unit is not established by supported source evidence",
+      "Unconverted source threshold is used for symbolic interpretation only"
+    ],
+    "stmt08": [
+      "Prerequisite stmt07: The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+      "Prerequisite stmt07: Model unit is not established by supported source evidence",
+      "Prerequisite stmt07: Unconverted source threshold is used for symbolic interpretation only"
+    ]
+  },
+  "open_assumptions": [],
+  "references": [],
+  "shared_definitions": [],
+  "definition_dependencies": {},
+  "definition_bindings": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "Uses the deferred engagement-in-trawling Boolean as an applicability guard for each vessel."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Unsupported statement role. No supported scalar comparison. Missing accepted concept or entity binding. The model does not represent dragging a dredge net or other fishing appliance through the water."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "generated",
+      "reason": "For each trawling vessel outside the symbolic length exemption, the provisional scalar check requires all three exhibition and ordered placement leaves. The length threshold is unconverted and observations are deferred."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "context",
+      "reason": "The deferred exhibition Boolean supplies the first compound leaf."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "context",
+      "reason": "The deferred Boolean records whether the referenced masthead light is abaft of the referenced all-round green light on the same vessel."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "context",
+      "reason": "The deferred Boolean records whether the referenced masthead light is higher than the referenced all-round green light on the same vessel."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "context",
+      "reason": "The symbolic less-than-50 threshold on ship_length triggers the exemption. The model unit is unknown."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "context",
+      "reason": "Negates the symbolic short-vessel trigger in the duty guard, so the duty is waived in those cases and exhibition remains permitted."
+    }
+  ],
+  "unresolved": [
+    "Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum.",
+    "Compound leaf stmt04: Equivalence to masthead_light remains unresolved. Verification requirement for input_masthead_light_exhibited: Observe active exhibition of the identified masthead light on this vessel.",
+    "Compound leaf stmt05: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_abaft_green: Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence.",
+    "Compound leaf stmt06: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_masthead_higher_than_green: Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum.",
+    "Prerequisite stmt07: The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+    "Prerequisite stmt07: Model unit is not established by supported source evidence",
+    "Prerequisite stmt07: Unconverted source threshold is used for symbolic interpretation only",
+    "The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic.",
+    "Model unit is not established by supported source evidence",
+    "Unconverted source threshold is used for symbolic interpretation only",
+    "stmt02: No actor-local field records dragging a dredge net or other fishing appliance through the water.",
+    "Trawling, exhibition, abaft placement and relative height require external inputs. Their values and runtime updates are unspecified in the draft model."
+  ],
+  "blocked": {
+    "stmt02": [
+      "Unsupported statement role",
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ]
+  },
+  "assumed_prerequisites": {},
+  "exception_overrides": {},
+  "obligation_exemptions": {
+    "stmt03": [
+      "stmt08"
+    ]
+  },
+  "boolean_predicates": {
+    "stmt01": true,
+    "stmt04": true,
+    "stmt05": true,
+    "stmt06": true
+  },
+  "unit_assessments": [
+    {
+      "statement_id": "stmt07",
+      "entity": "vessel",
+      "regulatory_quantity": "vessel_length",
+      "regulatory_unit": "metres",
+      "regulatory_unit_normalized": "m",
+      "regulatory_value": 50,
+      "model_class": "Ship",
+      "model_field": "ship_length",
+      "model_quantity": "ship_length",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": "<",
+        "literal": "50"
+      },
+      "discretization": "exact integer"
+    }
+  ],
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [],
+  "verification_inputs": [
+    {
+      "target": "stmt01",
+      "variable": "input_engaged_in_trawling",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel is dragging fishing gear through the water as described by the extraction. Propulsion type and engine status do not record fishing activity.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "No actor-local field represents engagement in trawling. Engine status and vessel propulsion type do not establish an active fishing operation.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "No actor-local field represents engagement in trawling. Engine status and vessel propulsion type do not establish an active fishing operation.",
+          "candidates": [
+            {
+              "field": "vessel_type_powerdriven",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/30",
+              "reason": "Records propulsion type."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Records engine on status."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_masthead_light_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "True when the referenced masthead light is actively exhibited by this vessel. The original flag lacks active exhibition semantics.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "masthead_light",
+            "evidence": "/reactive_classes/0/state_variables/32",
+            "model_fact": "Boolean flag associated with the masthead light.",
+            "observation_gap": "The flag does not identify whether the referenced light is actively exhibited."
+          }
+        ],
+        "verification_requirement": "Observe active exhibition of the identified masthead light on this vessel."
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The masthead_light flag does not establish active exhibition of the referenced light.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The masthead_light flag does not establish active exhibition of the referenced light.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The masthead light flag does not independently establish active exhibition of the referenced light."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "Refers to an all-round light rather than the referenced masthead light."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "Refers to an all-round light rather than the referenced masthead light."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt03",
+        "object_slots": {
+          "masthead_light": "masthead_light"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_masthead_abaft_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when the referenced masthead light is abaft of the referenced all-round green light on this vessel. The existing flags do not establish this ordered placement.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "Boolean flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the longitudinal positions of the two referenced lights."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "Boolean on-status flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the longitudinal positions of the two referenced lights."
+          }
+        ],
+        "verification_requirement": "Identify both lights on this vessel, confirm the reference light is all-round green, and establish that the masthead light is aft of it from longitudinal placement evidence."
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "No actor-local state identifies the ordered abaft relation between the referenced masthead light and the all-round green light.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "No actor-local state identifies the ordered abaft relation between the referenced masthead light and the all-round green light.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "An individual masthead light flag does not record its ordered position relative to another light."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt03",
+        "object_slots": {
+          "masthead_light": "masthead_light",
+          "all_round_green_light": "all_round_green_light"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_masthead_higher_than_green",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "True when the referenced masthead light is higher than the referenced all-round green light on this vessel. The existing flags do not establish this ordered height relation.",
+      "semantic_review": {
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "Boolean flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the heights of the two referenced lights."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "Boolean on-status flag associated with an all-round light.",
+            "observation_gap": "The flag supplies neither green color nor the heights of the two referenced lights."
+          }
+        ],
+        "verification_requirement": "Identify both lights on this vessel, confirm the reference light is all-round green, and compare installed heights against a common vertical datum."
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "No actor-local state identifies the ordered height relation between the referenced masthead light and the all-round green light.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "No actor-local state identifies the ordered height relation between the referenced masthead light and the all-round green light.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "An individual masthead light flag does not record its ordered position relative to another light."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Refers to a different light category and does not encode this predicate."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The all-round light flag supplies no evidence of green color or the required ordered relation to the masthead light."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt03",
+        "object_slots": {
+          "masthead_light": "masthead_light",
+          "all_round_green_light": "all_round_green_light"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "deferred_observations": [],
+  "scenario": null,
+  "refinement_guard_status": {},
+  "binding_unresolved": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "trawling_definition",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "No actor-local field records dragging a dredge net or other fishing appliance through the water."
+    }
+  ],
+  "source_sha256": "95422cd61889dfd8aa54bfc414e34ed37012674e166b5d02ca0609dcf44121c1",
+  "model_sha256": "95422cd61889dfd8aa54bfc414e34ed37012674e166b5d02ca0609dcf44121c1",
+  "byte_identical": true,
+  "property_generated": true,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

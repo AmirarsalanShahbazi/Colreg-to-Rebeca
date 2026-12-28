@@ -1,0 +1,64 @@
+{
+  "property_content": "",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "The external not-under-command input is available as a candidate guard, but no assertion can use it while the compound duty is blocked."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Unresolved compound leaf stmt08: No supported scalar comparison; Missing accepted concept or entity binding. The duty requires this leaf as part of the full conjunction."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "The external exhibition input is available as a candidate leaf, but the compound duty is blocked by stmt08."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "The external count input is available as a candidate leaf for exactly two lights, but the compound duty is blocked by stmt08."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "The external all-round coverage input is available as a candidate leaf, but the compound duty is blocked by stmt08."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "The external red-color input is available as a candidate leaf, but the compound duty is blocked by stmt08."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "The external vertical alignment input is available as a candidate leaf, but the compound duty is blocked by stmt08."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. The supplied evidence does not establish an objective criterion or viewing conditions for best placement."
+    }
+  ],
+  "unresolved": [
+    "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_exhibited: Identify the same signal-light set on this vessel and observe whether it is actively exhibited.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_all_round: Identify the same signal-light set on this vessel and establish all-round coverage for each of its lights.",
+    "Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_red: Identify the same signal-light set on this vessel and establish the emitted color of each light.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt03: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_exhibited: Identify the same signal-light set on this vessel and observe whether it is actively exhibited.",
+    "Compound leaf stmt03: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt04: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt05: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_all_round: Identify the same signal-light set on this vessel and establish all-round coverage for each of its lights.",
+    "Compound leaf stmt05: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt06: Equivalence to allround_light, allround_light_on remains unresolved. Verification requirement for input_specified_lights_red: Identify the same signal-light set on this vessel and establish the emitted color of each light.",
+    "Compound leaf stmt06: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt07: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "Compound leaf stmt08: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the lights can best be seen.",
+    "No field grounds placement for best visibility of the specified lights, and the clause supplies no objective placement criterion.",
+    "The six external observations have no supplied values or update policy."
+  ]
+}

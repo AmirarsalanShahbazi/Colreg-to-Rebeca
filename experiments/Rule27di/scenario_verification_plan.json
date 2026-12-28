@@ -1,0 +1,8 @@
+{
+  "scenarios": [],
+  "unresolved": [
+    "Every scenario must assign input_obstruction_light_count and input_obstruction_shape_count on both s1 and s2. Both are independent integer observations, and the packet gives neither a declared unit nor an effective unit for either count. The planner cannot justify these mandatory assignments under the numeric assignment rule.",
+    "No static case can be materialized from this plan. The count boundaries at one, two, and three, the lights and balls alternatives, and the independent applicability and obstruction-side conditions remain untested.",
+    "The supplied evidence leaves Rule 27(b)(i), (ii), and (iii) unresolved. The generated Property covers the additional obstruction-side signals and cannot independently establish those referenced obligations."
+  ]
+}

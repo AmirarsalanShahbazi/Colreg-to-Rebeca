@@ -1,0 +1,160 @@
+{
+  "status": "ok",
+  "rule_id": "Rule26bii",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "scope",
+        "source_text": "engaged in trawling",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_trawling",
+        "predicate": "The vessel is engaged in trawling.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt02",
+        "role": "definition",
+        "source_text": "by which is meant the dragging through the water of a dredge net or other apparatus used as a fishing appliance",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "trawling_definition",
+        "predicate": "Trawling means dragging through the water a dredge net or other apparatus used as a fishing appliance.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt03",
+        "role": "obligation",
+        "source_text": "shall exhibit: a masthead light abaft of and higher than the all-round green light",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "masthead_light_exhibition_and_placement",
+        "predicate": "The vessel exhibits a masthead light that is abaft of and higher than the all-round green light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01"
+        ],
+        "expression": {
+          "op": "all",
+          "children": [
+            "stmt04",
+            "stmt05",
+            "stmt06"
+          ]
+        },
+        "objects": {
+          "masthead_light": "a masthead light",
+          "all_round_green_light": "the all-round green light"
+        }
+      },
+      {
+        "id": "stmt04",
+        "role": "condition",
+        "source_text": "shall exhibit: a masthead light",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "masthead_light_exhibited",
+        "predicate": "The vessel exhibits the referenced masthead light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "masthead_light"
+        ]
+      },
+      {
+        "id": "stmt05",
+        "role": "condition",
+        "source_text": "abaft of and higher than the all-round green light",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "masthead_light_abaft_of_all_round_green_light",
+        "predicate": "The masthead light is abaft of the all-round green light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "masthead_light",
+          "all_round_green_light"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "condition",
+        "source_text": "higher than the all-round green light",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "masthead_light_higher_than_all_round_green_light",
+        "predicate": "The masthead light is higher than the all-round green light.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "masthead_light",
+          "all_round_green_light"
+        ]
+      },
+      {
+        "id": "stmt07",
+        "role": "condition",
+        "source_text": "less than 50 metres in length",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "vessel_length",
+        "predicate": "The vessel is less than 50 metres in length.",
+        "operator": "<",
+        "value": 50,
+        "unit": "metres",
+        "applies_when": []
+      },
+      {
+        "id": "stmt08",
+        "role": "exemption",
+        "source_text": "a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "masthead_light_exhibition_and_placement",
+        "predicate": "A vessel less than 50 metres long is exempt from exhibiting the specified masthead light and may still exhibit it.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01",
+          "stmt07"
+        ],
+        "target_duty_id": "stmt03",
+        "permission_source_text": "may do so"
+      }
+    ],
+    "references": []
+  },
+  "open_assumptions": []
+}

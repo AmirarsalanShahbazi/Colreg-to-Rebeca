@@ -1,0 +1,98 @@
+{
+  "clause": "A vessel when engaged in trawling, by which is meant the dragging through the water of a dredge net or other apparatus used as a fishing appliance, shall exhibit: a masthead light abaft of and higher than the all-round green light; a vessel of less than 50 metres in length shall not be obliged to exhibit such a light but may do so;\n",
+  "property": "// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.\n// Qualifiers and assumptions require review in report.json; no compliance claim.\n// Where units are unresolved, unconverted thresholds are symbolic only.\n// Provisional Property. External state requires Verification inputs.\nproperty {\n  define {\n    ap_s1_input_masthead_light_exhibited = (s1.input_masthead_light_exhibited == true);\n    ap_s1_input_masthead_abaft_green = (s1.input_masthead_abaft_green == true);\n    ap_s1_input_masthead_higher_than_green = (s1.input_masthead_higher_than_green == true);\n    ap_s1_input_engaged_in_trawling = (s1.input_engaged_in_trawling == true);\n    ap_s1_ship_length = (s1.ship_length < 50);\n    ap_s2_input_masthead_light_exhibited = (s2.input_masthead_light_exhibited == true);\n    ap_s2_input_masthead_abaft_green = (s2.input_masthead_abaft_green == true);\n    ap_s2_input_masthead_higher_than_green = (s2.input_masthead_higher_than_green == true);\n    ap_s2_input_engaged_in_trawling = (s2.input_engaged_in_trawling == true);\n    ap_s2_ship_length = (s2.ship_length < 50);\n  }\n  Assertion {\n    stmt03_vessel_s1: !(ap_s1_input_engaged_in_trawling && !(ap_s1_ship_length)) || (ap_s1_input_masthead_light_exhibited && ap_s1_input_masthead_abaft_green && ap_s1_input_masthead_higher_than_green);\n    stmt03_vessel_s2: !(ap_s2_input_engaged_in_trawling && !(ap_s2_ship_length)) || (ap_s2_input_masthead_light_exhibited && ap_s2_input_masthead_abaft_green && ap_s2_input_masthead_higher_than_green);\n  }\n}\n",
+  "unit_assessments": [
+    {
+      "statement_id": "stmt07",
+      "entity": "vessel",
+      "regulatory_quantity": "vessel_length",
+      "regulatory_unit": "metres",
+      "regulatory_unit_normalized": "m",
+      "regulatory_value": 50,
+      "model_class": "Ship",
+      "model_field": "ship_length",
+      "model_quantity": "ship_length",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Model unit is not established by supported source evidence",
+        "Unconverted source threshold is used for symbolic interpretation only"
+      ],
+      "comparison": {
+        "operator": "<",
+        "literal": "50"
+      },
+      "discretization": "exact integer"
+    }
+  ],
+  "verification_inputs": [
+    {
+      "kind": "independent",
+      "variable": "input_engaged_in_trawling",
+      "type": "boolean",
+      "requirement": {
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "unit": null
+      }
+    },
+    {
+      "kind": "independent",
+      "variable": "input_masthead_light_exhibited",
+      "type": "boolean",
+      "requirement": {
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "unit": null
+      }
+    },
+    {
+      "kind": "independent",
+      "variable": "input_masthead_abaft_green",
+      "type": "boolean",
+      "requirement": {
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "unit": null
+      }
+    },
+    {
+      "kind": "independent",
+      "variable": "input_masthead_higher_than_green",
+      "type": "boolean",
+      "requirement": {
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "unit": null
+      }
+    }
+  ]
+}

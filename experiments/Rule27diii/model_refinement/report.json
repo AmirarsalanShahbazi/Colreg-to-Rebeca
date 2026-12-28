@@ -1,0 +1,498 @@
+{
+  "accepted": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/1",
+        "reason": "No field records engagement in dredging.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "vessel",
+          "summary": "No field records engagement in dredging.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify dredging."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field records engagement in underwater operations.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field records engagement in underwater operations.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify underwater operations."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status does not encode inability to manoeuvre."
+            },
+            {
+              "field": "restricted_visibility",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/28",
+              "reason": "This Boolean represents restricted visibility conditions. It does not represent restriction of the vessel's ability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Activation does not encode ability to manoeuvre."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel’s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel’s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+          "candidates": [
+            {
+              "field": "obstacles",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/5",
+              "reason": "The obstacle array has no established relation to the required scalar obstruction condition."
+            },
+            {
+              "field": "front_obstacle",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/6",
+              "reason": "The integer front-obstacle field does not show when the provision's obstruction exists or identify its side."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_at_anchor",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "This vessel is at anchor. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "No field establishes the vessel's anchor status.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "No field establishes the vessel's anchor status.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting state does not establish anchoring."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "unresolved": {
+    "stmt05": "The referenced Rule 27(b)(i–iii) configuration and its dependencies are not supplied as an executable specification. A single external Boolean would assume the referenced obligations rather than ground them. Inconclusive candidates: allround_light, allround_light_on, signal_light",
+    "stmt08": "The packet provides no executable Rule 27(d) or Rule 30 signal configuration or substitution relation. A single external Boolean cannot establish the ordered substitution. Inconclusive candidates: allround_light, allround_light_on, signal_light"
+  },
+  "patches": [
+    {
+      "section_id": "observation-4183",
+      "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "old": "}",
+      "new": "\n    boolean input_engaged_in_dredging; // COLREG external state requires Verification inputs\n    boolean input_engaged_in_underwater_operations; // COLREG external state requires Verification inputs\n    boolean input_restricted_manoeuvring; // COLREG external state requires Verification inputs\n    boolean input_obstruction_exists; // COLREG external state requires Verification inputs\n    boolean input_at_anchor; // COLREG external state requires Verification inputs\n}"
+    }
+  ],
+  "verification_inputs": [
+    {
+      "target": "stmt02",
+      "variable": "input_engaged_in_dredging",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/1",
+      "justification": "This vessel is actively engaged in dredging. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt02",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/1",
+        "reason": "No field records engagement in dredging.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt02",
+          "entity": "vessel",
+          "summary": "No field records engagement in dredging.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify dredging."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_engaged_in_underwater_operations",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "This vessel is actively engaged in underwater operations. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field records engagement in underwater operations.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field records engagement in underwater operations.",
+          "candidates": [
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation does not identify underwater operations."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt01",
+        "object_slots": {}
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_restricted_manoeuvring",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "This vessel is restricted in her ability to manoeuvre. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The field for restricted visibility concerns visibility conditions, and no field establishes restricted ability to manoeuvre.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status does not encode inability to manoeuvre."
+            },
+            {
+              "field": "restricted_visibility",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/28",
+              "reason": "This Boolean represents restricted visibility conditions. It does not represent restriction of the vessel's ability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Activation does not encode ability to manoeuvre."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_obstruction_exists",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "An obstruction relevant to this vessel’s operations exists. The original actor inventory does not establish this observation.",
+      "semantic_review": {
+        "verification_requirement": "Identify the obstruction relevant to the vessel’s dredging or underwater operations and observe whether it exists in the case.",
+        "candidates": [
+          {
+            "field": "obstacles",
+            "evidence": "/reactive_classes/0/state_variables/5",
+            "model_fact": "Integer obstacle array of length 101.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          },
+          {
+            "field": "front_obstacle",
+            "evidence": "/reactive_classes/0/state_variables/6",
+            "model_fact": "Scalar integer for the front obstacle.",
+            "observation_gap": "The field does not establish which obstruction is relevant to the vessel’s operations or give a validated test for its presence."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not expose a scalar predicate for the obstruction condition in this provision.",
+          "candidates": [
+            {
+              "field": "obstacles",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/5",
+              "reason": "The obstacle array has no established relation to the required scalar obstruction condition."
+            },
+            {
+              "field": "front_obstacle",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/6",
+              "reason": "The integer front-obstacle field does not show when the provision's obstruction exists or identify its side."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_at_anchor",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "This vessel is at anchor. The original actor inventory does not establish this observation.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "No field establishes the vessel's anchor status.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "No field establishes the vessel's anchor status.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting state does not establish anchoring."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "refined_sha256": "74667dfa2a8e080780b13dd10be3f5049003b79fdb0b3f3d49c05bea2bafa01c"
+}

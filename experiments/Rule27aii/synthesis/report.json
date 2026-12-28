@@ -1,0 +1,421 @@
+{
+  "rule_id": "Rule27aii",
+  "status": "partial",
+  "interpretation": "symbolic candidates only where caveats are present; no inferred model units or behavior",
+  "semantic_uncertainties": {
+    "stmt01": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt03": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt04": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt05": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt06": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt07": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt08": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ],
+    "stmt02": [
+      "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Prerequisite stmt01: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt03: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt03: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt04: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt04: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt05: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt05: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt06: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt06: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt07: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt07: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+      "Compound leaf stmt08: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+      "Compound leaf stmt08: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    ]
+  },
+  "open_assumptions": [
+    {
+      "source_text": "similar shapes",
+      "reason": "The clause supplies no criterion for determining sufficient similarity to balls."
+    },
+    {
+      "source_text": "where they can best be seen",
+      "reason": "The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen."
+    }
+  ],
+  "references": [],
+  "shared_definitions": [],
+  "definition_dependencies": {},
+  "definition_bindings": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "unresolved",
+      "reason": "External not-under-command status is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "unresolved",
+      "reason": "Unresolved compound leaf stmt06: No supported scalar comparison; Missing accepted concept or entity binding; Unresolved compound leaf stmt08: No supported scalar comparison; Missing accepted concept or entity binding"
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "unresolved",
+      "reason": "External exhibition of the identified signal-shape set is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "unresolved",
+      "reason": "External count of the identified signal-shape set is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "External characterization of those shapes as balls is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison; Missing accepted concept or entity binding. No criterion establishes sufficient similarity to balls."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "unresolved",
+      "reason": "External vertical alignment of those shapes is available as a candidate input. It is unused because stmt06 and stmt08 block the full duty."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison; Missing accepted concept or entity binding. No supplied visibility criterion or viewing conditions establish best placement."
+    }
+  ],
+  "unresolved": [
+    "Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Prerequisite stmt01: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt03: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt03: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt04: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt04: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt05: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt05: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt06: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt06: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt07: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt07: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "Compound leaf stmt08: Unresolved extraction assumption: The clause supplies no criterion for determining sufficient similarity to balls.",
+    "Compound leaf stmt08: Unresolved extraction assumption: The clause gives no objective visibility criterion or prescribed position for determining where the shapes can best be seen.",
+    "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity.",
+    "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion.",
+    "The five candidate external observations have unspecified values and update policies."
+  ],
+  "blocked": {
+    "stmt06": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt08": [
+      "No supported scalar comparison",
+      "Missing accepted concept or entity binding"
+    ],
+    "stmt02": [
+      "Unresolved compound leaf stmt06: No supported scalar comparison; Missing accepted concept or entity binding",
+      "Unresolved compound leaf stmt08: No supported scalar comparison; Missing accepted concept or entity binding"
+    ]
+  },
+  "assumed_prerequisites": {},
+  "exception_overrides": {},
+  "obligation_exemptions": {},
+  "boolean_predicates": {
+    "stmt01": true,
+    "stmt03": true,
+    "stmt05": true,
+    "stmt07": true
+  },
+  "unit_assessments": [
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "regulatory_quantity": "specified_shape_count",
+      "regulatory_unit": null,
+      "regulatory_unit_normalized": null,
+      "regulatory_value": 2,
+      "model_class": "Ship",
+      "model_field": "input_specified_shapes_count",
+      "model_quantity": "input_specified_shapes_count",
+      "model_unit": null,
+      "model_unit_normalized": null,
+      "model_unit_evidence": null,
+      "model_type": "int",
+      "compatibility": "unknown",
+      "conversion": null,
+      "uncertainty": [
+        "Regulatory unit is unspecified or not unambiguously recognized",
+        "Model unit is not established by supported source evidence"
+      ],
+      "comparison": {
+        "operator": "==",
+        "literal": "2"
+      },
+      "discretization": "exact integer"
+    }
+  ],
+  "refinement_candidates": [],
+  "rejected_refinements": [],
+  "introduced_variables": [],
+  "verification_inputs": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when this vessel has not-under-command status. No model state establishes this status.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "The inventory does not expose not-under-command status.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "The inventory does not expose not-under-command status.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Records waiting state, which does not establish inability to manoeuvre."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Records engine activation, which does not establish not-under-command status."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_shapes_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-shape set. Model state does not record exhibition of this set.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No state records active exhibition of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No state records active exhibition of the specified shapes.",
+          "candidates": [
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "Records a light signal rather than physical shape display."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_shapes_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of shapes in the same identified exhibited signal set on this vessel. Model state does not track this count.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "No state counts the shapes in the specified set.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "No state counts the shapes in the specified set.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_shapes_are_balls",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when each member of the same identified exhibited signal set on this vessel is a ball. Model state does not record shape geometry.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "No state characterizes the specified shapes as balls.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "No state characterizes the specified shapes as balls.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_shapes_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the shapes in the same identified exhibited signal set are arranged in a vertical line on this vessel. Model state does not describe their relative positions.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "No state describes the vertical alignment of the specified shapes.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "No state describes the vertical alignment of the specified shapes.",
+          "candidates": []
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_shapes": "specified_shapes"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "deferred_observations": [],
+  "scenario": null,
+  "refinement_guard_status": {},
+  "binding_unresolved": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_similar_to_balls",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_best_visibility",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion."
+    }
+  ],
+  "source_sha256": "64d46b27ba813aa005c0e5ce17a1bc8e655284d7496e9ca665e114ecf1e3351a",
+  "model_sha256": "64d46b27ba813aa005c0e5ce17a1bc8e655284d7496e9ca665e114ecf1e3351a",
+  "byte_identical": true,
+  "property_generated": false,
+  "verification": "not_run",
+  "usage": {
+    "provider": "external_response",
+    "invocations": 0,
+    "input_tokens": null,
+    "output_tokens": null
+  }
+}

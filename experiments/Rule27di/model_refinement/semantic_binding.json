@@ -1,0 +1,654 @@
+{
+  "status": "partial",
+  "rule_id": "Rule27di",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08",
+        "stmt09",
+        "stmt10",
+        "stmt11",
+        "stmt12",
+        "stmt13",
+        "stmt14",
+        "stmt15",
+        "stmt16",
+        "stmt17"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship represents the vessel participant with both represented vessel instances.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_dredging",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_engaged_in_dredging"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The vessel is engaged in dredging.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/1"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/46"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt02",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_underwater_operations",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_engaged_in_underwater_operations"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The vessel is engaged in underwater operations.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/2"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/47"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt03",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "restricted_ability_to_manoeuvre",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_restricted_manoeuvring"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The vessel is restricted in her ability to manoeuvre.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/3"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/48"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt04",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "obstruction_exists",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_exists"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: An obstruction exists.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/5"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/49"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt06",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_exhibited",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_lights_exhibited"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The vessel exhibits the specified lights.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/7"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/50"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt08",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "lights": "lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_light_count",
+      "statement_ids": [
+        "stmt09"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_light_count"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external integer counts the objects in the specified signal set.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/8"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/51"
+        }
+      ],
+      "limitations": [],
+      "object_slots": {
+        "lights": "lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_all_round",
+      "statement_ids": [
+        "stmt10"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_lights_all_round"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The specified lights are all-round.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/9"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/52"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt10",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "lights": "lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_lights_red",
+      "statement_ids": [
+        "stmt11"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_lights_red"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The specified lights are red.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/10"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/53"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt11",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "lights": "lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_lights_vertical",
+      "statement_ids": [
+        "stmt12"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_lights_vertical"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The specified lights are arranged in a vertical line.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/11"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/54"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt12",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "lights": "lights"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shapes_exhibited",
+      "statement_ids": [
+        "stmt13"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_shapes_exhibited"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The vessel exhibits the specified shapes.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/12"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/55"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt13",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "shapes": "shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shape_count",
+      "statement_ids": [
+        "stmt14"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_shape_count"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external integer counts the objects in the specified signal set.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/13"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/56"
+        }
+      ],
+      "limitations": [],
+      "object_slots": {
+        "shapes": "shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_balls",
+      "statement_ids": [
+        "stmt15"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_shapes_are_balls"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The specified shapes are balls.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/14"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/57"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt15",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "shapes": "shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "balls_shapes_vertical",
+      "statement_ids": [
+        "stmt16"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_obstruction_shapes_vertical"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The specified shapes are arranged in a vertical line.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/15"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/58"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt16",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "shapes": "shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "red_signal_indicates_required_side",
+      "statement_ids": [
+        "stmt17"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_signals_indicate_obstruction_side"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when the exact modeled predicate holds: The exhibited signals indicate the side on which the obstruction exists.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/16"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/59"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt17",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "indicated_side": "indicated_side"
+      }
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "exhibit_referenced_rule_27_b_signals",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory."
+    }
+  ],
+  "definition_bindings": [],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "summary": "The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory.",
+      "candidates": [
+        {
+          "field": "signal_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        },
+        {
+          "field": "allround_light",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/43",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        },
+        {
+          "field": "allround_light_on",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/44",
+          "reason": "This flag is for a generic light category and does not establish the referenced set of lights and shapes."
+        },
+        {
+          "field": "input_obstruction_lights_exhibited",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/50",
+          "reason": "The external observation is validated for this other predicate: The vessel exhibits the specified lights. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_lights_all_round",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/52",
+          "reason": "The external observation is validated for this other predicate: The specified lights are all-round. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_lights_red",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/53",
+          "reason": "The external observation is validated for this other predicate: The specified lights are red. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_lights_vertical",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/54",
+          "reason": "The external observation is validated for this other predicate: The specified lights are arranged in a vertical line. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_shapes_exhibited",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/55",
+          "reason": "The external observation is validated for this other predicate: The vessel exhibits the specified shapes. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_shapes_are_balls",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/57",
+          "reason": "The external observation is validated for this other predicate: The specified shapes are balls. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_obstruction_shapes_vertical",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/58",
+          "reason": "The external observation is validated for this other predicate: The specified shapes are arranged in a vertical line. Its declaration provides no evidence for the remaining requirement."
+        },
+        {
+          "field": "input_signals_indicate_obstruction_side",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/59",
+          "reason": "The external observation is validated for this other predicate: The exhibited signals indicate the side on which the obstruction exists. Its declaration provides no evidence for the remaining requirement."
+        }
+      ]
+    }
+  ]
+}

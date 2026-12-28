@@ -1,0 +1,193 @@
+{
+  "status": "partial",
+  "rule_id": "Rule27aii",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "The Ship class and both of its instances represent the vessel participant.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "not_under_command",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "reason": "The inventory does not expose not-under-command status."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_exhibited",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "reason": "No state records active exhibition of the specified shapes."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shape_count",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "reason": "No state counts the shapes in the specified set."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_are_balls",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "reason": "No state characterizes the specified shapes as balls."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_similar_to_balls",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_vertically_aligned",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "reason": "No state describes the vertical alignment of the specified shapes."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_best_visibility",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion."
+    }
+  ],
+  "definition_bindings": [],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt01",
+      "entity": "vessel",
+      "summary": "The inventory does not expose not-under-command status.",
+      "candidates": [
+        {
+          "field": "isWaiting",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/10",
+          "reason": "Records waiting state, which does not establish inability to manoeuvre."
+        },
+        {
+          "field": "engine_on",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/31",
+          "reason": "Records engine activation, which does not establish not-under-command status."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt03",
+      "entity": "vessel",
+      "summary": "No state records active exhibition of the specified shapes.",
+      "candidates": [
+        {
+          "field": "signal_light",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/41",
+          "reason": "Records a light signal rather than physical shape display."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt04",
+      "entity": "vessel",
+      "summary": "No state counts the shapes in the specified set.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt05",
+      "entity": "vessel",
+      "summary": "No state characterizes the specified shapes as balls.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "summary": "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt07",
+      "entity": "vessel",
+      "summary": "No state describes the vertical alignment of the specified shapes.",
+      "candidates": []
+    },
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "summary": "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion.",
+      "candidates": [
+        {
+          "field": "vis_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/27",
+          "reason": "Records general visibility range rather than the placement of shape signals."
+        },
+        {
+          "field": "restricted_visibility",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/28",
+          "reason": "Records restricted visibility conditions rather than the placement of shape signals."
+        }
+      ]
+    }
+  ]
+}

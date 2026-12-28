@@ -1,0 +1,100 @@
+{
+  "property_content": "// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.\n// Qualifiers and assumptions require review in report.json; no compliance claim.\n// Provisional Property. External state requires Verification inputs.\nproperty {\n  define {\n    ap_s1_input_obstruction_lights_exhibited = (s1.input_obstruction_lights_exhibited == true);\n    ap_s1_input_obstruction_light_count = (s1.input_obstruction_light_count == 2);\n    ap_s1_input_obstruction_lights_all_round = (s1.input_obstruction_lights_all_round == true);\n    ap_s1_input_obstruction_lights_red = (s1.input_obstruction_lights_red == true);\n    ap_s1_input_obstruction_lights_vertical = (s1.input_obstruction_lights_vertical == true);\n    ap_s1_input_obstruction_shapes_exhibited = (s1.input_obstruction_shapes_exhibited == true);\n    ap_s1_input_obstruction_shape_count = (s1.input_obstruction_shape_count == 2);\n    ap_s1_input_obstruction_shapes_are_balls = (s1.input_obstruction_shapes_are_balls == true);\n    ap_s1_input_obstruction_shapes_vertical = (s1.input_obstruction_shapes_vertical == true);\n    ap_s1_input_signals_indicate_obstruction_side = (s1.input_signals_indicate_obstruction_side == true);\n    ap_s1_input_engaged_in_dredging = (s1.input_engaged_in_dredging == true);\n    ap_s1_input_engaged_in_underwater_operations = (s1.input_engaged_in_underwater_operations == true);\n    ap_s1_input_restricted_manoeuvring = (s1.input_restricted_manoeuvring == true);\n    ap_s1_input_obstruction_exists = (s1.input_obstruction_exists == true);\n    ap_s2_input_obstruction_lights_exhibited = (s2.input_obstruction_lights_exhibited == true);\n    ap_s2_input_obstruction_light_count = (s2.input_obstruction_light_count == 2);\n    ap_s2_input_obstruction_lights_all_round = (s2.input_obstruction_lights_all_round == true);\n    ap_s2_input_obstruction_lights_red = (s2.input_obstruction_lights_red == true);\n    ap_s2_input_obstruction_lights_vertical = (s2.input_obstruction_lights_vertical == true);\n    ap_s2_input_obstruction_shapes_exhibited = (s2.input_obstruction_shapes_exhibited == true);\n    ap_s2_input_obstruction_shape_count = (s2.input_obstruction_shape_count == 2);\n    ap_s2_input_obstruction_shapes_are_balls = (s2.input_obstruction_shapes_are_balls == true);\n    ap_s2_input_obstruction_shapes_vertical = (s2.input_obstruction_shapes_vertical == true);\n    ap_s2_input_signals_indicate_obstruction_side = (s2.input_signals_indicate_obstruction_side == true);\n    ap_s2_input_engaged_in_dredging = (s2.input_engaged_in_dredging == true);\n    ap_s2_input_engaged_in_underwater_operations = (s2.input_engaged_in_underwater_operations == true);\n    ap_s2_input_restricted_manoeuvring = (s2.input_restricted_manoeuvring == true);\n    ap_s2_input_obstruction_exists = (s2.input_obstruction_exists == true);\n  }\n  Assertion {\n    stmt07_vessel_s1: !((ap_s1_input_engaged_in_dredging || ap_s1_input_engaged_in_underwater_operations) && ap_s1_input_restricted_manoeuvring && ap_s1_input_obstruction_exists) || (((ap_s1_input_obstruction_lights_exhibited && ap_s1_input_obstruction_light_count && ap_s1_input_obstruction_lights_all_round && ap_s1_input_obstruction_lights_red && ap_s1_input_obstruction_lights_vertical) || (ap_s1_input_obstruction_shapes_exhibited && ap_s1_input_obstruction_shape_count && ap_s1_input_obstruction_shapes_are_balls && ap_s1_input_obstruction_shapes_vertical)) && ap_s1_input_signals_indicate_obstruction_side);\n    stmt07_vessel_s2: !((ap_s2_input_engaged_in_dredging || ap_s2_input_engaged_in_underwater_operations) && ap_s2_input_restricted_manoeuvring && ap_s2_input_obstruction_exists) || (((ap_s2_input_obstruction_lights_exhibited && ap_s2_input_obstruction_light_count && ap_s2_input_obstruction_lights_all_round && ap_s2_input_obstruction_lights_red && ap_s2_input_obstruction_lights_vertical) || (ap_s2_input_obstruction_shapes_exhibited && ap_s2_input_obstruction_shape_count && ap_s2_input_obstruction_shapes_are_balls && ap_s2_input_obstruction_shapes_vertical)) && ap_s2_input_signals_indicate_obstruction_side);\n  }\n}\n",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "Uses the disjunction of dredging and underwater operations as an applicability guard."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "context",
+      "reason": "The deferred dredging observation is one branch of the applicability guard."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "context",
+      "reason": "The deferred underwater-operations observation is the other branch of the applicability guard."
+    },
+    {
+      "statement_id": "stmt04",
+      "disposition": "context",
+      "reason": "The deferred restricted-manoeuvring observation limits applicability."
+    },
+    {
+      "statement_id": "stmt05",
+      "disposition": "unresolved",
+      "reason": "No supported scalar comparison. Missing accepted concept or entity binding. The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory."
+    },
+    {
+      "statement_id": "stmt06",
+      "disposition": "context",
+      "reason": "The deferred obstruction observation limits applicability."
+    },
+    {
+      "statement_id": "stmt07",
+      "disposition": "generated",
+      "reason": "The provisional symbolic check requires a complete red-light or ball-shape branch and an obstruction-side indication for each vessel when the operations, manoeuvring restriction, and obstruction guards apply. External observations are required."
+    },
+    {
+      "statement_id": "stmt08",
+      "disposition": "context",
+      "reason": "Uses the exhibition observation for the identified obstruction-side light set."
+    },
+    {
+      "statement_id": "stmt09",
+      "disposition": "context",
+      "reason": "Tests the light count of that set for exactly two."
+    },
+    {
+      "statement_id": "stmt10",
+      "disposition": "context",
+      "reason": "Uses the all-round coverage observation for those lights."
+    },
+    {
+      "statement_id": "stmt11",
+      "disposition": "context",
+      "reason": "Uses the red-color observation for those lights."
+    },
+    {
+      "statement_id": "stmt12",
+      "disposition": "context",
+      "reason": "Uses the vertical alignment observation for those lights."
+    },
+    {
+      "statement_id": "stmt13",
+      "disposition": "context",
+      "reason": "Uses the exhibition observation for the identified obstruction-side shape set."
+    },
+    {
+      "statement_id": "stmt14",
+      "disposition": "context",
+      "reason": "Tests the shape count of that set for exactly two."
+    },
+    {
+      "statement_id": "stmt15",
+      "disposition": "context",
+      "reason": "Uses the observation that the specified shapes are balls."
+    },
+    {
+      "statement_id": "stmt16",
+      "disposition": "context",
+      "reason": "Uses the vertical alignment observation for those shapes."
+    },
+    {
+      "statement_id": "stmt17",
+      "disposition": "context",
+      "reason": "Uses the deferred observation that the exhibited signals indicate the obstruction side in the same vessel-relative frame."
+    }
+  ],
+  "unresolved": [
+    "stmt05: The referenced Rule 27(b) signal requirements are not independently grounded in the supplied inventory.",
+    "Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "Equivalence to side_light, side_light_on, signal_light remains unresolved. Verification requirement for input_signals_indicate_obstruction_side: Identify the exhibited lights or shapes for this vessel, establish the side they indicate, and compare it with the observed obstruction side using the same vessel-relative reference frame.",
+    "Prerequisite stmt06: Equivalence to obstacles, front_obstacle remains unresolved. Verification requirement for input_obstruction_exists: Identify the obstruction relevant to the vessel\u2019s dredging or underwater operations and observe whether it exists in the case.",
+    "Compound leaf stmt17: Equivalence to side_light, side_light_on, signal_light remains unresolved. Verification requirement for input_signals_indicate_obstruction_side: Identify the exhibited lights or shapes for this vessel, establish the side they indicate, and compare it with the observed obstruction side using the same vessel-relative reference frame.",
+    "The supplied packet does not resolve the cross-rule references to Rule 27(b)(i), Rule 27(b)(ii), Rule 27(b)(iii).",
+    "External observations have unspecified values and updates in the draft model."
+  ]
+}

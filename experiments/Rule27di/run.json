@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "rule": "Rule27di",
+  "stages": {
+    "colreg_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "inputs/colreg/definitions/links.json": "018130c7b06fce725c14c1fddeb54adad876db8d4692021d10ddaabd9caab93a",
+          "agents/colreg_extractor.md": "1c3e2189077a136d69bc50e15283c6ee75dee1ec11130635181f1f05e77c10f9",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "output/work/Rule27di/coordinator/agent-response.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23"
+        },
+        "started_at": "2026-12-28T07:29:48.387374+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "inputs/colreg/definitions/links.json": "018130c7b06fce725c14c1fddeb54adad876db8d4692021d10ddaabd9caab93a",
+          "agents/colreg_extractor.md": "1c3e2189077a136d69bc50e15283c6ee75dee1ec11130635181f1f05e77c10f9",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638"
+        },
+        "artifacts": {
+          "colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23"
+        },
+        "provenance": {
+          "execution": "coordinator_agent_response"
+        }
+      }
+    },
+    "rebeca_extraction": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1"
+        },
+        "started_at": "2026-12-28T07:29:48.400162+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1"
+        },
+        "artifacts": {
+          "rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "binding": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024",
+          "schemas/semantic-binding.schema.json": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "output/work/Rule27di/coordinator/agent-response.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96"
+        },
+        "started_at": "2026-12-28T07:32:04.087826+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/semantic_binding_agent.md": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024",
+          "schemas/semantic-binding.schema.json": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638"
+        },
+        "artifacts": {
+          "semantic_binding.usage.json": "41e3cde945e3f8802f3341b6480356f82c5864958b68e2f2b9522756281cb416",
+          "semantic_binding.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "synthesis": {
+      "status": "current",
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/rebeca_extraction.json": "f6971aa95af2e8875ec2a1e0f003b0761fda7654e8562cd68482687d373c43f4",
+          "experiments/Rule27di/model_refinement/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "agents/synthesis_agent.md": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/synthesis/synthesis.py": "e123f01c0dad03204af39d1ba04677c95929ff6a40a89101cd5fd85fd8f6ec3e",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "scripts/synthesis/atomic_property.py": "6ecee83ce96e875e70decab5c7d6c57b7d8ca685ca1cc8248e7310e3871074ff",
+          "output/work/Rule27di/coordinator/agent-response.json": "70b0378e04d1f87fa20f4f7e970da45b60ccb36078b826197b96f5b317c1b443"
+        },
+        "started_at": "2026-12-28T07:34:02.825400+00:00"
+      },
+      "last_success": {
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/rebeca_extraction.json": "f6971aa95af2e8875ec2a1e0f003b0761fda7654e8562cd68482687d373c43f4",
+          "experiments/Rule27di/model_refinement/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "agents/synthesis_agent.md": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e",
+          "schemas/synthesis.schema.json": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/synthesis/synthesis.py": "e123f01c0dad03204af39d1ba04677c95929ff6a40a89101cd5fd85fd8f6ec3e",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "scripts/synthesis/atomic_property.py": "6ecee83ce96e875e70decab5c7d6c57b7d8ca685ca1cc8248e7310e3871074ff"
+        },
+        "artifacts": {
+          "synthesis/patches.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "synthesis/usage.json": "949bc4057545ceb4f6739f42fc7b8d88dd1257b03e3a8a71c355d2c639c58b77",
+          "synthesis/model.property": "1d1a96fd05eb6323640ab6b7c348cac611e53e0c39d271f9f0ff7789c0d72b64",
+          "synthesis/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "synthesis/model.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "synthesis/response.json": "70b0378e04d1f87fa20f4f7e970da45b60ccb36078b826197b96f5b317c1b443",
+          "synthesis/report.json": "e12d20adf40e698a3bef184e0e30dcd6aafc1356aafd79d02a5a31f47a9a2b0b",
+          "synthesis/request.json": "ef1faab716743d209f0a1f5a5f623d38a349899562793673a44d5a63f9d0fe9a"
+        },
+        "provenance": {
+          "execution": "existing_runner"
+        }
+      }
+    },
+    "verification": {
+      "status": "missing"
+    },
+    "rebeca_understanding": {
+      "last_attempt": {
+        "status": "failed",
+        "inputs": {
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "experiments/Rule27di/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "agents/rebeca_understanding_agent.md": "b3d1fdb6655783f2d9e16ccec54fbd2ea854735bca80f2b1676d30d63ab6a629",
+          "schemas/rebeca-understanding-patch.schema.json": "6e500541bd84a614555f10c9ffef1f4d2a8ead10a9c1fe0265b6c79666f69d1f",
+          "scripts/extraction/rebeca_understanding.py": "098d05bc399dfa6779e66eef55f532aab746d3d92078f7c4b4ede6b52b45126e",
+          "scripts/extraction/rebeca_enrichment_merge.py": "2393bc7aa2250e0d84d81970588a6450b49a16a135258510f1821dccf01af009",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "output/work/Rule27di/coordinator/agent-response.json": "69a89cbf39f5fdb302cd19ca87138eed3c2051c0d92b5bf3ec916231efd9d1ed"
+        },
+        "started_at": "2026-12-28T07:31:17.109006+00:00",
+        "error": "{'description': 'The generic light indicators do not encode color, multiplicity, vertical placement, or an indicated side.', 'evidence': [{'line': 129, 'quote': 'boolean signal_light;'}, {'line': 132, 'quote': 'boolean allround_light;'}, {'line': 133, 'quote': 'boolean allround_light_on;'}]} is not of type 'string'\n\nFailed validating 'type' in schema['properties']['limitations']['items']:\n    {'type': 'string', 'minLength': 1, 'maxLength': 240}\n\nOn instance['limitations'][0]:\n    {'description': 'The generic light indicators do not encode color, '\n                    'multiplicity, vertical placement, or an indicated '\n                    'side.',\n     'evidence': [{'line': 129, 'quote': 'boolean signal_light;'},\n                  {'line': 132, 'quote': 'boolean allround_light;'},\n                  {'line': 133, 'quote': 'boolean allround_light_on;'}]}"
+      },
+      "status": "missing"
+    },
+    "model_refinement": {
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/semantic_binding.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96",
+          "experiments/Rule27di/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "agents/synthesis_agent.md": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e",
+          "schemas/model-refinement.schema.json": "7a8a374b2f6f3029159d0d5ab884f8083866db5e68733d8ba3fec9130a40f7d2",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "scripts/synthesis/apply_model_patches.py": "110cca5ac62e5f5c7afabd33d1b831b19d5da424e8c80e0d7ca246252ff6e230",
+          "output/work/Rule27di/coordinator/agent-response.json": "33318d497cf1ac894cba2fcefe278f8f9fbbd7a02a8041d83bba3224dc0b8b5e"
+        },
+        "started_at": "2026-12-28T07:32:55.119930+00:00"
+      },
+      "status": "current",
+      "last_success": {
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/semantic_binding.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96",
+          "experiments/Rule27di/rebeca_extraction.json": "12a8d2e36d3132fe4ae66531684a6077a579684298b7a3cd63a9dd3640274d7a",
+          "inputs/rebeca/original_model.rebeca": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+          "agents/synthesis_agent.md": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e",
+          "schemas/model-refinement.schema.json": "7a8a374b2f6f3029159d0d5ab884f8083866db5e68733d8ba3fec9130a40f7d2",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "scripts/synthesis/apply_model_patches.py": "110cca5ac62e5f5c7afabd33d1b831b19d5da424e8c80e0d7ca246252ff6e230"
+        },
+        "artifacts": {
+          "model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "model_refinement/response.json": "33318d497cf1ac894cba2fcefe278f8f9fbbd7a02a8041d83bba3224dc0b8b5e",
+          "model_refinement/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "model_refinement/rebeca_extraction.json": "f6971aa95af2e8875ec2a1e0f003b0761fda7654e8562cd68482687d373c43f4",
+          "model_refinement/model.diff": "0065d4627a4e4f54f114add23ffc1107354101c8e0a2c4a6fd2774681340028d"
+        },
+        "provenance": {
+          "execution": "validated_observation_refinement"
+        }
+      }
+    },
+    "rebinding": {
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/model_refinement/rebeca_extraction.json": "f6971aa95af2e8875ec2a1e0f003b0761fda7654e8562cd68482687d373c43f4",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "experiments/Rule27di/semantic_binding.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96",
+          "agents/semantic_binding_agent.md": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024",
+          "schemas/semantic-binding.schema.json": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "output/work/Rule27di/coordinator/agent-response.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751"
+        },
+        "started_at": "2026-12-28T07:33:31.731664+00:00"
+      },
+      "status": "current",
+      "last_success": {
+        "inputs": {
+          "experiments/Rule27di/colreg_extraction.json": "c0b233de2b851a88eac38ca7a3a1f3e7688be16f04fd49bd61f2197107e93e23",
+          "experiments/Rule27di/model_refinement/rebeca_extraction.json": "f6971aa95af2e8875ec2a1e0f003b0761fda7654e8562cd68482687d373c43f4",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "experiments/Rule27di/semantic_binding.json": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96",
+          "agents/semantic_binding_agent.md": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024",
+          "schemas/semantic-binding.schema.json": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3",
+          "scripts/binding/semantic_binding.py": "43dc2ee4934eb1c20d837646fe928d33218098124439c713bb4bf302914c2468",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "schemas/colreg-extractor.schema.json": "49e6522980c14a78f70da42980ee0c22f9027f0196e6c210b23fba6177d5f3d2",
+          "scripts/extraction/colreg_contract.py": "525f5dffd1dcb8f350eec3c254b6b393a634c117c1cf42770d2d4bee3e54c350",
+          "scripts/extraction/shared_definitions.py": "9c662a9377f50e93cc6f9bc53787de6e4d63efe753e1e93bacd8a315066d0638",
+          "scripts/synthesis/observation_refinement.py": "d55ff5d400635fe608c32bf2237cc078f2bdf2ffa82cb653dc8b14137b57b56b",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "schemas/rebeca_extraction.schema.json": "5e5b7ad37a8d0497936d42d0f442a0f8d6f6f5aed7e64f2547775eb33de32f28",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118"
+        },
+        "artifacts": {
+          "model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751"
+        },
+        "provenance": {
+          "execution": "validated_observation_refinement"
+        }
+      }
+    },
+    "verification_planning": {
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "experiments/Rule27di/synthesis/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/synthesis/model.property": "1d1a96fd05eb6323640ab6b7c348cac611e53e0c39d271f9f0ff7789c0d72b64",
+          "experiments/Rule27di/synthesis/report.json": "e12d20adf40e698a3bef184e0e30dcd6aafc1356aafd79d02a5a31f47a9a2b0b",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "agents/verification_agent.md": "b8a661e04ccf833bf116832a1c24b1667178af332161dc2ec1da3e4e8c923f67",
+          "schemas/verification-scenarios.schema.json": "5c774a36f4c7a490a2d82b1e43d30d2837fd81e20f017d47662dbb170892c9c6",
+          "verification/static_scenarios.py": "e01e8271c3fe4babfd2294d996a785d0eb770eb8e2271bcc1c04f04e508bc037",
+          "verification/verify_gate.py": "896ed58a334d768dd4e802d041e91cd7cb656c82cca1599fa68e92b1a221718a",
+          "verification/run_rmc.py": "39fe90e6e8a69a30fd03df3199ada6c31209bf3161217424e04b82de2bc21929",
+          "verification/rmc_result_parser.py": "e08b8b83243147a1951a60229087f9c6b5074a017293fbff7d8a2f1156f50c70",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1",
+          "output/work/Rule27di/coordinator/agent-response.json": "e7d4a2873a92151f9e8d3ae86f090756fb04135f773c74f1953f15d0aecd944e"
+        },
+        "started_at": "2026-12-28T07:34:29.046802+00:00"
+      },
+      "status": "current",
+      "last_success": {
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "experiments/Rule27di/synthesis/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/synthesis/model.property": "1d1a96fd05eb6323640ab6b7c348cac611e53e0c39d271f9f0ff7789c0d72b64",
+          "experiments/Rule27di/synthesis/report.json": "e12d20adf40e698a3bef184e0e30dcd6aafc1356aafd79d02a5a31f47a9a2b0b",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "agents/verification_agent.md": "b8a661e04ccf833bf116832a1c24b1667178af332161dc2ec1da3e4e8c923f67",
+          "schemas/verification-scenarios.schema.json": "5c774a36f4c7a490a2d82b1e43d30d2837fd81e20f017d47662dbb170892c9c6",
+          "verification/static_scenarios.py": "e01e8271c3fe4babfd2294d996a785d0eb770eb8e2271bcc1c04f04e508bc037",
+          "verification/verify_gate.py": "896ed58a334d768dd4e802d041e91cd7cb656c82cca1599fa68e92b1a221718a",
+          "verification/run_rmc.py": "39fe90e6e8a69a30fd03df3199ada6c31209bf3161217424e04b82de2bc21929",
+          "verification/rmc_result_parser.py": "e08b8b83243147a1951a60229087f9c6b5074a017293fbff7d8a2f1156f50c70",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1"
+        },
+        "artifacts": {
+          "scenario_verification_plan.json": "e7d4a2873a92151f9e8d3ae86f090756fb04135f773c74f1953f15d0aecd944e"
+        },
+        "provenance": {
+          "execution": "validated_static_scenario_plan",
+          "unit_assumption_config": null
+        }
+      }
+    },
+    "scenario_verification": {
+      "last_attempt": {
+        "status": "completed",
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "experiments/Rule27di/synthesis/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/synthesis/model.property": "1d1a96fd05eb6323640ab6b7c348cac611e53e0c39d271f9f0ff7789c0d72b64",
+          "experiments/Rule27di/synthesis/report.json": "e12d20adf40e698a3bef184e0e30dcd6aafc1356aafd79d02a5a31f47a9a2b0b",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "experiments/Rule27di/scenario_verification_plan.json": "e7d4a2873a92151f9e8d3ae86f090756fb04135f773c74f1953f15d0aecd944e",
+          "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e",
+          "verification/rmc/configs/rmc_timing_fixed.json": "c396f67f84926bd876469c7b07d53de149a111bbeab82d808f902bfc626087e4",
+          "verification/static_scenarios.py": "e01e8271c3fe4babfd2294d996a785d0eb770eb8e2271bcc1c04f04e508bc037",
+          "verification/verify_gate.py": "896ed58a334d768dd4e802d041e91cd7cb656c82cca1599fa68e92b1a221718a",
+          "verification/run_rmc.py": "39fe90e6e8a69a30fd03df3199ada6c31209bf3161217424e04b82de2bc21929",
+          "verification/rmc_result_parser.py": "e08b8b83243147a1951a60229087f9c6b5074a017293fbff7d8a2f1156f50c70",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1"
+        },
+        "started_at": "2026-12-28T07:34:29.741004+00:00"
+      },
+      "status": "current",
+      "last_success": {
+        "inputs": {
+          "inputs/colreg/G1/Rule27/27_d_i.txt": "fc02fe8b2900d0927d65d5bf998ad74c85f4eb6dae0203e14524d5e2e2828c83",
+          "experiments/Rule27di/synthesis/model.rebeca": "67080df34aa6edc12e3f4f86d84110e0030964054aa838065642b42d95eddc87",
+          "experiments/Rule27di/synthesis/model.property": "1d1a96fd05eb6323640ab6b7c348cac611e53e0c39d271f9f0ff7789c0d72b64",
+          "experiments/Rule27di/synthesis/report.json": "e12d20adf40e698a3bef184e0e30dcd6aafc1356aafd79d02a5a31f47a9a2b0b",
+          "experiments/Rule27di/model_refinement/semantic_binding.json": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751",
+          "experiments/Rule27di/model_refinement/report.json": "e30354ddfec5c77c4267f3a07f6b6c617c2b38f6753c810ae79a0d194381eece",
+          "experiments/Rule27di/scenario_verification_plan.json": "e7d4a2873a92151f9e8d3ae86f090756fb04135f773c74f1953f15d0aecd944e",
+          "output/toolchains/rmc-2.14-colreg-timing.1/rmc-2.14-colreg-timing.1.jar": "9aab24c776dad1b869b5b4770748980870cf1b583f7aa7cb4daa86579ebcee0e",
+          "verification/rmc/configs/rmc_timing_fixed.json": "c396f67f84926bd876469c7b07d53de149a111bbeab82d808f902bfc626087e4",
+          "verification/static_scenarios.py": "e01e8271c3fe4babfd2294d996a785d0eb770eb8e2271bcc1c04f04e508bc037",
+          "verification/verify_gate.py": "896ed58a334d768dd4e802d041e91cd7cb656c82cca1599fa68e92b1a221718a",
+          "verification/run_rmc.py": "39fe90e6e8a69a30fd03df3199ada6c31209bf3161217424e04b82de2bc21929",
+          "verification/rmc_result_parser.py": "e08b8b83243147a1951a60229087f9c6b5074a017293fbff7d8a2f1156f50c70",
+          "scripts/extraction/rebeca_extractor.py": "f7b39b40cf920934ad073b29bf598aaaf4a9a943014b95d3573bbdd390c519c6",
+          "scripts/synthesis/refinement.py": "a663ee4a19f894dad72fdf75a798e44b9c2cfb5b26606c89f22be83363ed6814",
+          "verification/utils.py": "36f8fba41f04668752ba4397543bfc114857bc3000585e905cffe6e5ceb15118",
+          "scripts/binding/units.py": "2499f5b1454b1a942dc41fc45f8ac2539228c09a91c76518d196099b753d7ad1"
+        },
+        "artifacts": {
+          "scenario_verification/summary.json": "373272869c272e15094d15c97971bf0d2516a40064ffc8f0ac42014be140f9e2"
+        },
+        "provenance": {
+          "execution": "static_scenarios_existing_verification_gate",
+          "checker_timeouts": {
+            "baseline_seconds": 120,
+            "retry_seconds": 300
+          },
+          "unit_assumption_config": null
+        }
+      }
+    }
+  }
+}

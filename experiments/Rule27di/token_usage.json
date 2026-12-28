@@ -1,0 +1,948 @@
+{
+  "schema_version": "1.0",
+  "scope": "pipeline_execution",
+  "run_id": "ead785cf07424612a873b5bba8b54751",
+  "started_utc": "2026-12-28T07:30:31.505380+00:00",
+  "duration_seconds": 238.971,
+  "components": {
+    "coordinator": {
+      "agent": "colreg_to_rebeca",
+      "actual": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null,
+        "model": null,
+        "duration_seconds": null,
+        "source": "unavailable",
+        "coverage": "unavailable",
+        "evidence_ids": []
+      },
+      "estimated_observable": {
+        "input_tokens": 49174,
+        "output_tokens": 435,
+        "total_tokens": 49609,
+        "batches": [
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 1040,
+            "output_tokens": null,
+            "total_tokens": null,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "coordinator_instructions",
+                "tokens": 1040,
+                "sha256": "9c6d7cb93f9737dd628776ddf0e3b2cef7e92550c3bb71d3c2f9e91acd3506fe"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 266,
+            "output_tokens": 81,
+            "total_tokens": 347,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 266,
+                "sha256": "1919690271cede53d3394b11db6168fa9cc7d4dbe0b4911bead723b3b29235af"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 81,
+                "sha256": "00f135883ee08bf03856004fb83187ce3346cd4a9a61a15935fa0a635a7a418e"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 4712,
+            "output_tokens": 71,
+            "total_tokens": 4783,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 213,
+                "sha256": "685a2292d4cb1ebeb00ae9f330352b1d7b8a206529e1ece31c804cc159a060d3"
+              },
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 4499,
+                "sha256": "4efd2612e1ffd3629f702beb4c4001ec59dc2e83d6d483c59568488928aeb692"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 71,
+                "sha256": "8707471ead25f412deb2935c0ac5f39011e2b549eb309d6eb042f4f17a4c38a9"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 10648,
+            "output_tokens": 72,
+            "total_tokens": 10720,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 217,
+                "sha256": "b7068a9256832bdd11e6acaeedb07a3ab9c2bf25295a485d06f40bbbdba7c210"
+              },
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 10431,
+                "sha256": "cd22bcf8c7848f8575a19ad84b221d8a0fe76f5278aa9351a221e941104b6874"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "f071856faffe13e84d3adf6b9b3c3f600455b8f7974e106a69c1189e6f3ef33d"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 11341,
+            "output_tokens": 67,
+            "total_tokens": 11408,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 205,
+                "sha256": "d29e3796eacc3e16a6bc1cf8836a983ad1c8cf25f184250299d39e40621f3167"
+              },
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 11136,
+                "sha256": "f7c1f5993605c8b4c25dd9fb7b8750c88fd07b3d51ce84d26c958028ac182ed1"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 67,
+                "sha256": "6700d68d8de7f571714825e6d3e8d2dfee9dc097fa59b7b72d375abce0eb3069"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 11069,
+            "output_tokens": 72,
+            "total_tokens": 11141,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 217,
+                "sha256": "92f18b98436d0e08b6f8d97d6dda28ba3e46045b5efb865a2dd700bf13e6d1d4"
+              },
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 10852,
+                "sha256": "03c23de4246704a697716ffab45517166e778b6261db597dfe94fbee76e43e6c"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "cfa130e17d825926a99102eb2abc9faeb086cd32ad974c34c4dd1ecf79d2e667"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 10098,
+            "output_tokens": 72,
+            "total_tokens": 10170,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_result",
+                "tokens": 216,
+                "sha256": "fa393baa9f3d346cf632a6215576699cf65b3f50d1485ab68b7e7a423f6b8b31"
+              },
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 9882,
+                "sha256": "182f09a2a0de0b05e501b1c4b1380f7492f224d50d6d29985cb7c1d88fabfa70"
+              },
+              {
+                "direction": "output",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "792d3aac9208d373d50147f52af075140109c8ca04dfcd4612facc9453a458bf"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          }
+        ],
+        "source": "tokenizer_observable_text"
+      },
+      "estimate_scope": "reconstructed_handoffs"
+    },
+    "colreg_extraction": {
+      "agent": "colreg_extractor",
+      "status": "reused",
+      "checkpoint_responses": 0,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0
+      },
+      "estimated_observable": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "passes": []
+    },
+    "rebeca_understanding": {
+      "agent": "rebeca_understanding_agent",
+      "status": "fallback",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 30126,
+        "output_tokens": 947,
+        "total_tokens": 31073
+      },
+      "passes": [
+        {
+          "stage": "rebeca_understanding",
+          "checkpoint_id": "894000621c874338a97925be65bce841",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 44.429,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 30126,
+            "output_tokens": 947,
+            "total_tokens": 31073,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 27909,
+                "sha256": "6394c759190894ced9591200f8ff249d565040f53bb7ff5933711bb614cc0772"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 607,
+                "sha256": "b3d1fdb6655783f2d9e16ccec54fbd2ea854735bca80f2b1676d30d63ab6a629"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 1529,
+                "sha256": "6e500541bd84a614555f10c9ffef1f4d2a8ead10a9c1fe0265b6c79666f69d1f"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 81,
+                "sha256": "00f135883ee08bf03856004fb83187ce3346cd4a9a61a15935fa0a635a7a418e"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 947,
+                "sha256": "69a89cbf39f5fdb302cd19ca87138eed3c2051c0d92b5bf3ec916231efd9d1ed"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "binding": {
+      "agent": "semantic_binding_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 8944,
+        "output_tokens": 3350,
+        "total_tokens": 12294
+      },
+      "passes": [
+        {
+          "stage": "binding",
+          "checkpoint_id": "d494ec79941c45ed9ffaf817b4f44bf5",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 46.891,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 8944,
+            "output_tokens": 3350,
+            "total_tokens": 12294,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 4499,
+                "sha256": "4efd2612e1ffd3629f702beb4c4001ec59dc2e83d6d483c59568488928aeb692"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 2546,
+                "sha256": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 1828,
+                "sha256": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 71,
+                "sha256": "8707471ead25f412deb2935c0ac5f39011e2b549eb309d6eb042f4f17a4c38a9"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 3350,
+                "sha256": "dc995c48856d89b0c06f04d76e916b2e74a0a82eca90ea721d7d6244e7fbac96"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "synthesis": {
+      "agent": "synthesis_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 13880,
+        "output_tokens": 2089,
+        "total_tokens": 15969
+      },
+      "passes": [
+        {
+          "stage": "synthesis",
+          "checkpoint_id": "e6798ef41d764384b0ccc0c7a4c54b23",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 30.64,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 13880,
+            "output_tokens": 2089,
+            "total_tokens": 15969,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 10852,
+                "sha256": "03c23de4246704a697716ffab45517166e778b6261db597dfe94fbee76e43e6c"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 2505,
+                "sha256": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 451,
+                "sha256": "dbe34f92fa12cdc2e44057e1c72e7cc077c19e7c7b418e42996228bc3ce62f72"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "cfa130e17d825926a99102eb2abc9faeb086cd32ad974c34c4dd1ecf79d2e667"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 2089,
+                "sha256": "70b0378e04d1f87fa20f4f7e970da45b60ccb36078b826197b96f5b317c1b443"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "model_refinement": {
+      "agent": "synthesis_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 14028,
+        "output_tokens": 1599,
+        "total_tokens": 15627
+      },
+      "passes": [
+        {
+          "stage": "model_refinement",
+          "checkpoint_id": "7df2086535964a1da6e6500d2e616d07",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 50.911,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 14028,
+            "output_tokens": 1599,
+            "total_tokens": 15627,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 10431,
+                "sha256": "cd22bcf8c7848f8575a19ad84b221d8a0fe76f5278aa9351a221e941104b6874"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 2505,
+                "sha256": "0e7d036acc90ed3dc131192e0a554fa5b3ea40f9f64b5ae2235a3634fe63811e"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 1020,
+                "sha256": "7a8a374b2f6f3029159d0d5ab884f8083866db5e68733d8ba3fec9130a40f7d2"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "f071856faffe13e84d3adf6b9b3c3f600455b8f7974e106a69c1189e6f3ef33d"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 1599,
+                "sha256": "33318d497cf1ac894cba2fcefe278f8f9fbbd7a02a8041d83bba3224dc0b8b5e"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "rebinding": {
+      "agent": "semantic_binding_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 15577,
+        "output_tokens": 4307,
+        "total_tokens": 19884
+      },
+      "passes": [
+        {
+          "stage": "rebinding",
+          "checkpoint_id": "815b40428932481a946184890dde38de",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 36.22,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 15577,
+            "output_tokens": 4307,
+            "total_tokens": 19884,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 11136,
+                "sha256": "f7c1f5993605c8b4c25dd9fb7b8750c88fd07b3d51ce84d26c958028ac182ed1"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 2546,
+                "sha256": "07696964fdb4ba739095c2f6621792f18f60601fec2b35ca1dc2bc64b1d14024"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 1828,
+                "sha256": "88b314ca03d0655e6d3a586f4403281fbed974fdb77424af1b0a29bb8299ffa3"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 67,
+                "sha256": "6700d68d8de7f571714825e6d3e8d2dfee9dc097fa59b7b72d375abce0eb3069"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 4307,
+                "sha256": "c2049be53479ac6d0dc33e4c5eb38ba659c9070e7106a2dc2d5f350ad001d751"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "verification_planning": {
+      "agent": "verification_agent",
+      "status": "executed",
+      "checkpoint_responses": 1,
+      "models_reported": [],
+      "actual_totals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "reported_actual_subtotals": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "total_tokens": null,
+        "model_invocations": null
+      },
+      "estimated_observable": {
+        "input_tokens": 10790,
+        "output_tokens": 157,
+        "total_tokens": 10947
+      },
+      "passes": [
+        {
+          "stage": "verification_planning",
+          "checkpoint_id": "7f049d3b4b654154ae0b315105387c5a",
+          "execution": "native",
+          "status": "response_received",
+          "input_tokens": null,
+          "output_tokens": null,
+          "checkpoint_wall_seconds": 25.511,
+          "actual": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_tokens": null,
+            "total_tokens": null,
+            "model_invocations": null,
+            "model": null,
+            "duration_seconds": null,
+            "source": "unavailable",
+            "coverage": "unavailable",
+            "evidence_ids": []
+          },
+          "estimated_observable": {
+            "source": "tokenizer_observable_text",
+            "status": "estimated",
+            "input_tokens": 10790,
+            "output_tokens": 157,
+            "total_tokens": 10947,
+            "tokenizer": "o200k_base",
+            "tokenizer_package_version": "0.12.0",
+            "tokenizer_vocab_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+            "model_encoding": null,
+            "model_compatibility": "unknown_model",
+            "parts": [
+              {
+                "direction": "input",
+                "label": "checkpoint_read",
+                "tokens": 9882,
+                "sha256": "182f09a2a0de0b05e501b1c4b1380f7492f224d50d6d29985cb7c1d88fabfa70"
+              },
+              {
+                "direction": "input",
+                "label": "specialist_instructions",
+                "tokens": 472,
+                "sha256": "b8a661e04ccf833bf116832a1c24b1667178af332161dc2ec1da3e4e8c923f67"
+              },
+              {
+                "direction": "input",
+                "label": "output_schema",
+                "tokens": 364,
+                "sha256": "5c774a36f4c7a490a2d82b1e43d30d2837fd81e20f017d47662dbb170892c9c6"
+              },
+              {
+                "direction": "input",
+                "label": "delegate_prompt",
+                "tokens": 72,
+                "sha256": "792d3aac9208d373d50147f52af075140109c8ca04dfcd4612facc9453a458bf"
+              },
+              {
+                "direction": "output",
+                "label": "structured_response",
+                "tokens": 157,
+                "sha256": "e7d4a2873a92151f9e8d3ae86f090756fb04135f773c74f1953f15d0aecd944e"
+              }
+            ],
+            "hidden_context_and_reasoning": "unavailable"
+          },
+          "estimate_scope": "reconstructed_checkpoint"
+        }
+      ]
+    },
+    "rebeca_extraction": {
+      "status": "reused",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": null,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "verification": {
+      "status": "not_run",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": null,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "scenario_verification": {
+      "status": "executed",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": 1.059811,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    },
+    "reporting": {
+      "status": "executed",
+      "actual": {
+        "input_tokens": 0,
+        "cached_input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0,
+        "total_tokens": 0,
+        "model_invocations": 0,
+        "model": null,
+        "duration_seconds": 0.128638,
+        "source": "deterministic",
+        "coverage": "complete",
+        "evidence_ids": []
+      }
+    }
+  },
+  "actual_totals": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "model_invocations": null
+  },
+  "reported_actual_subtotals": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null,
+    "total_tokens": null,
+    "model_invocations": null
+  },
+  "specialist_estimated_observable_subtotal": {
+    "input_tokens": 93345,
+    "output_tokens": 12449,
+    "total_tokens": 105794
+  },
+  "notes": [
+    "Actual totals require complete disjoint attribution for each field.",
+    "Cached input and reasoning output are subsets of input and output.",
+    "Tokenizer estimates cover visible text and are kept separate from provider counts.",
+    "Usage for independent evaluation or development is outside this run."
+  ]
+}

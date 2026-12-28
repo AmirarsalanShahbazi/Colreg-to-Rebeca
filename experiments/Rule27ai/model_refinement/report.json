@@ -1,0 +1,1433 @@
+{
+  "accepted": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when the vessel has not-under-command status. Engine and waiting state do not establish this status.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "The inventory does not encode the vessel's not-under-command status. Engine and waiting state cannot establish it.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "The inventory does not encode the vessel's not-under-command status. Engine and waiting state cannot establish it.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status says nothing about ability to manoeuvre as required."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation says nothing about ability to manoeuvre as required."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_lights_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-light set. The original model does not record exhibition of this set.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and observe whether it is actively exhibited.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify members of the signal set or establish their active exhibition."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify members of the signal set or establish their active exhibition."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field identifies the specified lights as an actor-local set and records its exhibition.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field identifies the specified lights as an actor-local set and records its exhibition.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_lights_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of lights in the same identified signal-light set on this vessel. The original model has no count for this set.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The inventory has no count of lights in the specified set.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The inventory has no count of lights in the specified set.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "The field represents light range rather than the number of lights."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_lights_all_round",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when every light in the identified signal-light set has all-round coverage. The original model does not identify or characterize the set.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and establish all-round coverage for each of its lights.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify all members of the signal set or establish all-round coverage per light."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify all members of the signal set or establish all-round coverage per light."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "Existing all-round flags do not identify or characterize the specified lights as a set.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "Existing all-round flags do not identify or characterize the specified lights as a set.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_specified_lights_red",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "True when every light in the identified signal-light set is red. The original model does not record color for these lights.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and establish the emitted color of each light.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify the lights in the signal set or establish their emitted color."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify the lights in the signal set or establish their emitted color."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not establish the color of the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not establish the color of the specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_lights_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the lights in the identified signal-light set are arranged in a vertical line on this vessel. The model does not expose their relative positions.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "The inventory does not record vertical alignment of the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "The inventory does not record vertical alignment of the specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "unresolved": {
+    "stmt08": "The model supplies no visibility assessment for the specified light set, and the cited clause supplies no comparison criterion or viewing conditions for determining best placement. A Boolean input would require an unsupported placement judgment."
+  },
+  "patches": [
+    {
+      "section_id": "observation-4183",
+      "section_sha256": "d10b36aa74a59bcf4a88185837f658afaf3646eff2bb16c3928d0e9335e945d2",
+      "old": "}",
+      "new": "\n    boolean input_not_under_command; // COLREG external state requires Verification inputs\n    boolean input_specified_lights_exhibited; // COLREG external state requires Verification inputs\n    int input_specified_lights_count; // COLREG external state requires Verification inputs\n    boolean input_specified_lights_all_round; // COLREG external state requires Verification inputs\n    boolean input_specified_lights_red; // COLREG external state requires Verification inputs\n    boolean input_specified_lights_vertical_line; // COLREG external state requires Verification inputs\n}"
+    }
+  ],
+  "verification_inputs": [
+    {
+      "target": "stmt01",
+      "variable": "input_not_under_command",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/0",
+      "justification": "True when the vessel has not-under-command status. Engine and waiting state do not establish this status.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt01",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/0",
+        "reason": "The inventory does not encode the vessel's not-under-command status. Engine and waiting state cannot establish it.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt01",
+          "entity": "vessel",
+          "summary": "The inventory does not encode the vessel's not-under-command status. Engine and waiting state cannot establish it.",
+          "candidates": [
+            {
+              "field": "isWaiting",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/10",
+              "reason": "Waiting status says nothing about ability to manoeuvre as required."
+            },
+            {
+              "field": "engine_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/31",
+              "reason": "Engine activation says nothing about ability to manoeuvre as required."
+            }
+          ]
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt03",
+      "variable": "input_specified_lights_exhibited",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/2",
+      "justification": "True when this vessel actively exhibits the identified signal-light set. The original model does not record exhibition of this set.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and observe whether it is actively exhibited.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify members of the signal set or establish their active exhibition."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify members of the signal set or establish their active exhibition."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt03",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/2",
+        "reason": "No field identifies the specified lights as an actor-local set and records its exhibition.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt03",
+          "entity": "vessel",
+          "summary": "No field identifies the specified lights as an actor-local set and records its exhibition.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt04",
+      "variable": "input_specified_lights_count",
+      "type": "int",
+      "source_pointer": "/extraction/statements/3",
+      "justification": "Count of lights in the same identified signal-light set on this vessel. The original model has no count for this set.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt04",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/3",
+        "reason": "The inventory has no count of lights in the specified set.",
+        "value_kind": "numeric",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt04",
+          "entity": "vessel",
+          "summary": "The inventory has no count of lights in the specified set.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "The field represents light range rather than the number of lights."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "A Boolean light flag provides no count for the specified light set."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "The field represents light range rather than the number of lights."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt05",
+      "variable": "input_specified_lights_all_round",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/4",
+      "justification": "True when every light in the identified signal-light set has all-round coverage. The original model does not identify or characterize the set.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and establish all-round coverage for each of its lights.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify all members of the signal set or establish all-round coverage per light."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify all members of the signal set or establish all-round coverage per light."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt05",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/4",
+        "reason": "Existing all-round flags do not identify or characterize the specified lights as a set.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt05",
+          "entity": "vessel",
+          "summary": "Existing all-round flags do not identify or characterize the specified lights as a set.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt06",
+      "variable": "input_specified_lights_red",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/5",
+      "justification": "True when every light in the identified signal-light set is red. The original model does not record color for these lights.",
+      "semantic_review": {
+        "verification_requirement": "Identify the same signal-light set on this vessel and establish the emitted color of each light.",
+        "candidates": [
+          {
+            "field": "allround_light",
+            "evidence": "/reactive_classes/0/state_variables/43",
+            "model_fact": "A declared Boolean for the generic all-round light category.",
+            "observation_gap": "The flag does not identify the lights in the signal set or establish their emitted color."
+          },
+          {
+            "field": "allround_light_on",
+            "evidence": "/reactive_classes/0/state_variables/44",
+            "model_fact": "A declared Boolean for the generic all-round light on-status.",
+            "observation_gap": "The flag does not identify the lights in the signal set or establish their emitted color."
+          }
+        ]
+      },
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt06",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/5",
+        "reason": "The inventory does not establish the color of the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt06",
+          "entity": "vessel",
+          "summary": "The inventory does not establish the color of the specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "inconclusive",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    },
+    {
+      "target": "stmt07",
+      "variable": "input_specified_lights_vertical_line",
+      "type": "boolean",
+      "source_pointer": "/extraction/statements/6",
+      "justification": "True when the lights in the identified signal-light set are arranged in a vertical line on this vessel. The model does not expose their relative positions.",
+      "kind": "independent",
+      "requirement": {
+        "statement_id": "stmt07",
+        "component_id": null,
+        "entity": "vessel",
+        "actor": {
+          "class": "Ship",
+          "instances": [
+            "s1",
+            "s2"
+          ],
+          "variable": null
+        },
+        "source_pointer": "/extraction/statements/6",
+        "reason": "The inventory does not record vertical alignment of the specified lights.",
+        "value_kind": "boolean",
+        "unit": null,
+        "reuse_review": {
+          "statement_id": "stmt07",
+          "entity": "vessel",
+          "summary": "The inventory does not record vertical alignment of the specified lights.",
+          "candidates": [
+            {
+              "field": "masthead_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/32",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "masthead_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/33",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "side_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/34",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/35",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "side_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/36",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "stern_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/37",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "stern_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/38",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "towing_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/39",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "towing_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/40",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "signal_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/41",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "signal_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/42",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            },
+            {
+              "field": "allround_light",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/43",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_on",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/44",
+              "reason": "The field represents one light category and does not identify the specified light set or establish this predicate."
+            },
+            {
+              "field": "allround_light_range",
+              "disposition": "different_semantics",
+              "evidence": "/reactive_classes/0/state_variables/45",
+              "reason": "Light range does not establish the required predicate or the identity of the specified light set."
+            }
+          ]
+        },
+        "compound_statement_id": "stmt02",
+        "object_slots": {
+          "specified_lights": "specified_lights"
+        }
+      },
+      "initialization": "verification",
+      "updates": "verification"
+    }
+  ],
+  "source_sha256": "cb1bd2ae7a1c9637785c9d7f55d5bc6224299ea3d8d1795b77a6197580a8bc66",
+  "refined_sha256": "a4342bdcfec8ea564ce4d11f6fdb007e1a840264cdb1df8c1bc0f83ddded520b"
+}

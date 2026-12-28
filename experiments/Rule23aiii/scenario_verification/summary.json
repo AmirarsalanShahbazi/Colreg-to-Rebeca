@@ -1,0 +1,286 @@
+{
+  "property_sha256": "79325e7fd29a2a7fe3094ce66d2983b45e850c44f2779c3e1eda18e5b1f3ea9b",
+  "coverage": {
+    "metric": "initial_state_coverage",
+    "scope": "initial_constructor_values_only",
+    "covered": [
+      "s1.input_aground:false",
+      "s1.input_aground:true",
+      "s1.input_at_anchor:false",
+      "s1.input_at_anchor:true",
+      "s1.input_made_fast_to_shore:false",
+      "s1.input_made_fast_to_shore:true",
+      "s1.side_light_on:false",
+      "s1.side_light_on:true",
+      "s1.vessel_type_powerdriven:false",
+      "s1.vessel_type_powerdriven:true",
+      "s2.input_aground:false",
+      "s2.input_aground:true",
+      "s2.input_at_anchor:false",
+      "s2.input_at_anchor:true",
+      "s2.input_made_fast_to_shore:false",
+      "s2.input_made_fast_to_shore:true",
+      "s2.side_light_on:false",
+      "s2.side_light_on:true",
+      "s2.vessel_type_powerdriven:false",
+      "s2.vessel_type_powerdriven:true",
+      "stmt03_power_driven_vessel_s1:compliant",
+      "stmt03_power_driven_vessel_s1:guard_false",
+      "stmt03_power_driven_vessel_s1:guard_true",
+      "stmt03_power_driven_vessel_s1:violating",
+      "stmt03_power_driven_vessel_s2:compliant",
+      "stmt03_power_driven_vessel_s2:guard_false",
+      "stmt03_power_driven_vessel_s2:guard_true",
+      "stmt03_power_driven_vessel_s2:violating"
+    ],
+    "missing": [],
+    "unresolved": [
+      "Rule 3(i) observations are static inputs. The supplied evidence does not establish runtime changes to anchor, shore fastening, or grounding status or their relationship to navigation dynamics.",
+      "The side_light_on flag supports only the modeled exhibition check. Physical sidelights characteristics are outside the Property.",
+      "Baseline Synthesis records unresolved; see synthesis/report.json"
+    ]
+  },
+  "runtime_guard_reachability": "not_measured",
+  "checker_timeouts": {
+    "baseline_seconds": 120,
+    "retry_seconds": 300
+  },
+  "optional_checks": {
+    "vacuity": "disabled",
+    "mutation": "disabled"
+  },
+  "scenarios": [
+    {
+      "id": "both_underway_lit",
+      "source_expectation": "applicable_compliant",
+      "checker_status": "satisfied",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:true",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:true",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:compliant",
+        "stmt03_power_driven_vessel_s1:guard_true",
+        "stmt03_power_driven_vessel_s2:compliant",
+        "stmt03_power_driven_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "6013ac6dd0b9cf9fa774fef9f33ce012f2434fb8f5ec18f02a1d6438993d477f",
+      "phase_seconds": {
+        "java_generation": 6.68017965800027,
+        "cpp_compilation": 39.625347975000295,
+        "checker": 29.36860531000002
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_underway_lit/result.json"
+    },
+    {
+      "id": "s1_underway_unlit",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:false",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:true",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:guard_true",
+        "stmt03_power_driven_vessel_s1:violating",
+        "stmt03_power_driven_vessel_s2:compliant",
+        "stmt03_power_driven_vessel_s2:guard_true"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "c7ca7fecbd4c1dce8d871140d55877de829577d13c377f4fc20d28d508be92ee",
+      "phase_seconds": {
+        "java_generation": 7.731977738999376,
+        "cpp_compilation": 40.921295798000756,
+        "checker": 0.5661182650001138
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s1_underway_unlit/result.json"
+    },
+    {
+      "id": "s2_underway_unlit",
+      "source_expectation": "applicable_violating",
+      "checker_status": "violated",
+      "matches_expectation": true,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:true",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:false",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:compliant",
+        "stmt03_power_driven_vessel_s1:guard_true",
+        "stmt03_power_driven_vessel_s2:guard_true",
+        "stmt03_power_driven_vessel_s2:violating"
+      ],
+      "baseline_checker_status": "violated",
+      "retry_checker_status": null,
+      "effective_checker_status": "violated",
+      "model_sha256": "13ae18d42e432a566fcf452dfafe84aad7818157b73558a60eac899c77112381",
+      "phase_seconds": {
+        "java_generation": 5.863428014999954,
+        "cpp_compilation": 42.718205903000126,
+        "checker": 0.933960393000234
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/s2_underway_unlit/result.json"
+    },
+    {
+      "id": "both_non_power_driven_unlit",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:false",
+        "s1.vessel_type_powerdriven:false",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:false",
+        "s2.vessel_type_powerdriven:false",
+        "stmt03_power_driven_vessel_s1:guard_false",
+        "stmt03_power_driven_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "4f563329efeb1489c300455ccf42b8de477c0243b7a990876e2c67668105b6c3",
+      "phase_seconds": {
+        "java_generation": 6.839353057000153,
+        "cpp_compilation": 42.46176782600014,
+        "checker": 29.199187475000144
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_non_power_driven_unlit/result.json"
+    },
+    {
+      "id": "both_at_anchor_unlit",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:true",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:false",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:true",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:false",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:guard_false",
+        "stmt03_power_driven_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "cce3559780ed568552262694ec88be4b07b3badf329e26921f3af763015f9a8a",
+      "phase_seconds": {
+        "java_generation": 7.359560505000445,
+        "cpp_compilation": 41.18550327699995,
+        "checker": 30.282061476000308
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_at_anchor_unlit/result.json"
+    },
+    {
+      "id": "both_made_fast_unlit",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "s1.input_aground:false",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:true",
+        "s1.side_light_on:false",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:false",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:true",
+        "s2.side_light_on:false",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:guard_false",
+        "stmt03_power_driven_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "5569cbd0b96c72c579a8d21b84143b1fdfc377daf9a65b132f8650611a0e3502",
+      "phase_seconds": {
+        "java_generation": 6.596601548999388,
+        "cpp_compilation": 44.54817440900024,
+        "checker": 27.26168054699974
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_made_fast_unlit/result.json"
+    },
+    {
+      "id": "both_aground_unlit",
+      "source_expectation": "inapplicable",
+      "checker_status": "satisfied",
+      "matches_expectation": null,
+      "initial_coverage": [
+        "s1.input_aground:true",
+        "s1.input_at_anchor:false",
+        "s1.input_made_fast_to_shore:false",
+        "s1.side_light_on:false",
+        "s1.vessel_type_powerdriven:true",
+        "s2.input_aground:true",
+        "s2.input_at_anchor:false",
+        "s2.input_made_fast_to_shore:false",
+        "s2.side_light_on:false",
+        "s2.vessel_type_powerdriven:true",
+        "stmt03_power_driven_vessel_s1:guard_false",
+        "stmt03_power_driven_vessel_s2:guard_false"
+      ],
+      "baseline_checker_status": "satisfied",
+      "retry_checker_status": null,
+      "effective_checker_status": "satisfied",
+      "model_sha256": "5f6b1ee8a4b49613cb84004b4ad0b0696574dea4cf95619972554db44211efff",
+      "phase_seconds": {
+        "java_generation": 5.9793320930002665,
+        "cpp_compilation": 39.663736169,
+        "checker": 29.224626227000044
+      },
+      "retry_checker_seconds": null,
+      "result": "scenario_verification/both_aground_unlit/result.json"
+    }
+  ],
+  "checker_status_counts": {
+    "satisfied": 5,
+    "violated": 2
+  },
+  "baseline_checker_status_counts": {
+    "satisfied": 5,
+    "violated": 2
+  },
+  "status": "partial"
+}

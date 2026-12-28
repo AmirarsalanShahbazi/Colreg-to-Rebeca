@@ -1,0 +1,259 @@
+{
+  "status": "partial",
+  "rule_id": "Rule26bii",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "Ship models the vessel participant, with s1 and s2 as its two instances.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "vessel_length",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "ship_length"
+      },
+      "match_type": "semantic",
+      "reason": "Ship.ship_length stores vessel length from the s_length constructor parameter.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/6"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/22"
+        }
+      ],
+      "limitations": [
+        "The inventory does not establish the unit of ship_length, so its comparison to the 50-metre threshold is symbolic."
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "engaged_in_trawling",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_engaged_in_trawling"
+      },
+      "match_type": "semantic",
+      "reason": "True on this validated external observation represents the exact scoped predicate: The vessel is engaged in trawling.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/46"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt01",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_exhibited",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_masthead_light_exhibited"
+      },
+      "match_type": "semantic",
+      "reason": "True on this validated external observation represents the exact scoped predicate: The vessel exhibits the referenced masthead light.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/3"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/47"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt04",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "masthead_light": "masthead_light"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_abaft_of_all_round_green_light",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_masthead_abaft_green"
+      },
+      "match_type": "semantic",
+      "reason": "True on this validated external observation represents the exact scoped predicate: The masthead light is abaft of the all-round green light.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/4"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/48"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt05",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "masthead_light": "masthead_light",
+        "all_round_green_light": "all_round_green_light"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "masthead_light_higher_than_all_round_green_light",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_masthead_higher_than_green"
+      },
+      "match_type": "semantic",
+      "reason": "True on this validated external observation represents the exact scoped predicate: The masthead light is higher than the all-round green light.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/5"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/49"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt06",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "masthead_light": "masthead_light",
+        "all_round_green_light": "all_round_green_light"
+      }
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "trawling_definition",
+      "statement_ids": [
+        "stmt02"
+      ],
+      "reason": "No actor-local field records dragging a dredge net or other fishing appliance through the water."
+    }
+  ],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt02",
+      "entity": "vessel",
+      "summary": "The new observation records trawling engagement as an external predicate. The inventory does not separately observe the physical operation described in the definition.",
+      "candidates": [
+        {
+          "field": "input_engaged_in_trawling",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/46",
+          "reason": "The observation is validated only for stmt01 trawling engagement. Its declaration provides no independent evidence of dragging a dredge net or other fishing appliance through the water, and it cannot be repurposed for stmt02."
+        }
+      ]
+    }
+  ],
+  "definition_bindings": []
+}

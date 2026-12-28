@@ -1,0 +1,16 @@
+--- original.rebeca
++++ refined.rebeca
+@@ -132,7 +132,12 @@
+ 		boolean allround_light;
+ 		boolean allround_light_on;
+ 		int allround_light_range;
+-	}
++	
++    boolean input_engaged_in_trawling; // COLREG external state requires Verification inputs
++    boolean input_masthead_light_exhibited; // COLREG external state requires Verification inputs
++    boolean input_masthead_abaft_green; // COLREG external state requires Verification inputs
++    boolean input_masthead_higher_than_green; // COLREG external state requires Verification inputs
++}
+ 	
+ 	// Constructor
+ 	//Contains: Ship nr, starting x, starting y, target x, target y, tolerance to target, velocity in "Hiep units", max nr of waiting rounds, scanfirst true/false, ship length, ship width, ship draught

@@ -1,0 +1,25 @@
+{
+  "property_content": "// Provisional Property. External state requires Verification inputs.\nproperty {\n  define {\n    ap_s1_side_light_on = (s1.side_light_on == true);\n    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);\n    ap_s1_input_at_anchor = (s1.input_at_anchor == false);\n    ap_s1_input_made_fast_to_shore = (s1.input_made_fast_to_shore == false);\n    ap_s1_input_aground = (s1.input_aground == false);\n    ap_s2_side_light_on = (s2.side_light_on == true);\n    ap_s2_vessel_type_powerdriven = (s2.vessel_type_powerdriven == true);\n    ap_s2_input_at_anchor = (s2.input_at_anchor == false);\n    ap_s2_input_made_fast_to_shore = (s2.input_made_fast_to_shore == false);\n    ap_s2_input_aground = (s2.input_aground == false);\n  }\n  Assertion {\n    stmt03_power_driven_vessel_s1: !(ap_s1_vessel_type_powerdriven && (ap_s1_input_at_anchor && ap_s1_input_made_fast_to_shore && ap_s1_input_aground)) || ap_s1_side_light_on;\n    stmt03_power_driven_vessel_s2: !(ap_s2_vessel_type_powerdriven && (ap_s2_input_at_anchor && ap_s2_input_made_fast_to_shore && ap_s2_input_aground)) || ap_s2_side_light_on;\n  }\n}\n",
+  "patches": [],
+  "requirements": [
+    {
+      "statement_id": "stmt01",
+      "disposition": "context",
+      "reason": "The mapped vessel_type_powerdriven flag restricts applicability on each vessel."
+    },
+    {
+      "statement_id": "stmt02",
+      "disposition": "context",
+      "reason": "Rule 3(i) restricts applicability to vessels that are neither at anchor, made fast to shore, nor aground. All three components come from deferred Verification inputs on each vessel."
+    },
+    {
+      "statement_id": "stmt03",
+      "disposition": "generated",
+      "reason": "The provisional invariant requires side_light_on for each mapped vessel when its power-driven flag and all three Rule 3(i) guard tests hold."
+    }
+  ],
+  "unresolved": [
+    "Anchor status, being made fast to shore, and grounding are external observations requiring Verification inputs. Their values and updates are unspecified in the draft model.",
+    "The side_light_on flag represents the modeled exhibition Boolean. This check does not establish physical light characteristics."
+  ]
+}

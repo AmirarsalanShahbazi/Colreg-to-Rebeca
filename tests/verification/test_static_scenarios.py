@@ -317,3 +317,77 @@ def test_other_constructor_uses_remain_unsupported(extra):
                            + extra + b' length = size;')
     with pytest.raises(ValueError, match='lacks an isolated literal constructor input'):
         prepare(plan(scenario('below', 19)), CLAUSE, source, PROPERTY, report(source))
+
+
+def test_rule26bii_planning_request_uses_same_unit_assumption_as_validation(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from scripts.coordinator import pipeline
+
+    excerpt = json.loads((Path(__file__).parent / 'fixtures/rule26bii-planning-excerpt.json').read_text())
+    source = f"""
+reactiveclass Ship(3) {{
+  statevars {{
+    int ship_length;
+    boolean input_engaged_in_trawling; {EXTERNAL_STATE_MARKER}
+    boolean input_masthead_light_exhibited; {EXTERNAL_STATE_MARKER}
+    boolean input_masthead_abaft_green; {EXTERNAL_STATE_MARKER}
+    boolean input_masthead_higher_than_green; {EXTERNAL_STATE_MARKER}
+  }}
+  Ship(int size) {{ ship_length = size; }}
+}}
+main {{ Ship s1(): (12); Ship s2(): (10); }}
+""".encode()
+    report_data = {
+        'model_sha256': sha256(source).hexdigest(),
+        'unit_assessments': excerpt['unit_assessments'],
+        'verification_inputs': excerpt['verification_inputs'],
+    }
+    paths = [tmp_path / name for name in ('clause.txt', 'model.rebeca', 'model.property',
+                                          'report.json', 'binding.json')]
+    for path, data in zip(paths, (excerpt['clause'].encode(), source, excerpt['property'].encode(),
+                                  json.dumps(report_data).encode(), b'{}')):
+        path.write_bytes(data)
+    config = tmp_path / 'units.json'
+    config.write_text('{"Ship.ship_length": "metres"}')
+    response = tmp_path / 'scenario-plan.json'
+    response.write_text(json.dumps(plan()))
+
+    coordinator = object.__new__(pipeline.Coordinator)
+    coordinator.work = tmp_path
+    coordinator.exp = SimpleNamespace(rule='Rule26bii')
+    coordinator.state_path = tmp_path / 'state.json'
+    coordinator.state = {'usage': {'run_id': 'test'}}
+    coordinator.verification_unit_assumptions = config
+    monkeypatch.setattr(coordinator, 'stage_inputs', lambda stage: (*paths, config))
+    monkeypatch.setattr(coordinator, 'synthesis_observation_report', lambda: None)
+    monkeypatch.setattr(pipeline.usage, 'measure_handoff', lambda *args: None)
+
+    handoff = coordinator.request(pipeline.VERIFICATION_PLANNING)
+    packet = json.loads(Path(handoff['request']).read_text())['input']
+    _, coverage = coordinator.prepare_scenarios(response)
+    assert packet['unit_assumptions'] == coverage['unit_assumptions'] == {
+        'Ship.ship_length': {
+            'source': 'user_provided',
+            'assumed_unit': 'metres',
+            'effective_unit': 'm',
+            'original_unit_assessments': excerpt['unit_assessments'],
+        },
+    }
+    assert packet['synthesis_evidence']['unit_assessments'] == excerpt['unit_assessments']
+    assert packet['property'] == excerpt['property']
+
+    coordinator.verification_unit_assumptions = None
+    handoff = coordinator.request(pipeline.VERIFICATION_PLANNING)
+    baseline = json.loads(Path(handoff['request']).read_text())['input']
+    assert baseline == {key: value for key, value in packet.items() if key != 'unit_assumptions'}
+    _, baseline_coverage = coordinator.prepare_scenarios(response)
+    assert 'unit_assumptions' not in baseline_coverage
+
+    coordinator.verification_unit_assumptions = config
+    config.write_text('{"Ship.ship_length": "cm"}')
+    for operation in (lambda: coordinator.request(pipeline.VERIFICATION_PLANNING),
+                      lambda: coordinator.prepare_scenarios(response)):
+        with pytest.raises(ValueError, match='matching regulatory unit without conversion'):
+            operation()

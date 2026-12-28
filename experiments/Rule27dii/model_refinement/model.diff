@@ -1,0 +1,25 @@
+--- original.rebeca
++++ refined.rebeca
+@@ -132,7 +132,21 @@
+ 		boolean allround_light;
+ 		boolean allround_light_on;
+ 		int allround_light_range;
+-	}
++	
++    boolean input_engaged_in_dredging; // COLREG external state requires Verification inputs
++    boolean input_engaged_in_underwater_operations; // COLREG external state requires Verification inputs
++    boolean input_restricted_manoeuvring; // COLREG external state requires Verification inputs
++    boolean input_obstruction_exists; // COLREG external state requires Verification inputs
++    boolean input_passing_lights_exhibited; // COLREG external state requires Verification inputs
++    int input_passing_light_count; // COLREG external state requires Verification inputs
++    boolean input_passing_lights_all_round; // COLREG external state requires Verification inputs
++    boolean input_passing_lights_green; // COLREG external state requires Verification inputs
++    boolean input_passing_lights_vertical; // COLREG external state requires Verification inputs
++    boolean input_passing_shapes_exhibited; // COLREG external state requires Verification inputs
++    int input_passing_shape_count; // COLREG external state requires Verification inputs
++    boolean input_passing_shapes_are_diamonds; // COLREG external state requires Verification inputs
++    boolean input_passing_shapes_vertical; // COLREG external state requires Verification inputs
++}
+ 	
+ 	// Constructor
+ 	//Contains: Ship nr, starting x, starting y, target x, target y, tolerance to target, velocity in "Hiep units", max nr of waiting rounds, scanfirst true/false, ship length, ship width, ship draught

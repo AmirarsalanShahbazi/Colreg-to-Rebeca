@@ -1,0 +1,328 @@
+{
+  "status": "partial",
+  "rule_id": "Rule27aii",
+  "bindings": [
+    {
+      "kind": "entity",
+      "entity": "vessel",
+      "concept": null,
+      "statement_ids": [
+        "stmt01",
+        "stmt02",
+        "stmt03",
+        "stmt04",
+        "stmt05",
+        "stmt06",
+        "stmt07",
+        "stmt08"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": null
+      },
+      "match_type": "semantic",
+      "reason": "The Ship class and both of its instances represent the vessel participant.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/entities/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/instances/1"
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "not_under_command",
+      "statement_ids": [
+        "stmt01"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_not_under_command"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when this exact scoped predicate holds: The vessel is not under command.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/0"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/46"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt01",
+          "value": true
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_exhibited",
+      "statement_ids": [
+        "stmt03"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_shapes_exhibited"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when this exact scoped predicate holds: The vessel exhibits the specified shapes.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/2"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/47"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt03",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_shapes": "specified_shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shape_count",
+      "statement_ids": [
+        "stmt04"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_shapes_count"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external integer counts the shapes in the specified set.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/3"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/48"
+        }
+      ],
+      "limitations": [],
+      "object_slots": {
+        "specified_shapes": "specified_shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_are_balls",
+      "statement_ids": [
+        "stmt05"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_shapes_are_balls"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when this exact scoped predicate holds: The exhibited shapes are balls.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/4"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/49"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt05",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_shapes": "specified_shapes"
+      }
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_vertically_aligned",
+      "statement_ids": [
+        "stmt07"
+      ],
+      "target": {
+        "class": "Ship",
+        "instances": [
+          "s1",
+          "s2"
+        ],
+        "variable": "input_specified_shapes_vertical_line"
+      },
+      "match_type": "semantic",
+      "reason": "The validated external Boolean is true when this exact scoped predicate holds: The exhibited shapes are arranged in a vertical line.",
+      "evidence": [
+        {
+          "input": "colreg",
+          "pointer": "/extraction/statements/6"
+        },
+        {
+          "input": "rebeca",
+          "pointer": "/reactive_classes/0/state_variables/50"
+        }
+      ],
+      "limitations": [],
+      "boolean_predicates": [
+        {
+          "statement_id": "stmt07",
+          "value": true
+        }
+      ],
+      "object_slots": {
+        "specified_shapes": "specified_shapes"
+      }
+    }
+  ],
+  "unresolved_concepts": [
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_similar_to_balls",
+      "statement_ids": [
+        "stmt06"
+      ],
+      "reason": "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity."
+    },
+    {
+      "kind": "concept",
+      "entity": "vessel",
+      "concept": "specified_shapes_best_visibility",
+      "statement_ids": [
+        "stmt08"
+      ],
+      "reason": "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion."
+    }
+  ],
+  "definition_bindings": [],
+  "reuse_reviews": [
+    {
+      "statement_id": "stmt06",
+      "entity": "vessel",
+      "summary": "No state represents similarity to balls and the clause supplies no criterion for sufficient similarity.",
+      "candidates": [
+        {
+          "field": "input_specified_shapes_exhibited",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/47",
+          "reason": "The field records exhibition of the set. Its validation does not cover this remaining predicate."
+        },
+        {
+          "field": "input_specified_shapes_count",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/48",
+          "reason": "The field records count of the set. Its validation does not cover this remaining predicate."
+        },
+        {
+          "field": "input_specified_shapes_are_balls",
+          "disposition": "inconclusive",
+          "evidence": "/reactive_classes/0/state_variables/49",
+          "reason": "The validated field distinguishes exact balls. It gives no criterion for evaluating how similar other shapes are to balls, and it cannot be repurposed for the alternative leaf."
+        },
+        {
+          "field": "input_specified_shapes_vertical_line",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/50",
+          "reason": "The field records vertical alignment of the set. Its validation does not cover this remaining predicate."
+        }
+      ]
+    },
+    {
+      "statement_id": "stmt08",
+      "entity": "vessel",
+      "summary": "No state describes placement of the specified shapes for best visibility, and the clause supplies no objective criterion.",
+      "candidates": [
+        {
+          "field": "vis_range",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/27",
+          "reason": "Records general visibility range rather than the placement of shape signals."
+        },
+        {
+          "field": "restricted_visibility",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/28",
+          "reason": "Records restricted visibility conditions rather than the placement of shape signals."
+        },
+        {
+          "field": "input_specified_shapes_exhibited",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/47",
+          "reason": "The field records exhibition of the set. Its validation does not cover this remaining predicate."
+        },
+        {
+          "field": "input_specified_shapes_count",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/48",
+          "reason": "The field records count of the set. Its validation does not cover this remaining predicate."
+        },
+        {
+          "field": "input_specified_shapes_are_balls",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/49",
+          "reason": "The field records ball identity of the set. Its validation does not cover this remaining predicate."
+        },
+        {
+          "field": "input_specified_shapes_vertical_line",
+          "disposition": "different_semantics",
+          "evidence": "/reactive_classes/0/state_variables/50",
+          "reason": "The field records vertical alignment of the set. Its validation does not cover this remaining predicate."
+        }
+      ]
+    }
+  ]
+}

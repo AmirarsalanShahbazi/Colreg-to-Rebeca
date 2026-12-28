@@ -1,0 +1,339 @@
+{
+  "status": "ok",
+  "rule_id": "Rule27dii",
+  "extraction": {
+    "entities": [
+      {
+        "id": "vessel",
+        "name": "vessel",
+        "type": "participant",
+        "source_text": "vessel"
+      }
+    ],
+    "statements": [
+      {
+        "id": "stmt01",
+        "role": "scope",
+        "source_text": "engaged in dredging or underwater operations",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_dredging_or_underwater_operations",
+        "predicate": "The vessel is engaged in dredging or underwater operations.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "expression": {
+          "op": "any",
+          "children": [
+            "stmt02",
+            "stmt03"
+          ]
+        }
+      },
+      {
+        "id": "stmt02",
+        "role": "condition",
+        "source_text": "dredging",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_dredging",
+        "predicate": "The vessel is engaged in dredging.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt03",
+        "role": "condition",
+        "source_text": "underwater operations",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "engaged_in_underwater_operations",
+        "predicate": "The vessel is engaged in underwater operations.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt04",
+        "role": "scope",
+        "source_text": "restricted in her ability to manoeuvre",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "restricted_ability_to_manoeuvre",
+        "predicate": "The vessel is restricted in her ability to manoeuvre.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt05",
+        "role": "obligation",
+        "source_text": "shall exhibit the lights and shapes prescribed in sub-paragraphs (b) (i),(ii) and (iii) of this Rule",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "exhibit_referenced_rule_27_b_signals",
+        "predicate": "The vessel exhibits the lights and shapes prescribed by Rule 27(b)(i), (ii), and (iii).",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01",
+          "stmt04"
+        ]
+      },
+      {
+        "id": "stmt06",
+        "role": "condition",
+        "source_text": "when an obstruction exists",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "obstruction_exists",
+        "predicate": "An obstruction exists.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": []
+      },
+      {
+        "id": "stmt07",
+        "role": "obligation",
+        "source_text": "two all-round green lights or two diamonds in a vertical line to indicate the side on which another vessel may pass",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_side_signal_configuration",
+        "predicate": "Exhibit two all-round green lights or two diamonds in a vertical line to indicate the side on which another vessel may pass.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [
+          "stmt01",
+          "stmt04",
+          "stmt06"
+        ],
+        "objects": {
+          "lights": "two all-round green lights",
+          "shapes": "two diamonds",
+          "indicated_side": "the side on which another vessel may pass"
+        },
+        "expression": {
+          "op": "all",
+          "children": [
+            {
+              "op": "any",
+              "children": [
+                {
+                  "op": "all",
+                  "children": [
+                    "stmt08",
+                    "stmt09",
+                    "stmt10",
+                    "stmt11",
+                    "stmt12"
+                  ]
+                },
+                {
+                  "op": "all",
+                  "children": [
+                    "stmt13",
+                    "stmt14",
+                    "stmt15",
+                    "stmt16"
+                  ]
+                }
+              ]
+            },
+            "stmt17"
+          ]
+        }
+      },
+      {
+        "id": "stmt08",
+        "role": "condition",
+        "source_text": "two all-round green lights",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_lights_exhibited",
+        "predicate": "The vessel exhibits the specified lights.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "lights"
+        ]
+      },
+      {
+        "id": "stmt09",
+        "role": "condition",
+        "source_text": "two",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_light_count",
+        "predicate": "There are exactly two specified lights.",
+        "operator": "==",
+        "value": 2,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "lights"
+        ]
+      },
+      {
+        "id": "stmt10",
+        "role": "condition",
+        "source_text": "all-round",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_lights_all_round",
+        "predicate": "The specified lights are all-round.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "lights"
+        ]
+      },
+      {
+        "id": "stmt11",
+        "role": "condition",
+        "source_text": "green",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_lights_green",
+        "predicate": "The specified lights are green.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "lights"
+        ]
+      },
+      {
+        "id": "stmt12",
+        "role": "condition",
+        "source_text": "in a vertical line",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_lights_vertical",
+        "predicate": "The specified lights are arranged in a vertical line.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "lights"
+        ]
+      },
+      {
+        "id": "stmt13",
+        "role": "condition",
+        "source_text": "two diamonds",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "diamonds_shapes_exhibited",
+        "predicate": "The vessel exhibits the specified shapes.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "shapes"
+        ]
+      },
+      {
+        "id": "stmt14",
+        "role": "condition",
+        "source_text": "two",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "diamonds_shape_count",
+        "predicate": "There are exactly two specified shapes.",
+        "operator": "==",
+        "value": 2,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "shapes"
+        ]
+      },
+      {
+        "id": "stmt15",
+        "role": "condition",
+        "source_text": "diamonds",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "specified_shapes_diamonds",
+        "predicate": "The specified shapes are diamonds.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "shapes"
+        ]
+      },
+      {
+        "id": "stmt16",
+        "role": "condition",
+        "source_text": "in a vertical line",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "diamonds_shapes_vertical",
+        "predicate": "The specified shapes are arranged in a vertical line.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "shapes"
+        ]
+      },
+      {
+        "id": "stmt17",
+        "role": "condition",
+        "source_text": "to indicate the side on which another vessel may pass",
+        "subjects": [
+          "vessel"
+        ],
+        "concept": "green_signal_indicates_required_side",
+        "predicate": "The exhibited signals indicate the side on which another vessel may pass.",
+        "operator": null,
+        "value": null,
+        "unit": null,
+        "applies_when": [],
+        "object_roles": [
+          "indicated_side"
+        ]
+      }
+    ],
+    "references": [
+      "Rule 27(b)(i)",
+      "Rule 27(b)(ii)",
+      "Rule 27(b)(iii)"
+    ]
+  },
+  "open_assumptions": []
+}

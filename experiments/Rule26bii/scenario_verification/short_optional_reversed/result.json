@@ -1,0 +1,48 @@
+{
+  "verified": true,
+  "verification_status": "satisfied",
+  "verification_outcome": "satisfied",
+  "optional_checks": {
+    "vacuity": "disabled",
+    "mutation": "disabled"
+  },
+  "rmc_exit_code": 0,
+  "rmc_details": {
+    "rmc_exit_code": 0,
+    "phase_seconds": {
+      "java_generation": 7.395851077999396,
+      "cpp_compilation": 43.50051204600095,
+      "checker": 32.5066714730001
+    },
+    "checker_timeouts": {
+      "baseline_seconds": 120,
+      "retry_seconds": 300
+    },
+    "rmc_outcome": "verified",
+    "cpp_generated": true,
+    "cpp_compile_ok": true,
+    "model_out": {
+      "executed": true,
+      "exit_code": 0,
+      "outcome": "satisfied",
+      "error": null
+    },
+    "verification_outcome": "satisfied",
+    "result_artifact": {
+      "path": "scenario_verification/short_optional_reversed/model_result.xml",
+      "exists": true,
+      "parsed": true,
+      "format": "xml",
+      "outcome": "satisfied",
+      "error": null
+    },
+    "output_dir": "/workspace/Colreg-to-Rebeca/output/work/Rule26bii/stage-v8u76dxt/checker-3hqj7hs1/rmc",
+    "executable_path": "/workspace/Colreg-to-Rebeca/output/work/Rule26bii/stage-v8u76dxt/checker-3hqj7hs1/rmc/model.out",
+    "checker_seconds": 32.5066714730001,
+    "baseline_verification_status": "satisfied"
+  },
+  "vacuity_status": null,
+  "mutation_score": null,
+  "mutation_details": null,
+  "passes_gate": true
+}

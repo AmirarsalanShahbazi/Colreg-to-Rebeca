@@ -1,0 +1,19 @@
+// Provisional Property. External state requires Verification inputs.
+property {
+  define {
+    ap_s1_side_light_on = (s1.side_light_on == true);
+    ap_s1_vessel_type_powerdriven = (s1.vessel_type_powerdriven == true);
+    ap_s1_input_at_anchor = (s1.input_at_anchor == false);
+    ap_s1_input_made_fast_to_shore = (s1.input_made_fast_to_shore == false);
+    ap_s1_input_aground = (s1.input_aground == false);
+    ap_s2_side_light_on = (s2.side_light_on == true);
+    ap_s2_vessel_type_powerdriven = (s2.vessel_type_powerdriven == true);
+    ap_s2_input_at_anchor = (s2.input_at_anchor == false);
+    ap_s2_input_made_fast_to_shore = (s2.input_made_fast_to_shore == false);
+    ap_s2_input_aground = (s2.input_aground == false);
+  }
+  Assertion {
+    stmt03_power_driven_vessel_s1: !(ap_s1_vessel_type_powerdriven && (ap_s1_input_at_anchor && ap_s1_input_made_fast_to_shore && ap_s1_input_aground)) || ap_s1_side_light_on;
+    stmt03_power_driven_vessel_s2: !(ap_s2_vessel_type_powerdriven && (ap_s2_input_at_anchor && ap_s2_input_made_fast_to_shore && ap_s2_input_aground)) || ap_s2_side_light_on;
+  }
+}

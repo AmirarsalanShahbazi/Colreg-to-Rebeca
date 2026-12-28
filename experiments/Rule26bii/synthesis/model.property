@@ -1,0 +1,22 @@
+// CONDITIONAL SYMBOLIC CHECKS ONLY: regulatory interpretation is unresolved.
+// Qualifiers and assumptions require review in report.json; no compliance claim.
+// Where units are unresolved, unconverted thresholds are symbolic only.
+// Provisional Property. External state requires Verification inputs.
+property {
+  define {
+    ap_s1_input_masthead_light_exhibited = (s1.input_masthead_light_exhibited == true);
+    ap_s1_input_masthead_abaft_green = (s1.input_masthead_abaft_green == true);
+    ap_s1_input_masthead_higher_than_green = (s1.input_masthead_higher_than_green == true);
+    ap_s1_input_engaged_in_trawling = (s1.input_engaged_in_trawling == true);
+    ap_s1_ship_length = (s1.ship_length < 50);
+    ap_s2_input_masthead_light_exhibited = (s2.input_masthead_light_exhibited == true);
+    ap_s2_input_masthead_abaft_green = (s2.input_masthead_abaft_green == true);
+    ap_s2_input_masthead_higher_than_green = (s2.input_masthead_higher_than_green == true);
+    ap_s2_input_engaged_in_trawling = (s2.input_engaged_in_trawling == true);
+    ap_s2_ship_length = (s2.ship_length < 50);
+  }
+  Assertion {
+    stmt03_vessel_s1: !(ap_s1_input_engaged_in_trawling && !(ap_s1_ship_length)) || (ap_s1_input_masthead_light_exhibited && ap_s1_input_masthead_abaft_green && ap_s1_input_masthead_higher_than_green);
+    stmt03_vessel_s2: !(ap_s2_input_engaged_in_trawling && !(ap_s2_ship_length)) || (ap_s2_input_masthead_light_exhibited && ap_s2_input_masthead_abaft_green && ap_s2_input_masthead_higher_than_green);
+  }
+}
