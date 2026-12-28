@@ -1,0 +1,1 @@
+In determining if risk of collision exists the following considerations shall be among those taken into account: such risk may sometimes exist even when an appreciable bearing change is evident, particularly when approaching a very large vessel or a tow or when approaching a vessel at close range.

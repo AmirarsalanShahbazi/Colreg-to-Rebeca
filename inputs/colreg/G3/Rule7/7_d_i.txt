@@ -1,0 +1,1 @@
+In determining if risk of collision exists the following considerations shall be among those taken into account: Such risk shall be deemed to exist if the compass bearing of an approaching vessel does not appreciably change;
