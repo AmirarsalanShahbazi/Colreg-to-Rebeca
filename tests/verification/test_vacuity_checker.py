@@ -136,7 +136,7 @@ class TestBuildNegatedProperty:
 
 class TestAssertionIdEnforcement:
     def test_single_assertion_no_id_allowed(self, monkeypatch):
-        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+        with tempfile.TemporaryDirectory(dir=tempfile.gettempdir()) as td:
             base = Path(td)
             model = base / "model.rebeca"
             prop = base / "single.property"
@@ -167,7 +167,7 @@ class TestAssertionIdEnforcement:
             assert "Ambiguous" not in result["explanation"]
 
     def test_multi_assertion_no_id_fails(self, monkeypatch):
-        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+        with tempfile.TemporaryDirectory(dir=tempfile.gettempdir()) as td:
             base = Path(td)
             model = base / "model.rebeca"
             prop = base / "multi.property"
@@ -193,7 +193,7 @@ class TestAssertionIdEnforcement:
             assert "Ambiguous" in result["explanation"]
 
     def test_multi_assertion_with_id_succeeds(self, monkeypatch):
-        with tempfile.TemporaryDirectory(dir="/tmp") as td:
+        with tempfile.TemporaryDirectory(dir=tempfile.gettempdir()) as td:
             base = Path(td)
             model = base / "model.rebeca"
             prop = base / "multi_with_id.property"
@@ -312,7 +312,7 @@ class TestCheckVacuityReal:
         prop.write_text(PROPERTY_NON_VACUOUS, encoding="utf-8")
 
         files_before = set(Path(tempfile.gettempdir()).iterdir())
-        home_files_before = set(Path("/tmp").iterdir())
+        home_files_before = set(Path("/tmp").iterdir()) if Path("/tmp").is_dir() else set()
 
         check_vacuity(
             jar=rmc_jar, model=model_file,
@@ -323,7 +323,7 @@ class TestCheckVacuityReal:
 
         # No new .property temp files should remain
         new_tmp = set(Path(tempfile.gettempdir()).iterdir()) - files_before
-        new_home = set(Path("/tmp").iterdir()) - home_files_before
+        new_home = (set(Path("/tmp").iterdir()) if Path("/tmp").is_dir() else set()) - home_files_before
         stale = [f for f in new_tmp | new_home
                  if f.suffix == ".property" and f.exists()]
         assert stale == [], f"Stale temp property files: {stale}"

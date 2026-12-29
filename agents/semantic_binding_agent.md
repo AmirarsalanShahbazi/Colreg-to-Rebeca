@@ -108,16 +108,28 @@ cannot establish legal underway status. Never invent state variables.
   record. Never invent evidence from model source that is not in these inputs.
 - Select one class per entity and one variable per concept. If several targets
   cannot be distinguished from the supplied information, abstain explicitly.
+- Never bind a numeric regulatory requirement (integer or floating-point
+  `operator`/`value`) to a `boolean` variable, or a Boolean requirement to a
+  numeric variable. If no type-compatible state variable exists, leave the
+  concept in `unresolved_concepts` with an explicit reason so model refinement
+  can handle it—do not bind to the nearest incompatible variable with a
+  limitation.
 - A concept binding can include `boolean_predicates`, a list of
   `{"statement_id": "stmt01", "value": true}` entries, when a scalar Boolean
   field represents the truth of the whole qualitative predicate for a single
   participant. Use this only for a scope, condition, obligation, or prohibition
   with null operator, value, and unit. A prohibition's predicate describes the
-  forbidden state. Explain both the correspondence and the truth value in the
-  binding reason. Cite the exact field declaration and each specific statement.
-  Leave this array empty or omit it when the correspondence has semantic limitations.
-  A presence flag or initializer alone cannot prove active exhibition,
-  applicability, or regulatory equivalence.
+  forbidden state. For an independent external `input_*` verification input
+  (uninitialized field from model refinement), `value` may be `true` or `false`
+  to match the statement polarity (e.g., `false` for a negated condition like
+  "if she does not", or separate `true`/`false` entries for obligation and
+  exception statements sharing the same concept), and `limitations` describing
+  the lack of initialization or runtime updates are permitted. For existing
+  model fields, leave `boolean_predicates` empty or omit it when the
+  correspondence has semantic limitations. Explain both the correspondence and
+  the truth value in the binding reason. Cite the exact field declaration and
+  each specific statement. A presence flag or initializer alone cannot prove
+  active exhibition, applicability, or regulatory equivalence.
 
 ## Output contract
 

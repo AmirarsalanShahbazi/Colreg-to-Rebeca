@@ -9,7 +9,7 @@ from scripts.utilities import token_usage
 from scripts.utilities.experiment_store import (
     ENRICHED_REBECA, ENRICHMENT_DIAGNOSTICS, ENRICHMENT_PATCH, ROOT, UNDERSTANDING,
 )
-from tests.fixtures import RULE22A_HANDOFF
+from tests.fixtures import RULE22A_HANDOFF, mock_reuse_reviews
 from tests.integration.test_coordinator import invoke, mock_synthesis_response, resume, run_setup
 
 
@@ -77,6 +77,8 @@ def test_one_enrichment_call_between_extraction_and_binding(capsys, run_setup, t
     assert projected['understanding']['annotations'] == patch['annotations']
 
     binding = pipeline.read(RULE22A_HANDOFF / 'semantic_binding.json')
+    binding_input = pipeline.read(third['request'])['input']
+    binding = mock_reuse_reviews(binding, binding_input['colreg_extraction'], binding_input['rebeca_extraction'])
     mapped = next(x for x in binding['bindings'] if x['target']['variable'] == 'ship_length')
     mapped['evidence'].append({'input': 'rebeca',
                                'pointer': '/understanding/annotations/state_variables/0/evidence/0'})
@@ -149,6 +151,7 @@ def test_optional_enrichment_falls_back_without_losing_extraction(capsys, run_se
         code, result = invoke(capsys, *args, '--resume', result['request_id'],
                               '--agent-error', 'Specialist not available')
     assert code == 0 and result['stage'] == 'binding'
+    assert result.get('warnings') and any(w['stage'] == UNDERSTANDING for w in result['warnings'])
     assert 'understanding' not in pipeline.read(result['request'])['input']['rebeca_extraction']
     assert original.read_bytes() == prior
     assert not (exp.folder / ENRICHED_REBECA).exists()

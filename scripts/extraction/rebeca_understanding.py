@@ -15,7 +15,7 @@ from scripts.utilities.experiment_store import ROOT
 
 PROMPT = ROOT / 'agents/rebeca_understanding_agent.md'
 DEFAULT_INPUT_TOKENS = 60_000
-DEFAULT_OUTPUT_TOKENS = 8_192
+DEFAULT_OUTPUT_TOKENS = 16_384
 
 
 class BudgetError(ValueError):

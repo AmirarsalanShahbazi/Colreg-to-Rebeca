@@ -804,14 +804,18 @@ def test_cli_uses_private_writable_state_and_preserves_parent(monkeypatch, tmp_p
         state = Path(child['CODEX_HOME'])
         seen.append(state)
         assert state != source_home
-        assert stat.S_IMODE(state.stat().st_mode) == 0o700
+        if os.name != 'nt':
+            assert stat.S_IMODE(state.stat().st_mode) == 0o700
         assert child.get('HOME') == parent_home
         assert child['HTTPS_PROXY'] == os.environ['HTTPS_PROXY']
         assert os.environ['CODEX_HOME'] == str(source_home)
         assert not list(Path(command[command.index('-C') + 1]).iterdir())
         for name, content in originals.items():
             assert (state / name).read_text() == content
-            assert stat.S_IMODE((state / name).stat().st_mode) == 0o600
+            if os.name != 'nt':
+                assert stat.S_IMODE((state / name).stat().st_mode) == 0o600
+            else:
+                assert os.access(state / name, os.W_OK)
         (state / 'installation_id').write_text('writable')
         if outcome == 'timeout':
             raise subprocess.TimeoutExpired('codex', 5)
@@ -826,7 +830,10 @@ def test_cli_uses_private_writable_state_and_preserves_parent(monkeypatch, tmp_p
     assert len(seen) == 1 and not seen[0].exists()
     for name, content in originals.items():
         assert (source_home / name).read_text() == content
-        assert stat.S_IMODE((source_home / name).stat().st_mode) == 0o400
+        if os.name != 'nt':
+            assert stat.S_IMODE((source_home / name).stat().st_mode) == 0o400
+        else:
+            assert not (source_home / name).stat().st_mode & stat.S_IWRITE
     assert not (source_home / 'installation_id').exists()
 
 

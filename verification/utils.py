@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Shared utilities for the verification library."""
 
+import os
 import shutil
 import sys
 from pathlib import Path
 from typing import IO
 from urllib.parse import urlparse
 
-ALLOWED_BASE = Path("/").resolve()
+_DEFAULT_ALLOWED_BASE = Path("/").resolve()
+ALLOWED_BASE = _DEFAULT_ALLOWED_BASE
 EXTERNAL_STATE_MARKER = "// COLREG external state requires Verification inputs"
 
 
@@ -23,9 +25,11 @@ def safe_path(p: str) -> Path:
     Prints an error and exits with code 1 if the path escapes ALLOWED_BASE.
     """
     resolved = Path(p).expanduser().resolve()
-    if not resolved.is_relative_to(ALLOWED_BASE):
-        print(f"Error: path '{p}' resolves outside allowed base '{ALLOWED_BASE}'", file=sys.stderr)
-        sys.exit(1)
+    base = ALLOWED_BASE.resolve()
+    if not (os.name == "nt" and base == _DEFAULT_ALLOWED_BASE):
+        if not resolved.is_relative_to(base):
+            print(f"Error: path '{p}' resolves outside allowed base '{ALLOWED_BASE}'", file=sys.stderr)
+            sys.exit(1)
     return resolved
 
 

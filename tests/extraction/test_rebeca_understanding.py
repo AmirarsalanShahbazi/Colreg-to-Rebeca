@@ -286,3 +286,41 @@ def test_standalone_roundtrip_and_budgets(request_and_patch, tmp_path):
     assert json.loads(result.read_bytes())[ANNOTATIONS] == patch
     assert json.loads(result.with_suffix('.diagnostics.json').read_bytes())['rejected_annotations'] == []
     assert skeleton.read_bytes() == before
+
+
+def test_constant_to_parameter_unit_evidence_flow():
+    model = (
+        b'env int FIELD_OF_VIEW = 180;\n'
+        b'env int ALT_FOV = 90;\n'
+        b'reactiveclass Radar(2) {\n'
+        b'  knownrebecs {}\n'
+        b'  statevars {}\n'
+        b'  Radar() { scan(FIELD_OF_VIEW, ALT_FOV); }\n'
+        b'  msgsrv scan(int fov, int other) {\n'
+        b'    int half_fov = round((double)fov/2.0);\n'
+        b'    scan(fov, FIELD_OF_VIEW);\n'
+        b'  }\n'
+        b'}\n'
+        b'main { Radar r():(); }\n'
+    )
+    fov_item = {
+        'name': 'FIELD_OF_VIEW', 'description': 'Sensor field of view',
+        'basis': 'inferred', 'role': 'configuration',
+        'evidence': [source_quote(model, 'env int FIELD_OF_VIEW = 180;')],
+        'unit': {'unit': 'degrees', 'basis': 'inferred_from_operations',
+                 'evidence': source_quote(model, 'int half_fov = round((double)fov/2.0);')},
+    }
+    merged, diagnostics = merge_annotations(model, {'environment_constants': [fov_item]})
+    assert len(merged[ANNOTATIONS]['annotations']['environment_constants']) == 1
+    assert not diagnostics['rejected_annotations']
+    # Ambiguous second parameter receives ALT_FOV in constructor and FIELD_OF_VIEW in self-send.
+    ambiguous = {
+        'name': 'ALT_FOV', 'description': 'Ambiguous second param',
+        'basis': 'inferred', 'role': 'configuration',
+        'evidence': [source_quote(model, 'env int ALT_FOV = 90;')],
+        'unit': {'unit': 'degrees', 'basis': 'inferred_from_operations',
+                 'evidence': source_quote(model, 'int half_fov = round((double)fov/2.0);')},
+    }
+    merged2, diagnostics2 = merge_annotations(model, {'environment_constants': [ambiguous]})
+    assert merged2[ANNOTATIONS]['annotations']['environment_constants'] == []
+    assert diagnostics2['rejected_annotations']

@@ -60,6 +60,8 @@ def test_rule23_definition_links_and_coordinator_packet(tmp_path, underway):
     assert linked_definitions(RULE.with_name('23_b.txt')) == []
     assert linked_definitions(RULE.with_name('23_c.txt')) == []
     assert linked_definitions(COLREG_INPUTS / 'Rule23a.txt') == []
+    rule29_ii, = linked_definitions(COLREG_INPUTS / 'G1/Rule29/29_a_ii.txt')
+    assert rule29_ii['id'] == 'rule_3_i'
     assert definition['text'] == (COLREG_INPUTS / 'Rule23a.txt').read_text().splitlines()[0]
 
     args = SimpleNamespace(rule_id='Test', colreg=RULE, model=None, jar=None,

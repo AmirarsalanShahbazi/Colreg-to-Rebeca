@@ -700,7 +700,7 @@ def execute(cases, coverage, prop, jar, rule, output, gate, *,
                                      'phase_seconds': details.get('phase_seconds', {}),
                                      'retry_checker_seconds': retry.get('checker_seconds') if retry else None,
                                      'result': f'scenario_verification/{name}/result.json'})
-        (folder / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
+        (folder / 'result.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     counts = Counter(row['checker_status'] for row in summary['scenarios'])
     summary['checker_status_counts'] = dict(counts)
     summary['baseline_checker_status_counts'] = dict(Counter(
@@ -709,5 +709,5 @@ def execute(cases, coverage, prop, jar, rule, output, gate, *,
                 and not coverage['unresolved'] and not any(row['matches_expectation'] is False
                                                          for row in summary['scenarios']))
     summary['status'] = 'completed' if complete else 'partial'
-    (work / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
-    return {str(path.relative_to(output)): path for path in work.rglob('*') if path.is_file()}
+    (work / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8', newline='\n')
+    return {path.relative_to(output).as_posix(): path for path in work.rglob('*') if path.is_file()}

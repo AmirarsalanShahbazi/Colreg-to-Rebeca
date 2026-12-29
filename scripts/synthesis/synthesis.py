@@ -961,7 +961,7 @@ def _main(argv=None):
             handle.write(result)
         # An empty property is NOT a valid or useful verification artifact.
         if response['property_content']:
-            with (out / 'model.property').open('x') as handle:
+            with (out / 'model.property').open('x', encoding='utf-8', newline='\n') as handle:
                 handle.write(response['property_content'])
         diff = ''.join(difflib.unified_diff(source.decode().splitlines(True), result.decode().splitlines(True), fromfile='original.rebeca', tofile='model.rebeca'))
         with (out / 'model.diff').open('x') as handle:
