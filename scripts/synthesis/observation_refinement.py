@@ -18,6 +18,13 @@ from verification.utils import EXTERNAL_STATE_MARKER, requires_verification_inpu
 SCHEMA = Path(__file__).resolve().parents[2] / 'schemas/model-refinement.schema.json'
 
 
+def explicit_boolean_statement(statement):
+    """True for explicit Boolean equality/inequality conditions (e.g. `== false`)."""
+    return (statement.get('operator') in ('==', '!=')
+            and type(statement.get('value')) is bool
+            and statement.get('unit') is None)
+
+
 def prepare(colreg, binding, inventory, source):
     extraction = colreg['extraction']
     statements = {s['id']: (i, s) for i, s in enumerate(extraction['statements'])}
@@ -87,13 +94,17 @@ def prepare(colreg, binding, inventory, source):
         for component, pointer, reason in choices:
             key = f'{sid}.{component}' if component else sid
             qualitative = component or all(statement[k] is None for k in ('operator', 'value', 'unit'))
-            if subject not in actors or not (qualitative or numeric_statement(statement)):
+            explicit_bool = not component and explicit_boolean_statement(statement)
+            is_boolean = qualitative or explicit_bool
+            if subject not in actors or not (is_boolean or numeric_statement(statement)):
                 unavailable[key] = 'Refinement requires one bound participant and a supported scalar target'
                 continue
             entry = {'statement_id': sid, 'component_id': component, 'entity': subject,
                      'actor': actors[subject], 'source_pointer': pointer, 'reason': reason,
-                     'value_kind': 'boolean' if qualitative else 'numeric',
-                     'unit': statement['unit'] if not qualitative else None}
+                     'value_kind': 'boolean' if is_boolean else 'numeric',
+                     'unit': statement['unit'] if not is_boolean else None}
+            if component is None:
+                entry['qualitative_statement_ids'] = [sid] if qualitative else []
             review_key = sid, subject, component
             if review_key in reviews:
                 entry['reuse_review'] = reviews[review_key]
@@ -121,11 +132,13 @@ def prepare(colreg, binding, inventory, source):
             continue
         primary_key, primary = items[0]
         all_sids = [entry['statement_id'] for _, entry in items]
+        all_qual_sids = [sid for _, entry in items for sid in entry.get('qualitative_statement_ids', [])]
         all_pointers = [entry['source_pointer'] for _, entry in items]
         all_reasons = list(dict.fromkeys(entry['reason'] for _, entry in items))
         merged_entry = {
             **primary,
             'statement_ids': all_sids,
+            'qualitative_statement_ids': all_qual_sids,
             'source_pointers': all_pointers,
             'reason': '; '.join(all_reasons),
         }
@@ -420,12 +433,15 @@ def validate_rebinding(result, report):
             continue
         target = accepted['requirement']
         expected_sids = target.get('statement_ids') or [target['statement_id']]
+        qualitative_sids = target.get('qualitative_statement_ids')
+        if qualitative_sids is None:
+            qualitative_sids = expected_sids
         preds = row.get('boolean_predicates', [])
         if target.get('value_kind', 'boolean') == 'boolean':
             allow_negative = accepted.get('kind') == 'independent'
             valid_preds = (
-                len(preds) == len(expected_sids)
-                and {p['statement_id'] for p in preds} == set(expected_sids)
+                len(preds) == len(qualitative_sids)
+                and {p['statement_id'] for p in preds} == set(qualitative_sids)
                 and all(type(p['value']) is bool and (allow_negative or p['value'] is True) for p in preds)
             )
         else:

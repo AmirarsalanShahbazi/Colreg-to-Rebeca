@@ -260,6 +260,206 @@ def test_prepare_groups_repeated_concept_across_obligation_and_exception(underwa
     assert not request['unavailable']
 
 
+@pytest.mark.parametrize('operator', ['==', '!='])
+@pytest.mark.parametrize('value', [True, False])
+def test_prepare_and_apply_explicit_boolean_values_and_operators(underway, operator, value):
+    colreg, binding, source = underway
+    colreg['extraction']['definitions'] = []
+    colreg['extraction']['statements'] = [
+        {'id': 'stmt01', 'role': 'condition', 'subjects': ['vessel'],
+         'concept': 'flag_state', 'predicate': f'Flag {operator} {value}',
+         'source_text': 'flag condition', 'operator': operator, 'value': value,
+         'unit': None, 'applies_when': []},
+        {'id': 'stmt02', 'role': 'obligation', 'subjects': ['vessel'],
+         'concept': 'action_required', 'predicate': 'Action required',
+         'source_text': 'shall act', 'operator': None, 'value': None,
+         'unit': None, 'applies_when': ['stmt01']},
+    ]
+    binding['bindings'] = [binding['bindings'][0]]
+    binding['definition_bindings'] = []
+    binding['unresolved_concepts'] = [
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'flag_state',
+         'statement_ids': ['stmt01'], 'reason': 'No flag field.'},
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'action_required',
+         'statement_ids': ['stmt02'], 'reason': 'No action field.'},
+    ]
+    inventory = observations.refined_inventory(source)
+    binding['reuse_reviews'] = [
+        {'statement_id': 'stmt01', 'entity': 'vessel', 'summary': 'No match.', 'candidates': []},
+        {'statement_id': 'stmt02', 'entity': 'vessel', 'summary': 'No match.', 'candidates': []},
+    ]
+    request = observations.prepare(colreg, binding, inventory, source)
+    assert not request['unavailable']
+    target = request['targets']['stmt01']
+    assert target['value_kind'] == 'boolean'
+    assert target['unit'] is None
+    assert target['qualitative_statement_ids'] == []
+    assert colreg['extraction']['statements'][0]['value'] is value
+    assert colreg['extraction']['statements'][0]['operator'] == operator
+
+    response_payload = {
+        'independent': [
+            {'target': 'stmt01', 'variable': 'input_flag_state', 'type': 'boolean',
+             'source_pointer': '/extraction/statements/0',
+             'justification': 'Explicit Boolean external condition.'},
+        ],
+        'proposals': [],
+        'unresolved': [{'target': 'stmt02', 'reason': 'Deferred for test.'}],
+    }
+    _, report = observations.apply_response(request, response_payload, source, inventory)
+    assert len(report['accepted']) == 1
+    assert report['accepted'][0]['requirement']['value_kind'] == 'boolean'
+    assert report['accepted'][0]['requirement']['qualitative_statement_ids'] == []
+    assert colreg['extraction']['statements'][0]['value'] is value
+
+    rebinding = {
+        'bindings': [{
+            'kind': 'concept', 'entity': 'vessel', 'statement_ids': ['stmt01'],
+            'target': {'class': 'Ship', 'instances': ['s1', 's2'], 'variable': 'input_flag_state'},
+            'boolean_predicates': [],
+        }],
+        'definition_bindings': [],
+        'unresolved_concepts': [],
+    }
+    observations.validate_rebinding(rebinding, report)
+
+
+@pytest.mark.parametrize('bad_value,expect_unavailable', [
+    (0, False),      # numeric, NOT boolean
+    (1, False),      # numeric, NOT boolean
+    ('false', True), # invalid string
+    ('true', True),  # invalid string
+    (None, True),    # invalid null with operator '=='
+])
+def test_invalid_values_are_not_accepted_as_explicit_boolean(underway, bad_value, expect_unavailable):
+    stmt = {'operator': '==', 'value': bad_value, 'unit': None}
+    assert observations.explicit_boolean_statement(stmt) is False
+    colreg, binding, source = underway
+    colreg['extraction']['definitions'] = []
+    colreg['extraction']['statements'] = [
+        {'id': 'stmt01', 'role': 'condition', 'subjects': ['vessel'],
+         'concept': 'bad_flag', 'predicate': 'Invalid flag',
+         'source_text': 'invalid', **stmt, 'applies_when': []},
+        {'id': 'stmt02', 'role': 'obligation', 'subjects': ['vessel'],
+         'concept': 'action_required', 'predicate': 'Action required',
+         'source_text': 'shall act', 'operator': None, 'value': None,
+         'unit': None, 'applies_when': ['stmt01']},
+    ]
+    binding['bindings'] = [binding['bindings'][0]]
+    binding['definition_bindings'] = []
+    binding['unresolved_concepts'] = [
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'bad_flag',
+         'statement_ids': ['stmt01'], 'reason': 'No field.'},
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'action_required',
+         'statement_ids': ['stmt02'], 'reason': 'No field.'},
+    ]
+    request = observations.prepare(colreg, binding, observations.refined_inventory(source), source)
+    if expect_unavailable:
+        assert 'stmt01' in request['unavailable']
+        assert 'stmt01' not in request['targets']
+    else:
+        assert request['targets']['stmt01']['value_kind'] == 'numeric'
+
+
+def test_rule33b_mixed_qualitative_and_explicit_false_refines_and_rebinds(underway):
+    colreg, binding, source = underway
+    colreg['extraction']['definitions'] = []
+    colreg['extraction']['statements'] = [
+        {'id': 'stmt01', 'role': 'condition', 'subjects': ['vessel'],
+         'concept': 'vessel_length', 'predicate': 'length < 12 m',
+         'source_text': 'A vessel of less than 12 metres in length',
+         'operator': '<', 'value': 12, 'unit': 'metres', 'applies_when': []},
+        {'id': 'stmt02', 'role': 'obligation', 'subjects': ['vessel'],
+         'concept': 'sound_signalling_appliance_carriage',
+         'predicate': 'Carries Rule 33(a) appliances',
+         'source_text': 'carry the sound signalling appliances prescribed in paragraph (a)',
+         'operator': None, 'value': None, 'unit': None, 'applies_when': []},
+        {'id': 'stmt03', 'role': 'exemption', 'subjects': ['vessel'],
+         'concept': 'sound_signalling_appliance_carriage',
+         'predicate': 'Exempt from Rule 33(a) appliances',
+         'source_text': 'A vessel of less than 12 metres in length shall not be obliged',
+         'operator': None, 'value': None, 'unit': None, 'applies_when': ['stmt01'],
+         'target_duty_id': 'stmt02'},
+        {'id': 'stmt04', 'role': 'condition', 'subjects': ['vessel'],
+         'concept': 'sound_signalling_appliance_carriage',
+         'predicate': 'Does not carry Rule 33(a) appliances',
+         'source_text': 'if she does not',
+         'operator': '==', 'value': False, 'unit': None, 'applies_when': []},
+        {'id': 'stmt05', 'role': 'obligation', 'subjects': ['vessel'],
+         'concept': 'alternative_sound_signal_means',
+         'predicate': 'Alternative efficient sound signal means',
+         'source_text': 'other means of making an efficient sound signal',
+         'operator': None, 'value': None, 'unit': None, 'applies_when': ['stmt01', 'stmt04']},
+    ]
+    binding['bindings'] = [binding['bindings'][0]]
+    binding['definition_bindings'] = []
+    binding['unresolved_concepts'] = [
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'vessel_length',
+         'statement_ids': ['stmt01'], 'reason': 'No length field.'},
+        {'kind': 'concept', 'entity': 'vessel',
+         'concept': 'sound_signalling_appliance_carriage',
+         'statement_ids': ['stmt02', 'stmt04'], 'reason': 'No appliance field.'},
+        {'kind': 'concept', 'entity': 'vessel', 'concept': 'alternative_sound_signal_means',
+         'statement_ids': ['stmt05'], 'reason': 'No alternative means field.'},
+    ]
+    from tests.fixtures import mock_reuse_reviews
+    inventory = observations.refined_inventory(source)
+    binding = mock_reuse_reviews(binding, colreg, inventory)
+    request = observations.prepare(colreg, binding, inventory, source)
+    assert sorted(request['targets']) == ['stmt01', 'stmt02', 'stmt05']
+    assert request['targets']['stmt01']['value_kind'] == 'numeric'
+    assert request['targets']['stmt01']['unit'] == 'metres'
+    target = request['targets']['stmt02']
+    assert target['value_kind'] == 'boolean'
+    assert target['unit'] is None
+    assert target['statement_ids'] == ['stmt02', 'stmt04']
+    assert target['qualitative_statement_ids'] == ['stmt02']
+    assert not request['unavailable']
+
+    response_payload = {
+        'independent': [
+            {'target': 'stmt02', 'variable': 'input_sound_signalling_appliance_carriage',
+             'type': 'boolean', 'source_pointer': '/extraction/statements/1',
+             'justification': 'Independent Boolean for Rule 33(a) appliance carriage.'},
+        ],
+        'proposals': [],
+        'unresolved': [
+            {'target': 'stmt01', 'reason': 'Deferred for test.'},
+            {'target': 'stmt05', 'reason': 'Deferred for test.'},
+        ],
+    }
+    _, report = observations.apply_response(request, response_payload, source, inventory)
+    accepted = report['accepted'][0]
+    assert accepted['requirement']['qualitative_statement_ids'] == ['stmt02']
+    assert colreg['extraction']['statements'][3]['value'] is False
+
+    valid_rebinding = {
+        'bindings': [{
+            'kind': 'concept', 'entity': 'vessel', 'statement_ids': ['stmt02', 'stmt04'],
+            'target': {'class': 'Ship', 'instances': ['s1', 's2'],
+                       'variable': 'input_sound_signalling_appliance_carriage'},
+            'boolean_predicates': [{'statement_id': 'stmt02', 'value': True}],
+        }],
+        'definition_bindings': [],
+        'unresolved_concepts': [],
+    }
+    observations.validate_rebinding(valid_rebinding, report)
+
+    invalid_rebinding = {
+        'bindings': [{
+            **valid_rebinding['bindings'][0],
+            'boolean_predicates': [
+                {'statement_id': 'stmt02', 'value': True},
+                {'statement_id': 'stmt04', 'value': False},
+            ],
+        }],
+        'definition_bindings': [],
+        'unresolved_concepts': [],
+    }
+    with pytest.raises(ValueError, match='outside its validated meaning'):
+        observations.validate_rebinding(invalid_rebinding, report)
+
+
 def test_missing_underway_evidence_leaves_original_rule23_unresolved(capsys, tmp_path, underway):
     colreg, baseline, _, _ = unresolved_baseline(underway)
     # Use the actual model with a saved partial Binding rather than call an agent.
