@@ -23,13 +23,15 @@ def definition_paths(regulation):
     return (LINKS, *(DIRECTORY / f'{item}.json' for item in ids))
 
 
-def linked_definitions(regulation):
+def linked_definitions(regulation, *, include_text_only=False):
+    """Load linked records, keeping the extraction handoff limited to reviewed decompositions."""
     definitions = []
     for path in definition_paths(regulation)[1:]:
         definition = json.loads(path.read_text(encoding='utf-8'))
         if definition['id'] != path.stem:
             raise ValueError(f'Shared definition ID disagrees with its filename: {path.name}')
-        definitions.append(definition)
+        if include_text_only or 'components' in definition:
+            definitions.append(definition)
     return definitions
 
 

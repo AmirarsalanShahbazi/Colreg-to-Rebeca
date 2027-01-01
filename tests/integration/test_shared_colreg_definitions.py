@@ -1,12 +1,16 @@
 """Exercise shared definitions with authored fixtures and no specialist calls."""
+import csv
+import json
+import string
 from types import SimpleNamespace
 
 import pytest
+from jsonschema import Draft202012Validator
 
 from scripts.binding.semantic_binding import definition_groundings, validate_result
 from scripts.coordinator import pipeline
 from scripts.extraction.colreg_contract import validate_extraction
-from scripts.extraction.shared_definitions import COLREG_INPUTS, linked_definitions
+from scripts.extraction.shared_definitions import COLREG_INPUTS, DIRECTORY, LINKS, linked_definitions
 from scripts.synthesis.synthesis import prepare, validate_response
 from tests.synthesis.test_synthesis import SOURCE, expanded_assertions, fixture, response
 
@@ -72,13 +76,51 @@ def test_rule23_definition_links_and_coordinator_packet(tmp_path, underway):
     assert packet['input']['colreg_input'] == str(RULE)
     assert packet['input']['referenced_definitions'] == [definition]
     assert {path.name for path in coordinator.stage_inputs('colreg_extraction')} == {
-        RULE.name, 'links.json', 'rule_3_i.json',
+        RULE.name, 'links.json', 'rule_3_b.json', 'rule_3_i.json',
     }
     colreg, _, _ = underway
     coordinator.validate_colreg(colreg)
     colreg['extraction']['definitions'][0]['source']['reference'] = 'Incorrect source'
     with pytest.raises(ValueError, match='differ from the supplied source records'):
         coordinator.validate_colreg(colreg)
+
+
+def test_rule3_catalog_and_benchmark_links():
+    schema = pipeline.schema('colreg-extractor.schema.json')
+    validators = {
+        name: Draft202012Validator({'$defs': schema['$defs'], '$ref': f'#/$defs/{name}'})
+        for name in ('legalDefinition', 'sharedDefinition')
+    }
+    ids = {f'rule_3_{letter}' for letter in string.ascii_lowercase[:13]}
+    records = {path.stem: json.loads(path.read_text(encoding='utf-8'))
+               for path in DIRECTORY.glob('rule_3_*.json')}
+    assert records.keys() == ids
+    for key, record in records.items():
+        assert record['id'] == key
+        if key == 'rule_3_i':
+            validators['sharedDefinition'].validate(record)
+        else:
+            validators['legalDefinition'].validate(record)
+            assert record['source']['reference'] == f'COLREG 1972, Rule 3({key[-1]})'
+    subparagraphs = records['rule_3_g']['text'].split('\n\n')[2:]
+    assert [part.split()[0] for part in subparagraphs] == [
+        '(i)', '(ii)', '(iii)', '(iv)', '(v)', '(vi)',
+    ]
+
+    benchmark_paths = set()
+    for manifest in COLREG_INPUTS.glob('G*/manifest.csv'):
+        with manifest.open(encoding='utf-8', newline='') as stream:
+            benchmark_paths.update(f"{manifest.parent.name}/{row['Relative File Path']}"
+                                   for row in csv.DictReader(stream))
+    links = json.loads(LINKS.read_text(encoding='utf-8'))
+    assert links.keys() <= benchmark_paths
+    assert {key for values in links.values() for key in values} == ids
+    for clause, values in links.items():
+        path = COLREG_INPUTS / clause
+        assert path.is_file()
+        assert len(values) == len(set(values))
+        assert linked_definitions(path, include_text_only=True) == [records[key] for key in values]
+        assert linked_definitions(path) == [records[key] for key in values if key == 'rule_3_i']
 
 
 def test_complete_definition_is_rendered_as_guard_with_existing_fields(underway):

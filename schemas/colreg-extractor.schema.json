@@ -311,6 +311,17 @@
         }
       }
     },
+    "legalDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "term", "source", "text"],
+      "properties": {
+        "id": {"$ref": "#/$defs/sharedDefinition/properties/id"},
+        "term": {"$ref": "#/$defs/sharedDefinition/properties/term"},
+        "source": {"$ref": "#/$defs/sharedDefinition/properties/source"},
+        "text": {"$ref": "#/$defs/sharedDefinition/properties/text"}
+      }
+    },
     "sharedDefinition": {
       "type": "object",
       "additionalProperties": false,

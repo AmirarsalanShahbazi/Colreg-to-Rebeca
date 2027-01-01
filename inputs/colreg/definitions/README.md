@@ -1,9 +1,21 @@
 # Shared definitions
 
 `links.json` maps operative input paths relative to `inputs/colreg` to shared
-definition IDs. Each ID names a JSON record here with a verbatim quotation, a
-source citation, and a reviewed decomposition. The Coordinator sends the
-records separately and tracks their files as extraction inputs.
+definition IDs. Each ID names a JSON record with a verbatim quotation and
+source citation. The Coordinator tracks linked files as extraction inputs and
+sends only records with a reviewed decomposition. Text-only records use the
+`legalDefinition` schema in [the extraction schema](../../../schemas/colreg-extractor.schema.json).
+The same loader exposes them with `include_text_only=True`.
+
+Rule 3 is the General Definitions rule. Its introductory qualification is
+“For the purpose of these Rules, except where the context otherwise requires:”
+These definitions may apply across Parts. A definition specific to a Part
+retains that Part's scope. Rule 1 governs application and Rule 2 governs
+responsibility. Neither supplies a definition for this dictionary.
+
+The Rule 3 records preserve the wording of the 2018 consolidated edition,
+including the printed punctuation in (a) and the non-exhaustive list in
+(g)(i)–(vi). PDF line wraps are joined within each paragraph.
 
 Rule 3(i) uses the wording preserved in the historical `Rule23a.txt` input.
 The definition requires all three negative conditions: the vessel is not at
