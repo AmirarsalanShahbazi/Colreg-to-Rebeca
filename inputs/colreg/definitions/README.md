@@ -5,7 +5,14 @@ definition IDs. Each ID names a JSON record with a verbatim quotation and
 source citation. The Coordinator tracks linked files as extraction inputs and
 sends only records with a reviewed decomposition. Text-only records use the
 `legalDefinition` schema in [the extraction schema](../../../schemas/colreg-extractor.schema.json).
-The same loader exposes them with `include_text_only=True`.
+The same loader exposes them with `include_text_only=True`, subject to each
+record's scope. Existing records without a `scope` field are general.
+
+Rule 21 is scoped to Part C and Rule 32 to Part D. Annex I, Section 1 supplies
+the technical meaning of height above the hull. Its benchmark link is to
+Rule 20(e), which expressly incorporates the provisions of Annex I. An
+isolated reference to a different Annex I section does not bring this
+definition into scope.
 
 Rule 3 is the General Definitions rule. Its introductory qualification is
 “For the purpose of these Rules, except where the context otherwise requires:”

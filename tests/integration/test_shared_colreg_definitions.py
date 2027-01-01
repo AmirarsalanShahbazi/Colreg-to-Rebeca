@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 from scripts.binding.semantic_binding import definition_groundings, validate_result
 from scripts.coordinator import pipeline
 from scripts.extraction.colreg_contract import validate_extraction
+from scripts.extraction import shared_definitions
 from scripts.extraction.shared_definitions import COLREG_INPUTS, DIRECTORY, LINKS, linked_definitions
 from scripts.synthesis.synthesis import prepare, validate_response
 from tests.synthesis.test_synthesis import SOURCE, expanded_assertions, fixture, response
@@ -76,7 +77,7 @@ def test_rule23_definition_links_and_coordinator_packet(tmp_path, underway):
     assert packet['input']['colreg_input'] == str(RULE)
     assert packet['input']['referenced_definitions'] == [definition]
     assert {path.name for path in coordinator.stage_inputs('colreg_extraction')} == {
-        RULE.name, 'links.json', 'rule_3_b.json', 'rule_3_i.json',
+        RULE.name, 'links.json', 'rule_3_b.json', 'rule_3_i.json', 'rule_21_a.json',
     }
     colreg, _, _ = underway
     coordinator.validate_colreg(colreg)
@@ -85,23 +86,26 @@ def test_rule23_definition_links_and_coordinator_packet(tmp_path, underway):
         coordinator.validate_colreg(colreg)
 
 
-def test_rule3_catalog_and_benchmark_links():
+def test_definition_catalog_and_benchmark_links():
     schema = pipeline.schema('colreg-extractor.schema.json')
     validators = {
         name: Draft202012Validator({'$defs': schema['$defs'], '$ref': f'#/$defs/{name}'})
         for name in ('legalDefinition', 'sharedDefinition')
     }
-    ids = {f'rule_3_{letter}' for letter in string.ascii_lowercase[:13]}
+    expected = {
+        f'rule_{rule}_{letter}': (f'COLREG 1972, Rule {rule}({letter})', scope)
+        for rule, count, scope in ((3, 13, 'general'), (21, 6, 'part_c'), (32, 3, 'part_d'))
+        for letter in string.ascii_lowercase[:count]
+    }
+    expected['annex_i_section_1'] = ('COLREG 1972, Annex I, Section 1', 'annex_i')
+    expected['rule_3_i'] = ('COLREG Rule 3(i)', 'general')
     records = {path.stem: json.loads(path.read_text(encoding='utf-8'))
-               for path in DIRECTORY.glob('rule_3_*.json')}
-    assert records.keys() == ids
+               for path in DIRECTORY.glob('*.json') if path != LINKS}
+    assert records.keys() == expected.keys()
     for key, record in records.items():
         assert record['id'] == key
-        if key == 'rule_3_i':
-            validators['sharedDefinition'].validate(record)
-        else:
-            validators['legalDefinition'].validate(record)
-            assert record['source']['reference'] == f'COLREG 1972, Rule 3({key[-1]})'
+        validators['sharedDefinition' if key == 'rule_3_i' else 'legalDefinition'].validate(record)
+        assert (record['source']['reference'], record.get('scope', 'general')) == expected[key]
     subparagraphs = records['rule_3_g']['text'].split('\n\n')[2:]
     assert [part.split()[0] for part in subparagraphs] == [
         '(i)', '(ii)', '(iii)', '(iv)', '(v)', '(vi)',
@@ -114,13 +118,30 @@ def test_rule3_catalog_and_benchmark_links():
                                    for row in csv.DictReader(stream))
     links = json.loads(LINKS.read_text(encoding='utf-8'))
     assert links.keys() <= benchmark_paths
-    assert {key for values in links.values() for key in values} == ids
+    assert {key for values in links.values() for key in values} == expected.keys()
     for clause, values in links.items():
         path = COLREG_INPUTS / clause
         assert path.is_file()
         assert len(values) == len(set(values))
         assert linked_definitions(path, include_text_only=True) == [records[key] for key in values]
         assert linked_definitions(path) == [records[key] for key in values if key == 'rule_3_i']
+
+
+@pytest.mark.parametrize(('clause', 'expected'), [
+    ('G3/Rule13/13_b.txt', {'rule_3_a'}),
+    ('G1/Rule23/23_a_i.txt', {'rule_3_a', 'rule_21_a'}),
+    ('G1/Rule33/33_a.txt', {'rule_3_a', 'rule_32_a'}),
+    ('G2/Rule20/20_e.txt', {'rule_3_a', 'rule_21_a', 'annex_i_section_1'}),
+    ('G1/Rule22/22_a.txt', {'rule_3_a', 'rule_21_a'}),
+])
+def test_scope_filters_even_incorrect_catalog_links(tmp_path, monkeypatch, clause, expected):
+    links = tmp_path / 'links.json'
+    links.write_text(json.dumps({
+        clause: ['rule_3_a', 'rule_21_a', 'rule_32_a', 'annex_i_section_1'],
+    }), encoding='utf-8')
+    monkeypatch.setattr(shared_definitions, 'LINKS', links)
+    result = linked_definitions(COLREG_INPUTS / clause, include_text_only=True)
+    assert {record['id'] for record in result} == expected
 
 
 def test_complete_definition_is_rendered_as_guard_with_existing_fields(underway):

@@ -23,6 +23,29 @@ def definition_paths(regulation):
     return (LINKS, *(DIRECTORY / f'{item}.json' for item in ids))
 
 
+def _in_definition_scope(regulation, scope):
+    if scope == 'general':
+        return True
+    relative = Path(regulation).resolve().relative_to(COLREG_INPUTS)
+    if scope == 'annex_i' and relative.parts[0] == 'AnnexI':
+        return True
+    rule = re.fullmatch(r'Rule([0-9]+)', relative.parent.name)
+    if rule is None:
+        return False
+    number = int(rule[1])
+    if scope == 'part_d':
+        return 32 <= number <= 37
+    if not 20 <= number <= 31:
+        return False
+    if scope == 'part_c':
+        return True
+    if scope == 'annex_i':
+        # A clause incorporating Annex I in full also incorporates its datum.
+        return bool(re.search(r'\bcomply with the provisions of Annex I\b',
+                              Path(regulation).read_text(encoding='utf-8'), re.IGNORECASE))
+    return False
+
+
 def linked_definitions(regulation, *, include_text_only=False):
     """Load linked records, keeping the extraction handoff limited to reviewed decompositions."""
     definitions = []
@@ -30,7 +53,8 @@ def linked_definitions(regulation, *, include_text_only=False):
         definition = json.loads(path.read_text(encoding='utf-8'))
         if definition['id'] != path.stem:
             raise ValueError(f'Shared definition ID disagrees with its filename: {path.name}')
-        if include_text_only or 'components' in definition:
+        if (include_text_only or 'components' in definition) and _in_definition_scope(
+                regulation, definition.get('scope', 'general')):
             definitions.append(definition)
     return definitions
 

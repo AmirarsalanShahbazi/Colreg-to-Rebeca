@@ -319,7 +319,8 @@
         "id": {"$ref": "#/$defs/sharedDefinition/properties/id"},
         "term": {"$ref": "#/$defs/sharedDefinition/properties/term"},
         "source": {"$ref": "#/$defs/sharedDefinition/properties/source"},
-        "text": {"$ref": "#/$defs/sharedDefinition/properties/text"}
+        "text": {"$ref": "#/$defs/sharedDefinition/properties/text"},
+        "scope": {"enum": ["general", "part_c", "part_d", "annex_i"]}
       }
     },
     "sharedDefinition": {
